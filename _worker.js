@@ -926,6 +926,7 @@ function routePolicyForPath(pathname) {
   if (GAH_SEARCH_RECOVERY_ROUTES.has(path)) return routePolicy(AD_ROUTE_STATUS.exclude,"reviewed-search-discovery-20261117","index,follow");
   if(publicationRule("https://grokarchivehub.com"+path)?.noindex)return routePolicy(AD_ROUTE_STATUS.exclude,"consolidated-or-research-support-page","noindex,follow");
   if(['/investigations/mcc-final-48-hours-source-chain','/dispatches/epstein-mcc-timeline','/research/evidence/mcc-epstein-control-spine'].includes(path)) return routePolicy(AD_ROUTE_STATUS.exclude, "mcc-companion-analysis", "noindex,follow");
+  if (/^\/archive\/records(?:\/efta[0-9]{8})?$/.test(path)) return routePolicy(AD_ROUTE_STATUS.exclude, "archive-source-directory", "index,follow");
   if (path === "/archive/ids") return routePolicy(AD_ROUTE_STATUS.exclude, "published-identifier-register", "index,follow");
   if (["/barak/documents","/barak/emails","/barak/legal","/barak/media","/barak/media/audio","/barak/media/photos","/barak/media/video","/barak/pdfs"].includes(path)) return routePolicy(AD_ROUTE_STATUS.exclude, "source-navigation-tool", "noindex,follow");
   if (path === "/artifacts" || path.startsWith("/artifacts/")) return routePolicy(AD_ROUTE_STATUS.exclude, "local-generated-audit-artifact", "noindex,nofollow");
@@ -19067,6 +19068,7 @@ export default {
       if (path === "/wiki" || path === "/grok-command-v4") {
         return new Response(null,{status:301,headers:{Location:"https://wiki.grokarchivehub.com/","Cache-Control":"public, max-age=3600"}});
       }
+      if (/^\/archive\/records(?:\/efta[0-9]{8})?$/.test(path)) return serveFrontdoorEnhanced(request, env, path + ".html");
       if (path === "/archive/ids") return serveFrontdoorEnhanced(request, env, "/archive/ids.html");
     }
 
