@@ -1395,6 +1395,10 @@ export const READER_EDITORIAL_METADATA = {
     "title": "House Oversight’s Epstein–Maxwell Report",
     "description": "Read the 137-page House Oversight majority staff report and distinguish findings, testimony and proposals from binding legal action."
   },
+  "https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": {
+    "title": "House Passes Epstein Files Transparency Act II",
+    "description": "House Roll Call 333 confirms H.R. 185 passed 419–4 on December 1, 2026. Read its proposed enforcement provisions. The bill is not law."
+  },
   "https://grokarchivehub.com/news/doe-privacy-act-motion-denied-november-24-2026": {
     "title": "Epstein Victims’ Privacy Act Claim Survives",
     "description": "A November 24 order lets Epstein victims’ Privacy Act claim proceed against the United States. No liability finding or ruling on AI companies."
