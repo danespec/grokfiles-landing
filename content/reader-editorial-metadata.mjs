@@ -295,6 +295,10 @@ export const READER_EDITORIAL_METADATA = {
     "title": "EFTA02858491: FBI Follow-Up: Source Protection",
     "description": "Read EFTA02858491: FBI Follow-Up: Source Protection. Compare the source, documentary context and limits before drawing conclusions."
   },
+  "https://grokarchivehub.com/archive/records": {
+    "title": "Epstein Files Archive by EFTA ID and DOJ Data Set",
+    "description": "Browse admitted EFTA records by identifier range or verified DOJ data set. Open individual wiki source records and check the available OCR excerpts."
+  },
   "https://grokarchivehub.com/archive/ids": {
     "title": "Epstein Files EFTA Bates Identifier Index",
     "description": "Find reviewed EFTA Bates-number dossiers, original DOJ PDFs and related investigations. Distinguish source records from editorial conclusions."
