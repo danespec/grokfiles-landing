@@ -919,7 +919,7 @@ function routePolicy(status, reason, indexability = "index,follow", zone = "") {
   };
 }
 
-const GAH_SEARCH_RECOVERY_ROUTES = new Set(["/timelines/epstein-npa-decision-timeline", "/timelines/epstein-custody-records-timeline", "/timelines/epstein-financial-records-timeline", "/timelines/epstein-disclosure-timeline", "/entities/epstein-public-institution-records", "/entities/epstein-financial-organization-records", "/topics/epstein-non-prosecution-agreement", "/topics/epstein-jail-records", "/topics/epstein-bank-records", "/topics/leon-black-epstein-financial-records", "/topics/epstein-investment-records", "/topics/epstein-court-records", "/topics/ehud-barak-epstein-business-records", "/guides/epstein-files-data-set-1", "/guides/epstein-files-data-set-2", "/guides/epstein-files-data-set-3", "/guides/epstein-files-data-set-4", "/guides/epstein-files-data-set-5", "/guides/epstein-files-data-set-6", "/guides/epstein-files-data-set-7", "/guides/epstein-files-data-set-8", "/guides/epstein-files-data-set-10", "/guides/epstein-files-data-set-11", "/guides/epstein-files-data-set-12", "/guides/epstein-files-data-set-9", "/guides/doj-epstein-data-sets", "/guides/how-to-search-epstein-files", "/guides/epstein-client-list-explained", "/guides/epstein-flight-logs-doj", "/guides/epstein-black-book-redacted-doj", "/guides/epstein-files-transparency-act", "/guides/epstein-2007-draft-federal-indictment", "/guides", "/archive/ids", "/methodology", "/editorial-policy"]);
+const GAH_SEARCH_RECOVERY_ROUTES = new Set(["/methodology/confidence-labels-open-slots", "/timelines/epstein-npa-decision-timeline", "/timelines/epstein-custody-records-timeline", "/timelines/epstein-financial-records-timeline", "/timelines/epstein-disclosure-timeline", "/entities/epstein-public-institution-records", "/entities/epstein-financial-organization-records", "/topics/epstein-non-prosecution-agreement", "/topics/epstein-jail-records", "/topics/epstein-bank-records", "/topics/leon-black-epstein-financial-records", "/topics/epstein-investment-records", "/topics/epstein-court-records", "/topics/ehud-barak-epstein-business-records", "/guides/epstein-files-data-set-1", "/guides/epstein-files-data-set-2", "/guides/epstein-files-data-set-3", "/guides/epstein-files-data-set-4", "/guides/epstein-files-data-set-5", "/guides/epstein-files-data-set-6", "/guides/epstein-files-data-set-7", "/guides/epstein-files-data-set-8", "/guides/epstein-files-data-set-10", "/guides/epstein-files-data-set-11", "/guides/epstein-files-data-set-12", "/guides/epstein-files-data-set-9", "/guides/doj-epstein-data-sets", "/guides/how-to-search-epstein-files", "/guides/epstein-client-list-explained", "/guides/epstein-flight-logs-doj", "/guides/epstein-black-book-redacted-doj", "/guides/epstein-files-transparency-act", "/guides/epstein-2007-draft-federal-indictment", "/guides", "/archive/ids", "/methodology", "/editorial-policy"]);
 
 function routePolicyForPath(pathname) {
   const path = cleanPath(pathname || "/");
@@ -6746,7 +6746,7 @@ async function rewriteArchiveOcrSourceLink(response, request, archiveId) {
     ? `<p>This Bates identifier is page ${page} of the ${pages}-page document ${parent}. It is not a separate PDF.</p><p><a href="${mappedPdf}">Open the parent PDF at page ${page}</a> · <a href="/archive/${parent}">Parent document source record</a></p><p>The printed page identifier was verified in the existing PDF. Original redactions are preserved. No transcript is published here.</p>`
     : `<p>Source text awaiting verification. This page does not publish an unreviewed transcript.</p>${source ? `<p><a href="${escapeHtml(source)}">Open DOJ PDF</a></p>` : '<p><a href="https://www.justice.gov/epstein/search">Find this identifier in the DOJ library</a></p>'}`;
   const viewer = mapped ? mappedPdf : "/pdf-lite?id=" + archiveId;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${archiveId} — Source locator | Grok Archive Hub</title><meta name="robots" content="noindex,follow"><meta name="description" content="${archiveId}: source access and verification status."><link rel="canonical" href="${canonical}"></head><body><main><h1>${archiveId} — Source locator</h1>${notice}<p><a href="${viewer}">Open source viewer</a> · <a href="/archive/ids">Published identifier dossiers</a> · <a href="https://wiki.grokarchivehub.com/">Receipt cards (wiki)</a></p></main></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${archiveId} — Source locator | Grok Archive Hub</title><meta name="robots" content="noindex,follow"><meta name="description" content="${archiveId}: source access and verification status."><link rel="canonical" href="${canonical}"></head><body><main><h1>${archiveId} — Source locator</h1>${notice}<p><a href="${viewer}">Open source viewer</a> · <a href="/archive/ids">Published identifier dossiers</a> · <a href="https://wiki.grokarchivehub.com/">Receipt cards (wiki)</a> · <a href="/methodology/confidence-labels-open-slots">How to interpret confidence labels</a></p></main></body></html>`;
   const headers = new Headers(response.headers);
   for (const name of ["Content-Length","Content-Encoding","ETag"]) headers.delete(name);
   headers.set("X-Robots-Tag","noindex,follow");headers.set("Cache-Control","no-store");
@@ -7086,6 +7086,7 @@ async function serveSitemapWithPublishedDispatches(request, env) {
   const entries = [
     ...CORE_SITEMAP_ENTRIES,
     ...TRUST_SITEMAP_ENTRIES,
+    ["https://grokarchivehub.com/archive/records", "2026-12-01"],
     ["https://grokarchivehub.com/archive/ids", "2026-10-27"],
     ["https://grokarchivehub.com/barak", "2026-10-27"],
     [MCC_TIMELINE_SITEMAP_URL, MCC_TIMELINE_LASTMOD],
@@ -9242,6 +9243,10 @@ async function servePhangLanding(request, env) {
   });
 }
 
+const PHANG_UNAVAILABLE_ARCHIVE_PATHS = new Set([
+  "/archive/EFTA00749245", "/archive/EFTA01930501", "/archive/EFTA01187999",
+  "/archive/EFTA01928255", "/archive/EFTA01022356"
+]);
 async function servePhangEventPage(request, env, id) {
   const data = await phangAllData(request, env);
   const event = phangEventById(data, id);
@@ -9259,7 +9264,7 @@ async function servePhangEventPage(request, env, id) {
     ${phangBadge(match.classification)}
     <h3>${escapeHtml(match.label)}</h3>
     <p>${escapeHtml(match.rationale)}</p>
-    ${match.targetUrl ? `<p><a class="text-link" href="${escapeHtml(match.targetUrl)}">Open related record</a></p>` : ""}
+    ${PHANG_UNAVAILABLE_ARCHIVE_PATHS.has(match.targetUrl) ? "<p>Archive copy unavailable. See the source filing above.</p>" : match.targetUrl ? `<p><a class="text-link" href="${escapeHtml(match.targetUrl)}">Open related record</a></p>` : ""}
   </article>`).join("");
   const corrections = [...(event.correctionHistory || []), ...(data.corrections || []).filter((item) => item.eventId === id)];
   const correctionRows = corrections.length ? corrections.map((item) => `<li>${escapeHtml(item.createdAt || "")}: ${escapeHtml(item.note || item.summary || "")}</li>`).join("") : "<li>No correction history recorded for this event.</li>";
