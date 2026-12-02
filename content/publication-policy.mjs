@@ -715,11 +715,6 @@ export const PUBLICATION_POLICY = {
     "reason": "Editorial hold in initial 120-page index: source remains accessible; prioritize greater original prose depth and designated canonical homes",
     "screenedUniqueProseWords": 327
   },
-  "https://grokarchivehub.com/methodology/confidence-labels-open-slots": {
-    "noindex": true,
-    "reason": "Editorial hold in initial 120-page index: source remains accessible; prioritize greater original prose depth and designated canonical homes",
-    "screenedUniqueProseWords": 352
-  },
   "https://grokarchivehub.com/news/epstein-wall-street-records-act-2026": {
     "noindex": true,
     "reason": "Editorial hold in initial 120-page index: source remains accessible; prioritize greater original prose depth and designated canonical homes",

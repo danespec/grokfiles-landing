@@ -26,14 +26,22 @@ def render(title, url, body):
 def page_url(chunk):
     return BASE + '/' + chunk[0].lower()
 
+memberships = json.loads(REGISTRY.with_name('verified-datasets.json').read_text())
+datasets = {}
 ranges = []
 for n, chunk in enumerate(chunks):
     label = f'{chunk[0]} through {chunk[-1]}'
     ranges.append(link(page_url(chunk),label))
     nav = [link(page_url(chunks[i]), direction) for i,direction in [(n-1,'Previous range'),(n+1,'Next range')] if 0 <= i < len(chunks)]
-    items = ''.join('<li>'+link(WIKI+i,i+' source record')+'</li>' for i in chunk)
+    for number in sorted({n for i in chunk for n in memberships.get(i, [])}):
+        selected = [i for i in chunk if number in memberships.get(i, [])]
+        datasets.setdefault(number, []).append(link(page_url(chunk)+'#'+selected[0],label+f' ({len(selected)} records)'))
+    items = ''.join(f'<li id="{i}">'+link(WIKI+i,i+' source record')+''.join(f' · Data Set {n}' for n in memberships.get(i, []))+'</li>' for i in chunk)
     pages[OUT/(chunk[0].lower()+'.html')] = render(label,page_url(chunk),'<p>Open a record to inspect its source information and available OCR excerpt.</p><ul>'+items+'</ul><nav>'+' · '.join(nav)+'</nav>')
 pages[OUT.with_suffix('.html')] = render('Epstein files archive by EFTA identifier',BASE,f'<p>Browse {len(ids):,} admitted wiki source records by identifier range. An EFTA number identifies a released record. Inclusion alone establishes no finding about anyone named in it.</p><ul>'+''.join('<li>'+r+'</li>' for r in ranges)+'</ul>')
+sections = ''.join(f'<details><summary>DOJ Data Set {n}</summary><p>'+link('/guides/epstein-files-data-set-'+str(n),'Read the data set guide')+'</p><ul>'+''.join('<li>'+item+'</li>' for item in items)+'</ul></details>' for n,items in sorted(datasets.items()))
+index = OUT.with_suffix('.html')
+pages[index] = pages[index].replace('<ul>', '<h2>Browse by verified data set</h2><p>Assignments use exact PDF filenames in the source collections. Records without a verified assignment remain in the identifier ranges.</p>'+sections+'<h2>All identifier ranges</h2><ul>', 1)
 for f, html in pages.items():
     f.write_text(html)
 for stale in OUT.glob('efta[0-9]*.html'):

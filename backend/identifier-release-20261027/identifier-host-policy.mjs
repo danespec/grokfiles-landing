@@ -38,7 +38,7 @@ export function eftaCatalogFlags(id){
 const eftaCatalogNum=n=>Number(n).toLocaleString('en-US');
 function eftaCatalogPage(path,h1,dek,inside,robots='index,follow'){
  const canonical=ORIGIN+path;
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(h1)+' | Grok Archive Hub</title><meta name="description" content="'+esc(dek)+'"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+esc(canonical)+'"><meta name="grok-ad-policy" content="ad-excluded-public-research-navigation"></head><body><main style="max-width:820px;margin:30px auto;padding:20px;font:16px/1.55 system-ui,Arial,sans-serif"><p><a href="/">Wiki home</a> · <a href="/research-index">Research index</a> · <a href="/catalog/media">Media inventory</a></p><h1>'+esc(h1)+'</h1><p>'+esc(dek)+'</p>'+inside+'<p>Source identifiers describe records, not evidence of wrongdoing. Preserve published redactions and verify interpretations against primary materials. Report corrections through <a href="https://grokarchivehub.com/corrections">GAH corrections</a>.</p></main></body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(h1)+' | Grok Archive Hub</title><meta name="description" content="'+esc(dek)+'"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+esc(canonical)+'"><meta name="grok-ad-policy" content="ad-excluded-public-research-navigation"></head><body><main style="max-width:820px;margin:30px auto;padding:20px;font:16px/1.55 system-ui,Arial,sans-serif"><p><a href="/">Wiki home</a> · <a href="/research-index">Research index</a> · <a href="https://grokarchivehub.com/archive/records">Browse admitted EFTA records by range or data set</a> · <a href="https://grokarchivehub.com/atlas/">Story Atlas</a> · <a href="/catalog/media">Media inventory</a></p><h1>'+esc(h1)+'</h1><p>'+esc(dek)+'</p>'+inside+'<p>Source identifiers describe records, not evidence of wrongdoing. Preserve published redactions and verify interpretations against primary materials. Report corrections through <a href="https://grokarchivehub.com/corrections">GAH corrections</a>.</p></main></body></html>';
 }
 function eftaLookupForm(){
  return '<form action="/catalog/lookup" method="get"><label for="efta-lookup">Exact EFTA identifier</label> <input id="efta-lookup" name="id" autocomplete="off" placeholder="EFTA00039884" pattern="EFTA[0-9]{8}" maxlength="12" required> <button type="submit">Inspect source formats</button></form>';
@@ -56,7 +56,8 @@ function eftaCatalogMediaPage(){
 function eftaCatalogExactIdPage(id,flags){
  const fields=[['Original collection',(flags&EFTA_UNIFIED_FLAG.original)?'record found':'not confirmed'],['PDF source',(flags&EFTA_UNIFIED_FLAG.pdf)?'recorded':'not recorded'],['OCR text',(flags&EFTA_UNIFIED_FLAG.ocr)?'present':'not recorded'],['Video',(flags&EFTA_UNIFIED_FLAG.video)?'present':'not recorded'],['Audio',(flags&EFTA_UNIFIED_FLAG.audio)?'present':'not recorded'],['Indexed visual-artifact reference',(flags&EFTA_UNIFIED_FLAG.image)?'present':'not recorded']];
  const eligible=EFTA_INDEX_SET.has(id);
- const body='<h2>File availability</h2><dl>'+fields.map(([k,v])=>'<dt><strong>'+esc(k)+'</strong></dt><dd>'+esc(v)+'</dd>').join('')+'</dl><h2>Search publication status</h2><p>'+ (eligible?'This identifier is admitted to the public EFTA source-record sitemap.':'This identifier is not in the reviewed public EFTA sitemap. Its metadata lookup is intentionally noindex; this does not imply that the underlying source is false or missing.')+'</p><p>'+(eligible?'<a href="/archive/'+id+'">Open the published EFTA source page</a>':'<a href="https://grokarchivehub.com/archive/'+id+'">Check available source access on the main archive</a>')+'</p><p><a href="/catalog">Search another exact ID</a></p>';
+ const proof=entries.has(id)?'<a href="/receipts/'+id+'">Reviewed receipt card</a> · ':'';
+ const body='<h2>File availability</h2><dl>'+fields.map(([k,v])=>'<dt><strong>'+esc(k)+'</strong></dt><dd>'+esc(v)+'</dd>').join('')+'</dl><h2>Search publication status</h2><p>'+ (eligible?'This identifier is admitted to the public EFTA source-record sitemap.':'This identifier is not in the reviewed public EFTA sitemap. Its metadata lookup is intentionally noindex; this does not imply that the underlying source is false or missing.')+'</p><p>'+(eligible?'<a href="/archive/'+id+'">Open the published EFTA source page</a>':'<a href="https://grokarchivehub.com/archive/'+id+'">Check available source access on the main archive</a>')+'</p><p>'+proof+'<a href="https://grokarchivehub.com/methodology/confidence-labels-open-slots">How to read confidence labels and unresolved evidence</a></p><p><a href="/catalog">Search another exact ID</a></p>';
  return eftaCatalogPage('/catalog/'+id,id+' source-format record','Source-format inventory for '+id+'; a metadata record is not an allegation or a verified transcript.',body,'noindex,follow');
 }
 
@@ -118,7 +119,7 @@ export function identifierHostPolicy(req,res){
    return send(req,res,200,html,'text/html; charset=utf-8',research.indexable?'index,follow':'noindex,follow');
   }
  }
- if(path==='/robots.txt')return send(req,res,200,'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /pdf-viewer\nDisallow: /pdf-viewer.html\nSitemap: '+ORIGIN+'/sitemap-index.xml\n','text/plain; charset=utf-8','index,follow');
+ if(path==='/robots.txt')return send(req,res,200,'User-agent: *\nContent-signal: search=yes, ai-input=yes, ai-train=no, use=reference\nAllow: /\nDisallow: /api/\nDisallow: /pdf-viewer\nDisallow: /pdf-viewer.html\nSitemap: '+ORIGIN+'/sitemap-index.xml\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: anthropic-ai\nUser-agent: Claude-Web\nUser-agent: Amazonbot\nUser-agent: Bytespider\nUser-agent: Diffbot\nUser-agent: omgili\nUser-agent: cohere-ai\nUser-agent: MistralAI-Training\nUser-agent: meta-externalagent\nUser-agent: GoogleOther\nUser-agent: Google-CloudVertexBot\nUser-agent: Baiduspider\nUser-agent: PetalBot\nDisallow: /\n','text/plain; charset=utf-8','index,follow');
  if(path==='/sitemap-index.xml'){
   const locs=[ORIGIN+'/sitemap.xml',...Array.from({length:EFTA_SITEMAP_COUNT},(_,i)=>ORIGIN+'/sitemap-efta-'+(i+1)+'.xml')];
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(loc=>'<sitemap><loc>'+loc+'</loc></sitemap>').join('\n')+'\n</sitemapindex>\n';
@@ -162,7 +163,17 @@ export function identifierHostPolicy(req,res){
   const id='EFTA'+receipt[1].padStart(8,'0');
   if(path!=='/receipts/'+id)return redirect(req,res,ORIGIN+'/receipts/'+id+url.search);
   const e=entries.get(id);
-  if(e)return send(req,res,200,fs.readFileSync('/app/identifier-receipts/'+id+'.html','utf8'),'text/html; charset=utf-8',e.indexable?'index,follow':'noindex,follow');
+  if(e){
+   const rule=publicationRule(ORIGIN+path);
+   const canonical=rule?.canonical||ORIGIN+path;
+   const index=e.indexable&&!rule?.noindex&&canonical===ORIGIN+path;
+   const crumbs={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'Receipt cards',item:ORIGIN+'/archive'},
+    {'@type':'ListItem',position:2,name:id+' receipt card',item:ORIGIN+path}
+   ]};
+   const html=fs.readFileSync('/app/identifier-receipts/'+id+'.html','utf8').replace('</head>','<script type="application/ld+json">'+JSON.stringify(crumbs)+'</script></head>');
+   return send(req,res,200,html,'text/html; charset=utf-8',index?'index,follow':'noindex,follow');
+  }
   return send(req,res,404,'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+id+' unavailable | Grok Archive Hub</title><meta name="robots" content="noindex,follow"></head><body><main><h1>'+id+' — receipt unavailable</h1><p>No reviewed receipt card is published for this identifier.</p><form action="'+MAIN+'/search"><label>Search the archive <input name="q" value="'+id+'"></label><button>Search</button></form><p><a href="https://www.justice.gov/epstein/search">DOJ library search</a> · <a href="/archive">Published receipts</a></p></main></body></html>');
  }
  return false;

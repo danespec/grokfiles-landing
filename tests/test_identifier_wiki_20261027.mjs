@@ -66,7 +66,17 @@ assert.equal(request('/catalog/lookup?id='+sampleId).headers.Location,'https://w
 assert.equal(request('/catalog/lookup?id=../../../etc/passwd').status,400);
 assert.equal(request('/catalog/lookup?id='+sampleId,'POST').handled,false);
 assert.equal(request('/wiki').headers.Location,'https://wiki.grokarchivehub.com/');assert.equal(request('/methodology').headers.Location,'https://grokarchivehub.com/methodology');
-for(const e of registry.entries){const r=request('/receipts/'+e.id);assert.equal(r.status,200);assert.ok(r.body.includes('https://grokarchivehub.com/archive/'+e.id));assert.equal(r.headers['X-Robots-Tag'],'index,follow');}
+for(const entry of registry.entries){
+ const path='/receipts/'+entry.id, url='https://wiki.grokarchivehub.com'+path;
+ const r=request(path), policy=publicationRule(url);
+ const expected=entry.indexable && !policy?.noindex && policy?.canonical===url?'index,follow':'noindex,follow';
+ assert.equal(r.status,200);
+ assert.ok(r.body.includes('https://grokarchivehub.com/archive/'+entry.id));
+ assert.equal(r.headers['X-Robots-Tag'],expected,url);
+ assert.equal(request(path,'HEAD').headers['X-Robots-Tag'],expected,url);
+ assert.ok(r.body.includes('<meta name="robots" content="'+expected+'">'),url);
+ assert.ok(r.body.includes('BreadcrumbList'),url);
+}
 assert.ok(request('/archive').body.includes('property="og:url" content="https://wiki.grokarchivehub.com/archive"'));
 const xml=request('/sitemap.xml').body;
 const indexXml=request('/sitemap-index.xml').body;
