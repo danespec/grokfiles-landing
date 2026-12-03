@@ -7699,7 +7699,8 @@ function isV3ShellHtml(body) {
 
 const GAH_X_PROFILE_URL = "https://x.com/DaneMilSpec";
 const GAH_REDDIT_PROFILE_URL = "https://www.reddit.com/r/GrokArchiveHub/";
-const GAH_SOCIAL_PROFILE_URLS = [GAH_X_PROFILE_URL, GAH_REDDIT_PROFILE_URL, "https://www.instagram.com/grokarchivehub/", "https://www.youtube.com/@GrokArchiveHub"];
+const GAH_SUBSTACK_PROFILE_URL = "https://substack.com/@grokarchivehub";
+const GAH_SOCIAL_PROFILE_URLS = [GAH_X_PROFILE_URL, GAH_REDDIT_PROFILE_URL, "https://www.instagram.com/grokarchivehub/", "https://www.youtube.com/@GrokArchiveHub", GAH_SUBSTACK_PROFILE_URL];
 
 function v3CanonicalFromHtml(html) {
   return firstHtmlMatch(String(html || ""), /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)["']/i) || "";
@@ -7720,6 +7721,7 @@ function v3SocialProfilesHtml() {
       <span class="gah-social-label">Follow GAH</span>
       <a href="${GAH_X_PROFILE_URL}" target="_blank" rel="me noopener noreferrer">X @DaneMilSpec</a>
       <a href="${GAH_REDDIT_PROFILE_URL}" target="_blank" rel="me noopener noreferrer">Reddit r/GrokArchiveHub</a>
+      <a href="${GAH_SUBSTACK_PROFILE_URL}" target="_blank" rel="me noopener noreferrer">Substack @grokarchivehub</a>
     </div>`;
 }
 
