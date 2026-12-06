@@ -117,6 +117,7 @@ const laterEditorial=[
  'https://grokarchivehub.com/news/garcia-epstein-records-preservation-november-18-2026',
  'https://grokarchivehub.com/news/epstein-files-transparency-act-ii-discharge-petition-218-november-11-2026',
  'https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026',
+ 'https://grokarchivehub.com/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026',
  'https://grokarchivehub.com/news/house-oversight-majority-epstein-maxwell-report-november-10-2026',
 ];
 const baselineEditorial=inventory.filter(r=>r.url.startsWith('https://grokarchivehub.com/')&&!r.url.includes('/archive/EFTA')&&!publicationRule(r.url)?.noindex).map(r=>r.url);
