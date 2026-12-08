@@ -147,6 +147,24 @@
     var u; try { u = new URL(a.href, location.origin); } catch (_) { return; }
     if (/\.pdf$/i.test(u.pathname) || /\/pdf-lite(?:\.html)?$/.test(u.pathname)) event('evidence_source_click', {document_id: documentId(), destination_host: u.hostname, viewer: /pdf-lite/.test(u.pathname) ? 'pdf-lite' : 'source-pdf'});
   });
+  // Reading recommendations are editorial navigation, not evidence or automatic pageviews.
+  function readingClick(e) {
+    if (!e.isTrusted || e.defaultPrevented || (e.type === 'auxclick' ? e.button !== 1 : e.button !== 0) ||
+        navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    var card = a && a.closest('#gah-next-read, #gah-letter-next');
+    if (!card || !/^(gah-next-read|gah-letter-next)$/.test(card.id)) return;
+    var u; try { u = new URL(a.href, location.origin); } catch (_) { return; }
+    // Only canonical public editorial paths. Never send a query string, fragment or link text.
+    var editorial = /^\/(?:book-of-black|corrections|dispatches|document-autopsies|evidence-briefs|guides|investigations|methodology|news|reels|research)\/[a-z0-9-]+$/;
+    if (!/^https:\/\/(?:www\.)?grokarchivehub\.com$/.test(location.origin) ||
+        u.origin !== location.origin || !editorial.test(location.pathname) ||
+        !editorial.test(u.pathname) || u.pathname === location.pathname) return;
+    event('continue_reading_click', {page_location: location.origin + location.pathname,
+      link_url: u.origin + u.pathname, link_domain: u.hostname, link_id: card.id});
+  }
+  document.addEventListener('click', readingClick);
+  document.addEventListener('auxclick', readingClick);
   state(eligible ? 'awaiting-consent' : 'excluded');
   window.GAHAnalytics = Object.freeze({applyConsent: applyConsent, searchHeaders: function () {
     return eligible && granted && configured && location.origin === 'https://grokarchivehub.com' &&
