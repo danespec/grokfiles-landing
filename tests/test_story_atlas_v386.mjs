@@ -27,11 +27,11 @@ assert(html.includes('Florida supervision'));assert(html.includes('Declared NPA 
 for(const s of data.stories) assert(html.includes('id="story-'+s.id.toLowerCase()+'"'));
 console.log('PASS atlas routes, canonical, indexability, sitemap, exact JSON, HEAD, 85 unique story targets, P2 separation');
 
-assert.equal(data.version,'v3.91');
-assert.equal(data.stories.reduce((n,s)=>n+s.anchors.length,0),3875);
+assert.equal(data.version,'v3.92');
+assert.equal(data.stories.reduce((n,s)=>n+s.anchors.length,0),4054);
 assert.equal(data.counts.total_entries,235);
-assert.equal(data.counts.merged_delivery_references,3231);
-assert(html.includes('V3.91') && html.includes('4,395 listing entries processed'));
+assert.equal(data.counts.merged_delivery_references,3410);
+assert(html.includes('V3.92') && html.includes('5,393 listing entries processed'));
 const prior=JSON.parse(await fs.readFile(new URL('../content/story-atlas-v3122.json',import.meta.url),'utf8'));
 for(const before of prior.stories){
  const now=data.stories.find(s=>s.id===before.id);assert(now);
@@ -49,7 +49,7 @@ assert.match(data.stories.find(s=>s.id==='P24').stopping_point,/2020-01-31/);
 assert.equal(data.coverage_current.is_ds8_fully_read,false);
 assert.equal(data.coverage_current.partial_queue_total,3899+82+4+55+127);
 assert.equal(data.coverage_current.partial_image_overlap_ids,86);
-assert.equal(data.coverage_current.ds9_current.listing_entries_processed,4395);
+assert.equal(data.coverage_current.ds9_current.listing_entries_processed,5393);
 assert(html.includes('No current DS8 unopened total has been established'));
 assert(!html.includes('Gary Bloxsome (Interlochen'));
 assert(html.includes('withdrawn pending source review'));
@@ -76,4 +76,28 @@ const base52=JSON.parse(await fs.readFile(new URL("../content/story-atlas-v390.j
 for(const old of base52.stories){const now=data.stories.find(s=>s.id===old.id);for(const k of ["title","tier","endpoint","stopping_point","span","flags"])assert.deepEqual(now[k],old[k],old.id+":"+k);for(const a of old.anchors)assert(now.anchors.includes(a),old.id+": lost "+a);assert(now.entry_markdown.startsWith(old.entry_markdown));}
 assert.equal(data.counts.v3134_added_public_references,136);assert.equal(data.counts.v3134_held_references,2);assert.equal(data.counts.v3134_already_cited_references,1);assert.equal(data.zero_new_condensed_lines_v3134.length,3);for(const id of data.zero_new_condensed_lines_v3134)assert(data.citation_only_v3134.includes(id));assert(!data.stories.find(s=>s.id==="P17").anchors.some(a=>a.includes("EFTA00090036")));assert(html.includes("92 classification calls"));console.log("PASS cut 52 additive baseline preservation, holds and transparent validation");
 
-assert.equal(data.privacy_minimized_cut52_ids.length,38);for(const id of data.privacy_minimized_cut52_ids){assert(data.privacy_minimized_document_ids.includes(id));assert(!html.includes('href="/search?q='+id+'"'));assert(!html.includes('href="/archive/'+id+'"'));}assert(html.includes("28 unobtained media"));console.log("PASS cut 52 privacy-minimized references, no direct reader links and current coverage flags");
+assert.equal(data.privacy_minimized_cut52_ids.length,38);for(const id of data.privacy_minimized_cut52_ids){assert(data.privacy_minimized_document_ids.includes(id));assert(!html.includes('href="/search?q='+id+'"'));assert(!html.includes('href="/archive/'+id+'"'));}assert(html.includes("32 unobtained media"));console.log("PASS cut 52 privacy-minimized references, no direct reader links and current coverage flags");
+
+const base53 = JSON.parse(await fs.readFile(new URL('../content/story-atlas-v391.json', import.meta.url), 'utf8'));
+for (const old of base53.stories) {
+ const now = data.stories.find(story => story.id === old.id);
+ assert.deepEqual(now.anchors.slice(0, old.anchors.length), old.anchors);
+ assert(now.entry_markdown.startsWith(old.entry_markdown));
+ for (const key of ['title', 'tier', 'endpoint', 'stopping_point', 'span', 'flags']) assert.deepEqual(now[key], old[key]);
+}
+assert.equal(data.counts.v3135_added_public_references, 142);
+assert.equal(data.counts.v3135_already_cited_references, 1);
+assert.equal(data.counts.v3136_added_public_references, 37);
+assert.equal(data.counts.v3136_held_references, 1);
+assert(!data.stories.find(story => story.id === '3').anchors.some(anchor => anchor.includes('EFTA00094991')));
+const coverage54 = data.coverage_current.ds9_current.cut_54;
+assert.equal(coverage54.bates_text_matches_in_cut_pdfs + coverage54.bates_pages_located_in_additional_pdfs, coverage54.standalone_unavailable);
+assert.equal(coverage54.bates_pages_unlocated_after_followup, 0);
+assert.equal(coverage54.condensed_reads_reported, 106);
+assert.equal(data.privacy_minimized_cut53_54_ids.length, 176);
+for (const id of data.privacy_minimized_cut53_54_ids) {
+ assert(data.privacy_minimized_document_ids.includes(id));
+ assert(!html.includes(`href="/search?q=${id}"`));
+ assert(!html.includes(`href="/archive/${id}"`));
+}
+console.log('PASS cuts 53 and 54 preserve published stories, count only admitted references and distinguish retrieval from reading depth');

@@ -16,7 +16,7 @@ Menu
 [Skip to content](https://grokarchivehub.com/atlas/#main)
 [GAH GROK ARCHIVE HUB ](https://grokarchivehub.com/)
 
-THE DOCUMENTS, CONNECTED · V3.91
+THE DOCUMENTS, CONNECTED · V3.92
 
 # Story Atlas
 A map of connected stories in the public Epstein document corpus, built from the documents. Follow the people, events, and money through cited records to an endpoint—or the dated point where the trail goes cold.
@@ -25,7 +25,7 @@ A map of connected stories in the public Epstein document corpus, built from the
 **55** probable chains
 **150** fragments
 
-235 entries · Corpus scope: 1,380,938 documents · 2026-12-07
+235 entries · Corpus scope: 1,380,938 documents · 2026-12-08
 [Explore the stories ↓](https://grokarchivehub.com/atlas/#story-index)[Download the data ↗](https://grokarchivehub.com/atlas/data.json)
 
 **A survey, not a census.** These are mapped stories from surveyed material, not the total number of stories in the files. A confirmed chain confirms only the claim described in that entry. Association does not establish wrongdoing; allegations remain allegations; a proposed meeting does not establish attendance. [See exactly what was examined.](https://grokarchivehub.com/atlas/#coverage)
@@ -939,6 +939,18 @@ Cut 52 correction note — [EFTA00090773](https://grokarchivehub.com/search?q=EF
 Cut 52 correction note — [EFTA00020141](https://grokarchivehub.com/search?q=EFTA00020141): the duplicate affidavit [EFTA00089056](https://grokarchivehub.com/search?q=EFTA00089056) adds reported witness-account and employee travel details to the carried affidavit summary. These are statements in a probable-cause affidavit, not findings. Identifying circumstances omitted; no duplicate anchor.
 
 Cut 52 travel-chain extension — [EFTA00089817](https://grokarchivehub.com/search?q=EFTA00089817) / [EFTA00089841](https://grokarchivehub.com/search?q=EFTA00089841): Ren reports a distinct June 12, 2019 Los Angeles travel-approval leg in the same chain. Approval only; interview contents and completed participation are not established. Cross-reference pending source-family review, no additional anchor counted.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091240 , EFTA00091386 , EFTA00091413 , EFTA00091448 , EFTA00091454 , EFTA00091644 , EFTA00091904 , EFTA00091916 , EFTA00091918 , EFTA00091924 , EFTA00091928 , EFTA00091979 , EFTA00092016 , EFTA00092030 , EFTA00092056 , EFTA00092059 , EFTA00092078 , EFTA00092081 , EFTA00092097 , EFTA00092100 , EFTA00092104 , EFTA00092358 , EFTA00092363 , EFTA00092410 , EFTA00092872 , EFTA00092926 , EFTA00092966 , EFTA00092968 . These references do not add independent findings.
+
+**Data Set 9 cut 54 update.**
+
+EFTA00094832 : On May 13–14, 2019 SDNY followed up with the FBI about shipping the Florida case files and proposed coordinating vendor access at SDNY. The correspondence records a request and a plan. Delivery is unverified in this record.
+
+The July 11, 2019 bank and card-record subpoenas are one investigative step. The requests identify the categories sought. They establish no production or underlying transaction.
+
+**Citation-only locators:** EFTA00094834 , EFTA00094863 , EFTA00094867 , EFTA00094876 , EFTA00094883 , EFTA00094953 , EFTA00094959 , EFTA00095048 , EFTA00097167 , EFTA00097169 , EFTA00097178 , EFTA00097184 , EFTA00097211 , [EFTA00097221](https://grokarchivehub.com/search?q=EFTA00097221), [EFTA00097227](https://grokarchivehub.com/search?q=EFTA00097227), EFTA00097241 , EFTA00097253 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 4 MCC detention and death Confirmed Verification: V-C
@@ -1307,6 +1319,14 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078028](https://wiki.grokarc
 [EFTA00089244](https://wiki.grokarchivehub.com/archive/EFTA00089244) — August 12, 2019 BOP responded to a family request to preserve and produce detention records; a response, not proof of a complete production.
 
 [EFTA00089865](https://wiki.grokarchivehub.com/archive/EFTA00089865) — July 25, 2019 counsel requested preservation of surveillance recordings concerning the earlier detention incident; request does not establish preservation or footage availability.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091314 , EFTA00091322 , EFTA00091426 , EFTA00091654 , EFTA00091769 , EFTA00091809 , EFTA00091946 , EFTA00092382 , EFTA00092792 , EFTA00092796 , EFTA00092803 , EFTA00092827 , EFTA00092829 , EFTA00092831 , EFTA00092833 , EFTA00092835 , EFTA00092837 , EFTA00092839 , EFTA00092841 , EFTA00092843 , EFTA00092845 , EFTA00092847 , EFTA00092849 , EFTA00092851 , EFTA00092853 , EFTA00092855 , EFTA00092859 , EFTA00092863 , EFTA00092867 , EFTA00092957 , EFTA00092961 , EFTA00092977 , EFTA00092986 , EFTA00092999 , EFTA00094035 , EFTA00094117 . These references do not add independent findings.
+
+**Data Set 9 cut 54 update.**
+
+**Citation-only locators:** EFTA00094826 , EFTA00094878 , EFTA00094924 , EFTA00094927 , EFTA00094938 , EFTA00094957 , EFTA00094971 , EFTA00094984 , EFTA00094988 , EFTA00095050 , EFTA00097207 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 5 Maxwell case Confirmed Verification: V
@@ -2110,6 +2130,16 @@ EFTA00090648 — February–March 2020 correspondence concerns a proposed volunt
 [EFTA00090964](https://wiki.grokarchivehub.com/archive/EFTA00090964) — January 25, 2021 SDNY requested batches for search-warrant database review; request, not a completed-review count.
 
 Cut 52 correction note — [EFTA00016784](https://grokarchivehub.com/search?q=EFTA00016784): full-read comparison with [EFTA00089447](https://wiki.grokarchivehub.com/archive/EFTA00089447) adds the defense expert analysis of the Peterson matter, ministerial discretion and the EU–US Agreement. This is the expert opinion, not a French court finding; no duplicate anchor.
+
+**Data Set 9 cut 53 update.**
+
+EFTA00091013 : A March 10, 2021 SDNY FOIA tracking snapshot records how several Epstein-related requests were routed or handled. The tracker describes administrative status as of that date and does not establish what was ultimately disclosed.
+
+**Citation-only locators:** EFTA00091228 , EFTA00091242 , EFTA00091257 , EFTA00091294 , EFTA00091328 , EFTA00091377 , EFTA00091388 , EFTA00091429 , EFTA00091595 , EFTA00091620 , EFTA00091629 , EFTA00091631 , EFTA00091648 , EFTA00091652 , EFTA00091659 , EFTA00091663 , EFTA00091692 , EFTA00091693 , EFTA00091812 , EFTA00091824 , EFTA00091827 , EFTA00091834 , EFTA00091875 , EFTA00092007 , EFTA00092109 , EFTA00092277 , EFTA00092305 , EFTA00092399 , EFTA00092408 , EFTA00092419 , EFTA00092637 , EFTA00092638 , EFTA00092722 , EFTA00092725 , EFTA00092730 , EFTA00092732 , EFTA00092734 , EFTA00092744 , EFTA00092752 , EFTA00092881 , EFTA00093008 , EFTA00093448 , EFTA00093482 , EFTA00093490 , EFTA00093507 , EFTA00093509 , EFTA00093638 , EFTA00094028 , EFTA00094127 . These references do not add independent findings.
+
+**Data Set 9 cut 54 update.**
+
+**Citation-only locators:** EFTA00094756 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 6 Rothstein/Edwards Ponzi dispute Confirmed Verification: V
@@ -2261,6 +2291,14 @@ Additional source-crew material: [EFTA01017472](https://grokarchivehub.com/searc
 **DS9 cut 51 — v3.133 additions:**
 
 [EFTA00086727](https://grokarchivehub.com/search?q=EFTA00086727) — On Jan 24–25, 2015 Maxwell emailed Epstein asking him to have someone say she was his girlfriend — 'I think she was from end 99 to 2002' — and Epstein replied that she had done nothing wrong and should 'go outside, head high, not as an esacping convict,' adding that Lisa Svenson, 'the swedish ocean ambassador,' had told him 'no one on her ocean panel takes this stuff seriously' and she would be welcome at an ocean conference. A dated run-up to the September 2015 defamation complaint; the 'from end 99 to 2002' framing is Maxwell's requested wording, not an established relationship span, and the ocean-conference invitation is Epstein's report of what Svenson said, not a shown invitation.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091353 . These references do not add independent findings.
+
+**Data Set 9 cut 54 update.**
+
+**Citation-only locators:** EFTA00097394 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 8 Epstein–Bannon contact Confirmed Verification: AV
@@ -2812,6 +2850,18 @@ v3.127 extension (DS9 reading pass, cut 45). [EFTA00077218](https://grokarchiveh
 [EFTA00089485](https://grokarchivehub.com/search?q=EFTA00089485) — May 18, 2021 Pretrial Services transmitted diversion documentation ahead of the May 20 deferred prosecution agreements; no additional disposition inferred.
 
 [EFTA00089598](https://wiki.grokarchivehub.com/archive/EFTA00089598) — September 9–10, 2020 prosecutors sought a BOP report for the corrections-officer prosecution; request, not production established.
+
+**Data Set 9 cut 53 update.**
+
+EFTA00091633 : A June 5, 2020 Rule 16 defense request in the MCC guards case sought institutional records, including logs and surveillance records. The request shows the scope of material sought. Production requires separate confirmation.
+
+**Citation-only locators:** EFTA00092389 , EFTA00092745 , EFTA00092819 , EFTA00093512 . These references do not add independent findings.
+
+**Data Set 9 cut 54 update.**
+
+EFTA00094815 : The government’s December 31, 2019 discovery letter in the MCC guards case lists surveillance, count slips, logs, and other categories in its production inventory. The inventory alone cannot establish the completeness or contents of each listed item.
+
+**Citation-only locators:** EFTA00094932 , EFTA00094944 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 25 DOJ Office of Professional Responsibility investigation of the 2008 NPA Confirmed Verification: V
@@ -2890,6 +2940,10 @@ Additional source-crew material: [EFTA00077309](https://grokarchivehub.com/searc
 **DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
 
 [EFTA00088965](https://grokarchivehub.com/search?q=EFTA00088965) — April 3, 2020 SDNY notified counsel of possible OPR outreach concerning the original plea agreement; possible contact, not proof it occurred.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091430 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 26 Hyperion Air sells the S-76C++ helicopter N722JE for $1.8M Confirmed Verification: V
@@ -2954,6 +3008,10 @@ v3.6 (WS-D) extension — Jan–Feb 2019 acquisition prologue: Jan 29 ([EFTA0102
 [EFTA00085903](https://wiki.grokarchivehub.com/archive/EFTA00085903) — In Aug 2010 a Declaration of International Operations was prepared stating that the Bell 407 helicopter N491GM (serial 53375), then owned by Freedom Air International, Inc., was scheduled to make an international flight on Aug 6, 2010, departing West Palm Beach, Florida, for a Caribbean destination, with expedited FAA registration requested in support of that flight; on Aug 13, 2010 the AIC Title Service agent wrote that, as instructed by phone, she would NOT submit the declaration of international operations form. A scheduled flight on a form that was prepared but not submitted — whether the flight took place is not established, and the declaration is not evidence of a completed flight.
 
 [EFTA00087596](https://grokarchivehub.com/search?q=EFTA00087596) — In emails of Aug 17–Sep 29, 2021 an FAA Law Enforcement Assistance Program special agent traced Epstein-linked aircraft registrations for SDNY. Beyond the N722JE chain already carried via [EFTA00021666](https://grokarchivehub.com/search?q=EFTA00021666), the same emails trace: the 2007 Gulfstream G550, serial 5173, tail N415LM→N2121E→N212JE, sold by an oil company to Plan D LLC on Mar 29, 2017, whose FAA statement listed Epstein as a member and Visoski as manager; N212JE was reported at a Georgia airport hangar on Aug 14, 2019 and flew Jul 7, 2019 Paris→Teterboro and Jul 11, 2019 Teterboro→Georgia, before its Dec 22, 2020 sale (Plan D→Six G Aviation→N550GP LLC) and re-registration as N550GP in Feb–Mar 2021; the 1969 727, serial 20115, sold Jan 19, 2001 to JEGE Inc, tail N908JE from Apr 2001, registration cancelled Oct 5, 2019, Part 125 certificated with Epstein as CEO, about 25 seats with a kitchen and bedroom, private business not charter; the 1974 Gulfstream G-1159B, serial 151, sold in 1994 to Hyperion Air Inc (Rodgers chief pilot, Epstein president), tail N9091E from May 1994, sold Nov 2013 to another buyer and deregistered Dec 2, 2014 for export; the 2001 Bell 430, serial 49078, registered Mar 2012 to Hyperion Air Inc, tail N331JE from Jun 2012, transferred Aug 2013 to Hyperion Air LLC, sold May 2020 to an aircraft-leasing company and re-tailed N430D in Jul 2020; the 1997 Sikorsky S-76C, serial 760472, tail N162AE→N162AD in Aug 2011 under Freedom Air International, sold Feb 9, 2012 to a Brazilian leasing company and deregistered Apr 10, 2013 for export; the 1988 Gulfstream G-IV, serial 1085, tail N423TT→N212JE (Jul 2013)→N120JE (Aug 2017), with a Jun 2019 $2,800,000 aircraft security agreement (JEGE Inc as assignor, a named individual as secured party) and a 2019 statement listing Aviation Development Group LLC as member and a named individual as manager, the FAA contact adding his suspicion that the manager bought JEGE LLC including the aircraft; the Bell 407, serial 53375, sold Oct 30, 2002 to Air Ghislaine Inc, registered Nov 13, 2002 as N491GM, sold Apr 30, 2012 to a Canadian helicopter company and deregistered May 7, 2012 for export; and fractional 6.25% jet shares (N787TA, N439LX) held via Flight Options in 2009–2011. The FAA contact also wrote that he did not see Epstein's name on any of the FAA paperwork. FAA registration records as traced by the contact; the purchase is the contact's suspicion, not a finding; dates are as printed.
+
+**Data Set 9 cut 54 update.**
+
+EFTA00097261 : An October 15, 2019 call memorandum records a prospective buyer’s concern about forfeiture in connection with a possible helicopter purchase. The acquisition timing stated by the buyer’s side remains attributed to that side. This call documents negotiations and records no completed transaction.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 27 The Interlochen subpoenas: tuition inquiry → student-records subpoena → trial prep Confirmed Verification: V
@@ -3020,6 +3078,10 @@ EFTA00089762 — May 20, 2021 discovery-production letter identifies Interlochen
 EFTA00089960 , EFTA00089962 — November 17, 2021 SDNY requested further admissions-file materials from the school; request only, identifying details omitted. (One evidence family; additional copies are citation-only.)
 
 EFTA00090261 — 1993–1997 Interlochen correspondence carried as a government trial exhibit; correspondence record, not independent proof of allegations.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00092436 , EFTA00092440 , EFTA00092633 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 28 Radar Online / National Enquirer FOIA pursuit → case closed Confirmed Verification: V
@@ -3342,6 +3404,10 @@ Additional source-crew material: [EFTA00600054](https://grokarchivehub.com/searc
 [EFTA00085709](https://grokarchivehub.com/search?q=EFTA00085709) — Exhibit 462-1 to the Government's Jun 24, 2019 remedies response (Doc 462) is a May 7, 2019 letter from the U.S. Attorney for the Northern District of Georgia to petitioners' counsel Paul G. Cassell, ahead of a May 9 call. He writes that NDGA's first letter to Cassell, on Mar 6, 2019, committed to a 'full and open discussion' with the clients, and that his Apr 30, 2019 letter expressed a desire to confer with each victim in person if the victim wished; that Cassell had consulted with only a subset of the victims; that victims are likely to hold varying opinions about an appropriate remedy, including victims likely to oppose rescission of the non-prosecution agreement; that the government is considering all remedies previously proposed in briefing, including rescission; and that mediation is contemplated after the parties brief their positions and remedies. The letter is the Government's representation of its outreach; the Mar 6 and Apr 30, 2019 letters themselves are not in the text read, and no victim's view is quoted directly. This copy is a near-duplicate of the already-anchored Doc 462 ([EFTA00010542](https://grokarchivehub.com/search?q=EFTA00010542)); the anchor is on Exhibit 462-1 only.
 
 [EFTA00086375](https://grokarchivehub.com/search?q=EFTA00086375) — On May 30, 2017 the United States moved (FGJ No. 07-103 (WPB)) for permission to disclose redacted grand-jury material for filing in the CVRA suit, Jane Doe 1 and Jane Doe 2 v. United States, No. 08-80736-Civ-Marra. The motion's narrative records the sequence behind it: in September 2006, as part of the investigation named 'Operation Leap Year,' the United States served a grand jury subpoena on a witness identified as a potential victim of Epstein; she retained James Eisenberg, Esq., and Epstein paid for that representation; Eisenberg said she would assert her Fifth Amendment privilege if forced to appear and that the Government needed immunity under 18 U.S.C. §§ 6001–6003 and a compulsion order; a September 21, 2006 letter records that she would give neither a statement under the immunity offered with its use-immunity exception nor testimony on Fifth Amendment grounds, and required a formal grant of immunity before saying anything; in January 2007 a new subpoena issued under West Palm Beach Federal Grand Jury #07-103; on January 24, 2007 the Government wrote to Eisenberg enclosing the subpoena; on February 1, 2007 Eisenberg replied, saying the use-immunity offer 'fell far short of granting the functional equivalent of DOJ immunity'; on February 5, 2007 the Government provided two proposed use-immunity letters; on February 12, 2007 Eisenberg wrote detailing the refusal to testify without a compulsion order; in April 2007, after Justice Department authorization, the United States filed a sealed motion to compel, with a new subpoena commanding appearance on Tuesday, April 24, 2007 at 1:00 p.m.; and on April 16, 2007 the Court granted the motion in a sealed order, the court having empaneled FGJ 07-103. In 2008 the witness became a petitioner in the Jane Doe suit, proceeding as 'Jane Doe 2' because she was a minor during the criminal activity, while she was an adult during all proceedings related to the grand jury subpoena. The May 30, 2017 motion said Jane Doe 2's declaration in support of her summary-judgment motion was 'contradicted by' the exhibits and asked to disclose redacted versions of them to avoid injustice in the suit, under Fed. R. Crim. P. 6(e)(3)(E)(i); in May 2017 (day not printed in the text) a judge granted the motion, finding particularized need and permitting disclosure of the redacted exhibit and its filing in the public portion of the CVRA case. The 'contradicted' characterization is the Government's argument in support of disclosure, not a finding; the Eisenberg letters carry the witness's lawyer's representations, not findings; and the witness's name is redacted in the text layer. The 143-page package was full-text scanned; this anchor rests on the motion body, read in full.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091238 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P2 Florida supervision Probable Verification: V
@@ -3533,6 +3599,10 @@ EFTA00088095 — July 26–28, 2020 correspondence concerns an updated Touhy res
 EFTA00088111 — August 2, 2020 internal discussion considered whether discretionary Touhy production could be a disclosable Giglio benefit; legal discussion, not a court ruling.
 
 EFTA00090476 — July 8, 2021 civil counsel renewed a request for government documentary and tangible evidence; request only, personal information omitted.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091297 , EFTA00091656 , EFTA00091897 , EFTA00092308 , EFTA00092337 , EFTA00093641 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P4 Apollo / Leon Black: Dechert review → Senate Finance inquiry Probable Verification: V
@@ -3726,6 +3796,10 @@ Additional source-crew material: [EFTA00074147](https://grokarchivehub.com/searc
 [EFTA00090633](https://grokarchivehub.com/search?q=EFTA00090633), [EFTA00090637](https://grokarchivehub.com/search?q=EFTA00090637) — December 2019 SDNY correspondence requests and discusses bank regulatory reports; correspondence family, not an independent determination of wrongdoing. (One evidence family; additional copies are citation-only.)
 
 [EFTA00090638](https://wiki.grokarchivehub.com/archive/EFTA00090638), [EFTA00090639](https://grokarchivehub.com/search?q=EFTA00090639) — March 3, 2020 bank counsel's response to grand-jury subpoenas; described production, not independently verified completeness. (One evidence family; additional copies are citation-only.)
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091669 , EFTA00091671 , EFTA00091716 , EFTA00091807 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P9 LSJ Employees / LSJE island operating account Probable Verification: V-C; v3.3 WS5: Sep 5, 2019 date confirmed from the page image (p.12)
@@ -3981,6 +4055,10 @@ Additional source-crew material: [EFTA00077370](https://grokarchivehub.com/searc
 [EFTA00090545](https://wiki.grokarchivehub.com/archive/EFTA00090545) — June 3, 2020 UK counsel correspondence reports what the UK Central Authority told them about a US request; attributed account, not completed testimony.
 
 [EFTA00090619](https://grokarchivehub.com/search?q=EFTA00090619) — November 21, 2019 journalist inquiry about possible questioning; a media inquiry, not an investigative outcome. (Citation-only / overlap review; not independent proof.)
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00092277 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P14 Ruemmler counsel arc Probable Verification: V
@@ -4175,6 +4253,10 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078008](https://wiki.grokarc
 [EFTA00088701](https://grokarchivehub.com/search?q=EFTA00088701) — September 10, 2020 Times cross-motion brief describes prior FOIA activity; litigant account, high-overlap reference. (Citation-only / overlap review; not independent proof.)
 
 [EFTA00089864](https://grokarchivehub.com/search?q=EFTA00089864) — May 2, 2021 prosecution correspondence discusses preservation in the FOIA production; not proof of comprehensive preservation.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091619 , EFTA00094116 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P19 Epstein's successive wills, 2001–2014 Probable Verification: V
@@ -4349,6 +4431,10 @@ v3.66 extension (DS8 deepening pass, cut 29). [EFTA00029170](https://grokarchive
 
 v3.6 (WS-D) extension — Forfeiture-subfile legs shared with Story 3: Jun 24, 2019 FBI forfeiture-subfile opening ([EFTA01227226](https://grokarchivehub.com/search?q=EFTA01227226), HEAD) — Jul 8, 2019 title search/appraisal for 9 E 71st St; Aug 21, 2019 Great St. James deeds ([EFTA01227326](https://grokarchivehub.com/search?q=EFTA01227326), HEAD) — Jan 18, 2016 $17.5M + Jan 21, 2016 $5M to GREAT ST JIM LLC. HEAD: [EFTA01227426](https://grokarchivehub.com/search?q=EFTA01227426), [EFTA01249981](https://grokarchivehub.com/search?q=EFTA01249981) (Priscilla Doe complaint — allegations as pleaded), [EFTA01250239](https://grokarchivehub.com/search?q=EFTA01250239).
 **Restored in v3.84 (WS-A)** — live-line DS8 prose missing from the v3.83 merge, restored verbatim from the live v3.82 line:
+
+**Data Set 9 cut 54 update.**
+
+**Citation-only locators:** EFTA00097218 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P21 Government of the U.S. Virgin Islands v. Epstein estate Probable Verification: V
@@ -4398,6 +4484,10 @@ Additional source-crew material: [EFTA00077998](https://grokarchivehub.com/searc
 **DS9 cut 50 — v3.132 additions:**
 
 [EFTA00084265](https://grokarchivehub.com/search?q=EFTA00084265) — On Apr 2, 2020 the Government of the U.S. Virgin Islands sent a Touhy request to the Office of Justice Programs' SMART Office in connection with its Superior Court case ST-2020-CV-14 against the Estate of Jeffrey E. Epstein, seeking all information on every occasion Epstein traveled outside the United States from his registration as a sex offender in June 2008 until August 2019, including destinations and any information provided to or by SMART under SORNA. On Apr 23, 2020 the SMART Office replied that it does not, and has never, maintained any records or files on individual sex offenders, nor does it track, monitor, or receive notifications regarding their international travel, and therefore had no information responsive to the request. The same day, the U.S. Marshals Service told SDNY it had received the Touhy request and OJP's response, that USMS was the more logical recipient, and that it would coordinate the response with the U.S. Attorney's Office in the Virgin Islands. A request and a negative reply; no travel records were produced by SMART.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091624 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P22 U.S.–France cooperation on the Brunel investigation Probable Verification: V-C
@@ -4460,6 +4550,10 @@ Additional source-crew material: [EFTA00077200](https://grokarchivehub.com/searc
 [EFTA00090290](https://grokarchivehub.com/search?q=EFTA00090290) — January 8, 2021 US Central Authority sent France a mutual legal assistance request concerning a voluntary interview and records; request sent, completion not shown.
 
 [EFTA00090630](https://grokarchivehub.com/search?q=EFTA00090630) — November 28, 2019 French judicial police correspondence described responsibility for the French investigation; agency description, not a finding.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00092518 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P23 The Epstein Victims' Compensation Program — contested design, then an operating fund Probable Verification: V
@@ -4551,6 +4645,14 @@ Additional source-crew material: [EFTA00040555](https://grokarchivehub.com/searc
 **DS9 cut 51 — v3.133 additions:**
 
 [EFTA00087286](https://grokarchivehub.com/search?q=EFTA00087286) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
+
+**Data Set 9 cut 53 update.**
+
+**Citation-only locators:** EFTA00091626 , EFTA00093467 . These references do not add independent findings.
+
+**Data Set 9 cut 54 update.**
+
+**Citation-only locators:** EFTA00094903 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P24 The estate probate opens — will, petition, $577.7M inventory Probable Verification: V
@@ -6219,7 +6321,7 @@ F-40-1. Post-death fund holds: Honeycomb, Aug 2019 (WS3). EFTA00068100 (DS9, 1 p
 - F-39-1. Bruce Green's filed correction of a professional-role attribution. EFTA00011025 (1 p., filed Sep 4, 2019 in 19-cr-490, Doc. 55) responds to remarks at the Aug 27 hearing: Green says he had never been counsel to Epstein, his estate, or anyone in an Epstein-related case. He distinguishes an expert declaration supporting a motion to disqualify Boies and his firm in a related defamation case from serving as counsel or advocate, and says that expert work ended in June. This is Green's own correction, not an adjudicated finding; it prevents an unsupported counsel-role inference. Single filed letter, no resolution of the underlying litigation established here. Classification: fragment. Links: Story 3, P3.
 
 ## Verification and review scope
-v3.91 merges cut 52 into preserved v3.90. 136 added reference entries, 1 already cited and 2 held. 38 added entries are citation-only, not independent proofs. Crew-reported 33/33 primary, 24/25 independent. Near-duplicate threshold check FAILED; 92 classification calls remain for re-adjudication. Source packet and seen.pkl withheld under standing privacy protocol; original source-level validation not repeated. No new public identity mapping. The Touhy comparison EFTA00089731 / EFTA00023326 and warrant image check EFTA00089045 remain open. EFTA00090036 held as fragment candidate, not a P17 extension. DS9 4,395 listing entries processed; DS8 and DS9 incomplete. No current DS8 unopened total has been established.
+Public v3.92 incorporates research cut v3.136 through Data Set 9 cuts 53 and 54. Adds 179 story-reference entries, including 174 citation-only entries; 1 references were already cited or repeated and 1 privacy-sensitive reference was held. Citations do not count as independent proofs. The source crew reported 5,393 listing entries processed. Cut 54 recorded 371 unavailable standalone URLs; 351 Bates IDs matched text in retrieved PDFs and the remaining 20 were located in three additional host PDFs. Those retrieval matches do not change reported reading depth. Cut 54 reports 33/33 primary and 24/25 independent checks. The near-duplicate threshold check FAILED. Cut 52 disclosed 92 classification calls requiring re-adjudication. Original full-corpus validation was not repeated. No current DS8 unopened total has been established. DS8 and DS9 remain incomplete.
 **Completed DS8 passes through v3.82:** the actionable first-open pass, non-protected substantive deepening pass, and 1,050-document protected pass are complete at their stated depths. The protected pass added 191 anchors. The v3.82 baseline contains 2,458 story-anchor references across all sets, 82 mapped stories and 139 fragments. These are surveyed counts, not a corpus census.
 The inherited 4,167-document partial queue now comprises 3,899 condensed text-layer reads, 82 opening-only reads, four structure scans, 55 near-duplicates with residual lines read, and 127 bulk items dropped after earlier screening. The image queue contains 223 lower-confidence OCR reads and 165 “No Images Produced” placeholders. The two queues overlap by 86 IDs and must not be added as distinct-document totals. The two earlier capped skips were characterized without an established story connection.
 **Reading method:** condensed reads inspect lines not already read in another document or packet, omitting repeated lines, selected address headers and confidentiality footers. This does not establish human review or a full page-image audit. Opening-only reads and scans are not full reads. A dropped bulk item is a screening decision, not proof it contains no story.
@@ -6352,6 +6454,6 @@ EXPLICIT OPEN ENDS
 - Anchor eligibility: IDs previously mentioned only in queue notes or range boundaries were excluded by the crew’s strict novelty check. They are not silently added here; a mention alone does not establish a substantive citation.
 - [“Lawrence H. Summers” in the 2014 will](https://grokarchivehub.com/atlas/#story-p19): identity with P12’s Larry Summers is not established; no document states the equation.
 - [Nidal / “Ronen Cohen”](https://grokarchivehub.com/atlas/#story-13): whether they are different people is not established. The Barak-traveled-as-Cohen hypothesis remains unproven.
-- DS9: current ledger records seven unavailable entries and 28 unobtained media. The torrent route is deferred; unavailable material is not classified as deleted.
+- DS9: earlier cuts reported seven unavailable entries; the current ledger reports 32 unobtained media. See coverage for the Cut 54 standalone URLs and recovered Bates pages. The torrent route is deferred; unavailable material is not classified as deleted.
 
 [Wiki receipt cards](https://wiki.grokarchivehub.com/) · [Identifier dossiers](https://grokarchivehub.com/archive/ids)
