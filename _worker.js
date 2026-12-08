@@ -8602,6 +8602,10 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
   if (!/src=["']\/agent-tools\.js["']/i.test(body)) {
     body = body.replace(/<\/head>/i, '  <script src="/agent-tools.js?v=20261021" defer></script>\n</head>');
   }
+  if (cleanPath(policyPath) === "/investigations/hold-the-letter" && !body.includes('id="gah-letter-next"')) {
+    const next = `<section id="gah-letter-next" aria-label="Continue reading"><h2>Who got to review the letters?</h2><p>Epstein’s lawyers raised objections to the wording. What chance did victims have to weigh in before prosecutors signed the agreement?</p><p><a href="/investigations/epstein-npa-defense-access-victim-notification">Read the timeline of defense access and victim notification →</a></p></section>`;
+    body = body.replace('<p class="caption">Next path:', next + '$&');
+  }
   body = enhanceEditorialAuthorship(body, canonical);
   return ensureConsentScript(applyAdsensePlacements(body, policy, env), env, policyPath);
 }
