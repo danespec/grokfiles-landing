@@ -27,11 +27,11 @@ assert(html.includes('Florida supervision'));assert(html.includes('Declared NPA 
 for(const s of data.stories) assert(html.includes('id="story-'+s.id.toLowerCase()+'"'));
 console.log('PASS atlas routes, canonical, indexability, sitemap, exact JSON, HEAD, 85 unique story targets, P2 separation');
 
-assert.equal(data.version,'v3.90');
-assert.equal(data.stories.reduce((n,s)=>n+s.anchors.length,0),3739);
+assert.equal(data.version,'v3.91');
+assert.equal(data.stories.reduce((n,s)=>n+s.anchors.length,0),3875);
 assert.equal(data.counts.total_entries,235);
-assert.equal(data.counts.merged_delivery_references,3095);
-assert(html.includes('V3.90') && html.includes('3,897 listing entries processed'));
+assert.equal(data.counts.merged_delivery_references,3231);
+assert(html.includes('V3.91') && html.includes('4,395 listing entries processed'));
 const prior=JSON.parse(await fs.readFile(new URL('../content/story-atlas-v3122.json',import.meta.url),'utf8'));
 for(const before of prior.stories){
  const now=data.stories.find(s=>s.id===before.id);assert(now);
@@ -49,7 +49,7 @@ assert.match(data.stories.find(s=>s.id==='P24').stopping_point,/2020-01-31/);
 assert.equal(data.coverage_current.is_ds8_fully_read,false);
 assert.equal(data.coverage_current.partial_queue_total,3899+82+4+55+127);
 assert.equal(data.coverage_current.partial_image_overlap_ids,86);
-assert.equal(data.coverage_current.ds9_current.listing_entries_processed,3897);
+assert.equal(data.coverage_current.ds9_current.listing_entries_processed,4395);
 assert(html.includes('No current DS8 unopened total has been established'));
 assert(!html.includes('Gary Bloxsome (Interlochen'));
 assert(html.includes('withdrawn pending source review'));
@@ -71,3 +71,9 @@ assert.equal(data.counts.v3131_added_public_references,168);assert.equal(data.co
 const base50=JSON.parse(await fs.readFile(new URL("../content/story-atlas-v388.json",import.meta.url),"utf8"));for(const old of base50.stories){const now=data.stories.find(s=>s.id===old.id);assert.equal(now.stopping_point,old.stopping_point);assert.equal(now.tier,old.tier);for(const a of old.anchors)assert(now.anchors.includes(a));assert(now.entry_markdown.startsWith(old.entry_markdown));}assert.equal(data.counts.v3132_added_public_references,131);assert.equal(Object.keys(data.provisional_account_labels_v3132).length,5);assert.equal(data.citation_families_v3132.Maxwell_Doc_36.length,2);assert(html.includes("pp. 81–86"));console.log("PASS cut 50 preservation, duplicate family, approved labels and Doc 22 correction");
 
 const base51=JSON.parse(await fs.readFile(new URL("../content/story-atlas-v389.json",import.meta.url),"utf8"));for(const old of base51.stories){const now=data.stories.find(s=>s.id===old.id);assert.equal(now.stopping_point,old.stopping_point);assert.equal(now.tier,old.tier);for(const a of old.anchors)assert(now.anchors.includes(a));assert(now.entry_markdown.startsWith(old.entry_markdown));}assert.equal(data.counts.v3133_added_public_references,149);assert.equal(data.citation_families_v3133.April28_2021_DPA_status.length,3);assert(html.includes("property handover, not a second interview"));assert(html.includes("Order-date qualification"));console.log("PASS cut 51 preservation, duplicate family, identity holds and corrections");
+
+const base52=JSON.parse(await fs.readFile(new URL("../content/story-atlas-v390.json",import.meta.url),"utf8"));
+for(const old of base52.stories){const now=data.stories.find(s=>s.id===old.id);for(const k of ["title","tier","endpoint","stopping_point","span","flags"])assert.deepEqual(now[k],old[k],old.id+":"+k);for(const a of old.anchors)assert(now.anchors.includes(a),old.id+": lost "+a);assert(now.entry_markdown.startsWith(old.entry_markdown));}
+assert.equal(data.counts.v3134_added_public_references,136);assert.equal(data.counts.v3134_held_references,2);assert.equal(data.counts.v3134_already_cited_references,1);assert.equal(data.zero_new_condensed_lines_v3134.length,3);for(const id of data.zero_new_condensed_lines_v3134)assert(data.citation_only_v3134.includes(id));assert(!data.stories.find(s=>s.id==="P17").anchors.some(a=>a.includes("EFTA00090036")));assert(html.includes("92 classification calls"));console.log("PASS cut 52 additive baseline preservation, holds and transparent validation");
+
+assert.equal(data.privacy_minimized_cut52_ids.length,38);for(const id of data.privacy_minimized_cut52_ids){assert(data.privacy_minimized_document_ids.includes(id));assert(!html.includes('href="/search?q='+id+'"'));assert(!html.includes('href="/archive/'+id+'"'));}assert(html.includes("28 unobtained media"));console.log("PASS cut 52 privacy-minimized references, no direct reader links and current coverage flags");

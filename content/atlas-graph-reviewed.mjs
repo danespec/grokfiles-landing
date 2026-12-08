@@ -6,11 +6,11 @@
 // merged v3.86 rebind preserves the existing citation memberships, not new edges.
 export const ATLAS_GRAPH_MODEL_REBIND = Object.freeze({
   model_publication_sha256:"ab1a5c339cc025ea50b1b9d430f11ab699273aadc4a5777440ffb25002375760",
-  published_data_sha256:"0442396431a28f8c43278b44bd83380a86ae190150325c91e7d3ffcbcd4f90cb",
+  published_data_sha256:"743f69651c82fb89e50f24e083969c837500efbb56e6cce8b81f2c5b1dd697ad",
   published_registry_sha256:"eb6c72e5a1660d0233a6a5a637e3b3d4517f829e2356c637ff464752accda638"
 });
 export const ATLAS_GRAPH_REVIEW = Object.freeze({
-  published_data_sha256:"0442396431a28f8c43278b44bd83380a86ae190150325c91e7d3ffcbcd4f90cb",
+  published_data_sha256:"743f69651c82fb89e50f24e083969c837500efbb56e6cce8b81f2c5b1dd697ad",
   published_registry_sha256:"eb6c72e5a1660d0233a6a5a637e3b3d4517f829e2356c637ff464752accda638",
   stories:Object.freeze([
     Object.freeze({id:"3",document_ids:Object.freeze(["EFTA00022062","EFTA02731082"])}),
