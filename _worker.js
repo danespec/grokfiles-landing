@@ -8606,6 +8606,468 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
     const next = `<section id="gah-letter-next" aria-label="Continue reading"><h2>Who got to review the letters?</h2><p>Epstein’s lawyers raised objections to the wording. What chance did victims have to weigh in before prosecutors signed the agreement?</p><p><a href="/investigations/epstein-npa-defense-access-victim-notification">Read the timeline of defense access and victim notification →</a></p></section>`;
     body = body.replace('<p class="caption">Next path:', next + '$&');
   }
+  // Curated reading suggestions only. No inferred evidence links.
+  {
+    const readingPaths = {
+  "/book-of-black/methodology": [
+    "/evidence-briefs/leon-black-158m-170m-epstein-payments",
+    "$158 Million Became $170 Million: Reconstructing Leon Black\u2019s Payments to Jeffrey Epstein"
+  ],
+  "/corrections/flight-log-count-and-aircraft-reconciliation": [
+    "/reels/ghislaine-maxwell-travel-coordination-efta02332402",
+    "Ghislaine Maxwell: EFTA02332402 and the household-record trail"
+  ],
+  "/dispatches/august-8-attorney-log-colon-miro": [
+    "/research/epstein-final-48-hours-mcc",
+    "Epstein Death Timeline: Jeffrey Epstein&#x27;s Final 48 Hours at MCC"
+  ],
+  "/dispatches/doe-v-black-october-2026-dismissal": [
+    "/investigations/leon-black-2023-sdny-referral-status",
+    "The Leon Black Referral: What SDNY Had \u2014 and Had Not Opened \u2014 in 2023"
+  ],
+  "/dispatches/epstein-source-watch-october-2026": [
+    "/investigations/efta-compliance-tracker",
+    "EFTA Compliance Tracker"
+  ],
+  "/dispatches/fara-leads-explained": [
+    "/news/raskin-epstein-state-foreign-mlat-oversight-2026",
+    "Raskin Seeks DOJ Records on Epstein-Related Foreign and State Investigations"
+  ],
+  "/dispatches/how-to-read-the-barak-records": [
+    "/investigations/barak-scheduling-records-2010-2018",
+    "The Barak Record, 2010\u20132018: What the Scheduling Files Actually Show"
+  ],
+  "/document-autopsies/doug-band-transcript": [
+    "/investigations/clinton-foundation-cgi-epstein-source-audit",
+    "Clinton Foundation, CGI and Epstein: What the Financial and Organizational Records Establish"
+  ],
+  "/evidence-briefs/adfin-southern-trust-series-a-2013": [
+    "/investigations/andriesz-adfin-lutnick-paper-trail",
+    "The Andriesz Paper Trail: FBI Hits, CFTC, HMRC and FCA Review"
+  ],
+  "/evidence-briefs/coinbase-return-first-15m-exit": [
+    "/evidence-briefs/honeycomb-spv-spotify-tencent-music",
+    "Two Honeycomb SPVs, Two Different Timelines: Spotify and Tencent Music"
+  ],
+  "/evidence-briefs/efta02810827-amador-jpmorgan-forensic-report": [
+    "/investigations/jpmorgan-nine-sars-epstein",
+    "Nine SARs, $1.28 Billion, and the Reporting Gap in Epstein\u2019s JPMorgan Accounts"
+  ],
+  "/evidence-briefs/fbi-epstein-not-evidentiary-scrub": [
+    "/investigations/fbi-vault-redaction-chronology-phang",
+    "FBI Vault Part 13: Epstein Redaction Orders and DOJ Emails"
+  ],
+  "/evidence-briefs/financial-trust-black-family-partners-2012": [
+    "/investigations/black-family-partners-source-of-funds-gap",
+    "Where Did the $5.5 Million Come From? The Black Family Partners Source-of-Funds Gap"
+  ],
+  "/evidence-briefs/honeycomb-spv-spotify-tencent-music": [
+    "/evidence-briefs/coinbase-return-first-15m-exit",
+    "Coinbase in Reverse: The $15M Exit That Proves the Position"
+  ],
+  "/evidence-briefs/jpmorgan-4725-wires-1-1-billion-explainer": [
+    "/investigations/jpmorgan-nine-sars-epstein",
+    "Nine SARs, $1.28 Billion, and the Reporting Gap in Epstein\u2019s JPMorgan Accounts"
+  ],
+  "/evidence-briefs/kyara-i-unresolved-profitable-spv": [
+    "/evidence-briefs/kyara-spv-wearality-blockstream-oh2",
+    "Three Kyara SPVs: Wearality, Blockstream, and OH2"
+  ],
+  "/evidence-briefs/kyara-spv-wearality-blockstream-oh2": [
+    "/investigations/truesec-il-energy-twin-spvs-2013",
+    "Twin Delaware Vehicles, Different First Deals: TrueSec and IL Energy in 2013"
+  ],
+  "/evidence-briefs/leon-black-158m-170m-epstein-payments": [
+    "/reels/leon-black-dechert-158-million-efta02730996",
+    "Leon Black\u2019s $158 million: EFTA02730996 and the Senate questions"
+  ],
+  "/evidence-briefs/levitection-signed-term-sheet-no-close": [
+    "/evidence-briefs/reporty-southern-trust-ergo-1m-2015",
+    "Reporty\u2019s $1M March 2015 Funding: Proven Cash, Incomplete Holder Chain"
+  ],
+  "/evidence-briefs/mcc-4chan-two-posters-attribution-audit": [
+    "/research/epstein-final-48-hours-mcc",
+    "Epstein Death Timeline: Jeffrey Epstein&#x27;s Final 48 Hours at MCC"
+  ],
+  "/evidence-briefs/michael-chertoff-reporty-advisory-agreement": [
+    "/evidence-briefs/reporty-southern-trust-ergo-1m-2015",
+    "Reporty\u2019s $1M March 2015 Funding: Proven Cash, Incomplete Holder Chain"
+  ],
+  "/evidence-briefs/neoteny-3-fund-subscription-no-portfolio-attribution": [
+    "/evidence-briefs/honeycomb-spv-spotify-tencent-music",
+    "Two Honeycomb SPVs, Two Different Timelines: Spotify and Tencent Music"
+  ],
+  "/evidence-briefs/ng911-email-planned-fcc-meetings-no-proven-access-chain": [
+    "/evidence-briefs/michael-chertoff-reporty-advisory-agreement",
+    "Michael Chertoff&#x27;s Signed Reporty Advisory Agreement: Terms Without a Payout Trail"
+  ],
+  "/evidence-briefs/reporty-southern-trust-ergo-1m-2015": [
+    "/evidence-briefs/ng911-email-planned-fcc-meetings-no-proven-access-chain",
+    "The NG911 Email: Planned FCC Meetings, No Proven Access Chain"
+  ],
+  "/evidence-briefs/shared-administration-no-money-crossover": [
+    "/investigations/gratitude-america-money-trail-2015-2019",
+    "Inside Gratitude America&#x27;s Money Trail: $10M In, $8.45M Between Its Own Accounts, and a French Inquiry"
+  ],
+  "/evidence-briefs/todd-blanche-no-evidence": [
+    "/evidence-briefs/fbi-epstein-not-evidentiary-scrub",
+    "What the FBI Left Outside the Epstein Case File\u2014and the Reason It Gave"
+  ],
+  "/guides/epstein-chronological-source-guide": [
+    "/investigations/efta-compliance-tracker",
+    "EFTA Compliance Tracker"
+  ],
+  "/investigations/andrew-search-warrants-quashed-2026-doj-judicial-review": [
+    "/reels/andrew-doj-judicial-review-efta00088020",
+    "Andrew and EFTA00088020: anticipated judicial review in 2020"
+  ],
+  "/investigations/andriesz-adfin-lutnick-paper-trail": [
+    "/evidence-briefs/adfin-southern-trust-series-a-2013",
+    "AdFin: Two Southern Trust Wires, 1,428,571 Series A Shares"
+  ],
+  "/investigations/autopsy-exhibit-list-limits": [
+    "/research/epstein-final-48-hours-mcc",
+    "Epstein Death Timeline: Jeffrey Epstein&#x27;s Final 48 Hours at MCC"
+  ],
+  "/investigations/barak-epstein-putin-qatar-carbyne": [
+    "/dispatches/how-to-read-the-barak-records",
+    "How to Read the Barak Records"
+  ],
+  "/investigations/barak-gadeco-fee-2014": [
+    "/investigations/barak-saudi-rothschild-proposal-2015",
+    "A Proposed $200 Million Saudi\u2013Israeli Healthcare Fund, Documented but Not Funded"
+  ],
+  "/investigations/barak-hfa-cycurity-2015": [
+    "/dispatches/how-to-read-the-barak-records",
+    "How to Read the Barak Records"
+  ],
+  "/investigations/barak-saudi-rothschild-proposal-2015": [
+    "/investigations/barak-scheduling-records-2010-2018",
+    "The Barak Record, 2010\u20132018: What the Scheduling Files Actually Show"
+  ],
+  "/investigations/barak-scheduling-records-2010-2018": [
+    "/investigations/barak-st-thomas-dec-2014",
+    "St. Thomas, December 2014: The Trip and the Ticket in Another Man&#x27;s Name | Ehud Barak St. Thomas 2014"
+  ],
+  "/investigations/barak-st-thomas-dec-2014": [
+    "/dispatches/how-to-read-the-barak-records",
+    "How to Read the Barak Records"
+  ],
+  "/investigations/black-family-partners-18m-to-5-5m-repricing": [
+    "/investigations/black-family-partners-financial-trust-esww-sale",
+    "$5.5M Paid in 2012. ESWW Transfer Still Broken in 2015."
+  ],
+  "/investigations/black-family-partners-financial-trust-esww-sale": [
+    "/investigations/black-family-partners-source-of-funds-gap",
+    "Where Did the $5.5 Million Come From? The Black Family Partners Source-of-Funds Gap"
+  ],
+  "/investigations/black-family-partners-source-of-funds-gap": [
+    "/evidence-briefs/financial-trust-black-family-partners-2012",
+    "Financial Trust to Black Family Partners: What the November 2012 Records Show"
+  ],
+  "/investigations/black-phaidon-2015-tax-model-house-oversight": [
+    "/evidence-briefs/leon-black-158m-170m-epstein-payments",
+    "$158 Million Became $170 Million: Reconstructing Leon Black\u2019s Payments to Jeffrey Epstein"
+  ],
+  "/investigations/ch0080-video-file-windows": [
+    "/research/epstein-final-48-hours-mcc",
+    "Epstein Death Timeline: Jeffrey Epstein&#x27;s Final 48 Hours at MCC"
+  ],
+  "/investigations/clinton-foundation-cgi-epstein-source-audit": [
+    "/document-autopsies/doug-band-transcript",
+    "Doug Band&#x27;s Epstein Testimony: What the Transcript Establishes-and What It Does Not"
+  ],
+  "/investigations/darren-indyke-investment-execution-layer": [
+    "/reels/indyke-kahn-civil-complaint-flight-records",
+    "Indyke and Kahn: the complaint, FAA role and St. Thomas travel email"
+  ],
+  "/investigations/doj-oip-epstein-review-public-figure-flags-2026": [
+    "/news/doj-march-2025-review-emails-released",
+    "New DOJ Release Documents March 2025 Epstein File Review Instructions"
+  ],
+  "/investigations/efta-compliance-tracker": [
+    "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
+    "House Passes Epstein Files Transparency Act II, 419\u20134"
+  ],
+  "/investigations/epstein-december-6-7-2007-decision-gap": [
+    "/investigations/hold-the-letter",
+    "EFTA00013764: \u201cHold the Letter\u201d Email Explained"
+  ],
+  "/investigations/epstein-july-2007-decision-gap": [
+    "/investigations/epstein-december-6-7-2007-decision-gap",
+    "December 6\u20137, 2007: The Victim Letters, the Defense Papers, and the Missing Decision Record"
+  ],
+  "/investigations/epstein-npa-defense-access-victim-notification": [
+    "/investigations/epstein-july-2007-decision-gap",
+    "The Week the Federal Epstein Case Changed Course: July 19\u201331, 2007"
+  ],
+  "/investigations/epstein-wolff-trump-cnn-emails-2015": [
+    "/investigations/trump-2015-campaign-records",
+    "Before the White House: Trump\u2019s 2014\u20132017 Paper Trail"
+  ],
+  "/investigations/fbi-vault-redaction-chronology-phang": [
+    "/evidence-briefs/fbi-epstein-not-evidentiary-scrub",
+    "What the FBI Left Outside the Epstein Case File\u2014and the Reason It Gave"
+  ],
+  "/investigations/financial-trust-environmental-solutions-worldwide": [
+    "/investigations/black-family-partners-financial-trust-esww-sale",
+    "$5.5M Paid in 2012. ESWW Transfer Still Broken in 2015."
+  ],
+  "/investigations/george-mitchell-epstein-source-audit": [
+    "/guides/epstein-chronological-source-guide",
+    "Epstein Records: Chronological Source Guide"
+  ],
+  "/investigations/giuffre-maxwell-docket-1320-privilege-gap": [
+    "/reels/ghislaine-maxwell-travel-coordination-efta02332402",
+    "Ghislaine Maxwell: EFTA02332402 and the household-record trail"
+  ],
+  "/investigations/gratitude-america-money-trail-2015-2019": [
+    "/evidence-briefs/shared-administration-no-money-crossover",
+    "Same Office, Same Bank Relationship, Different Money Rails"
+  ],
+  "/investigations/jpmorgan-nine-sars-epstein": [
+    "/investigations/wyden-banker-302-deutsche-interviews",
+    "Wyden\u2019s Missing Banker 302 vs. Three Public Deutsche Interviews"
+  ],
+  "/investigations/leon-black-2023-sdny-referral-status": [
+    "/evidence-briefs/leon-black-158m-170m-epstein-payments",
+    "$158 Million Became $170 Million: Reconstructing Leon Black\u2019s Payments to Jeffrey Epstein"
+  ],
+  "/investigations/new-mexico-doj-epstein-records": [
+    "/investigations/new-mexico-indyke-kahn-financial-network-2026",
+    "New Mexico Sues Indyke and Kahn: Epstein Estate, Zorro Ranch &amp; Flight Records"
+  ],
+  "/investigations/new-mexico-indyke-kahn-financial-network-2026": [
+    "/reels/indyke-kahn-civil-complaint-flight-records",
+    "Indyke and Kahn: the complaint, FAA role and St. Thomas travel email"
+  ],
+  "/investigations/nikolic-gates-epstein-bridge": [
+    "/reels/bill-gates-nikolic-points-efta02730265",
+    "Bill Gates, Boris Nikolic and EFTA02730265: the Points draft"
+  ],
+  "/investigations/norway-brende-epstein-hearing-2026": [
+    "/news/norway-mette-marit-epstein-commission-november-23-2026",
+    "Norway\u2019s Queen Declines Epstein Commission Request: What the Files Actually Show"
+  ],
+  "/investigations/sascha-riley-claims-evidence-audit": [
+    "/book-of-black/methodology",
+    "Book of Black Methodology"
+  ],
+  "/investigations/truesec-il-energy-twin-spvs-2013": [
+    "/evidence-briefs/kyara-spv-wearality-blockstream-oh2",
+    "Three Kyara SPVs: Wearality, Blockstream, and OH2"
+  ],
+  "/investigations/trump-2015-campaign-records": [
+    "/investigations/trump-moscow-deal-campaign-2015-2016",
+    "Trump Was Running for President. The Moscow Project Was Still Alive."
+  ],
+  "/investigations/trump-acosta-epstein-doj-timeline": [
+    "/investigations/epstein-npa-defense-access-victim-notification",
+    "Who Got a Seat at the Table? Defense Access, Victim Silence and the Epstein NPA"
+  ],
+  "/investigations/trump-israel-russia-un-vote-2016": [
+    "/investigations/epstein-wolff-trump-cnn-emails-2015",
+    "The 2015 Emails Where Epstein and Wolff Discussed Trump\u2019s CNN Answer"
+  ],
+  "/investigations/trump-moscow-deal-campaign-2015-2016": [
+    "/investigations/trump-israel-russia-un-vote-2016",
+    "The UN Vote Where Trump\u2019s Israel Policy Met His Russia Outreach"
+  ],
+  "/investigations/wyden-banker-302-deutsche-interviews": [
+    "/evidence-briefs/jpmorgan-4725-wires-1-1-billion-explainer",
+    "4,725 Wires, ~$1.1 Billion: What the JPMorgan Number Actually Means"
+  ],
+  "/methodology/digitization-ocr-pipeline": [
+    "/methodology/redaction-breadcrumbs",
+    "How to Read Redactions Without Overreading Them"
+  ],
+  "/methodology/redaction-breadcrumbs": [
+    "/investigations/fbi-vault-redaction-chronology-phang",
+    "FBI Vault Part 13: Epstein Redaction Orders and DOJ Emails"
+  ],
+  "/news/doe-privacy-act-motion-denied-november-24-2026": [
+    "/news/doj-march-2025-review-emails-released",
+    "New DOJ Release Documents March 2025 Epstein File Review Instructions"
+  ],
+  "/news/doj-march-2025-review-emails-released": [
+    "/investigations/doj-oip-epstein-review-public-figure-flags-2026",
+    "DOJ Epstein Review Emails: Public-Figure Flags Explained"
+  ],
+  "/news/efta00000468-removal-restoration-audit": [
+    "/investigations/efta-compliance-tracker",
+    "EFTA Compliance Tracker"
+  ],
+  "/news/epstein-death-forensic-record-review-november-19-2026": [
+    "/investigations/autopsy-exhibit-list-limits",
+    "The Autopsy Exhibit-List Pointer Has a Narrow Job"
+  ],
+  "/news/epstein-files-2026-campaigns-pre-election-oct29-2026": [
+    "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
+    "House Passes Epstein Files Transparency Act II, 419\u20134"
+  ],
+  "/news/epstein-files-transparency-act-ii-discharge-petition-218-november-11-2026": [
+    "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
+    "House Passes Epstein Files Transparency Act II, 419\u20134"
+  ],
+  "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": [
+    "/investigations/efta-compliance-tracker",
+    "EFTA Compliance Tracker"
+  ],
+  "/news/garcia-epstein-records-preservation-november-18-2026": [
+    "/investigations/efta-compliance-tracker",
+    "EFTA Compliance Tracker"
+  ],
+  "/news/house-judiciary-trump-epstein-staff-report-oct26-2026": [
+    "/news/epstein-files-2026-campaigns-pre-election-oct29-2026",
+    "Before the 2026 Midterms: Epstein Files, Campaign Ads and the Actual Vote Record"
+  ],
+  "/news/house-oversight-majority-epstein-maxwell-report-november-10-2026": [
+    "/news/house-judiciary-trump-epstein-staff-report-oct26-2026",
+    "House Judiciary Democrats Release 53-Page Trump\u2013Epstein Staff Report: Claims and Evidence Checks"
+  ],
+  "/news/mar-a-lago-air-defense-norad-secret-service-faa-records-2026": [
+    "/guides/epstein-chronological-source-guide",
+    "Epstein Records: Chronological Source Guide"
+  ],
+  "/news/maurene-comey-unlawful-firing-ruling-oct26-2026": [
+    "/investigations/doj-oip-epstein-review-public-figure-flags-2026",
+    "DOJ Epstein Review Emails: Public-Figure Flags Explained"
+  ],
+  "/news/norway-mette-marit-epstein-commission-november-23-2026": [
+    "/investigations/norway-brende-epstein-hearing-2026",
+    "B\u00f8rge Brende &amp; Epstein: Norway\u2019s 2017 Email Question"
+  ],
+  "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026": [
+    "/news/phang-appeals-expedited-briefing-november-20-2026",
+    "Epstein Records Appeal Accelerated: Court Sets March Argument Window as DOJ Files Record Submission"
+  ],
+  "/news/phang-appeals-expedited-briefing-november-20-2026": [
+    "/news/phang-dc-circuit-stay-denied-october-28-2026",
+    "D.C. Circuit Denies DOJ Stay of Epstein Record Review"
+  ],
+  "/news/phang-dc-circuit-stay-denied-october-28-2026": [
+    "/news/phang-fbi-notes-release-order-november-9-2026",
+    "Federal Judge Orders Publication of Epstein FBI Handwritten Notes; Denies DOJ Delay"
+  ],
+  "/news/phang-fbi-notes-in-camera-october-16": [
+    "/news/phang-foreign-language-review-joint-notice-november-2-2026",
+    "DOJ Says Epstein Foreign-Language Review Has Begun; November 27 Deadline Disputed"
+  ],
+  "/news/phang-fbi-notes-release-order-november-9-2026": [
+    "/news/phang-fbi-notes-in-camera-october-16",
+    "Judge Orders Redacted FBI Notes for Private Review by October 16"
+  ],
+  "/news/phang-foreign-language-review-joint-notice-november-2-2026": [
+    "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026",
+    "Phang Appeals Consolidated: FBI Notes Stay"
+  ],
+  "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026": [
+    "/investigations/andrew-search-warrants-quashed-2026-doj-judicial-review",
+    "Andrew&#x27;s Quashed Warrants and the 2020 DOJ Judicial-Review Trail"
+  ],
+  "/news/raskin-epstein-state-foreign-mlat-oversight-2026": [
+    "/dispatches/fara-leads-explained",
+    "FARA Leads Explained: Why Foreign-Agent Questions Attach to Archive Records"
+  ],
+  "/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026": [
+    "/investigations/trump-2015-campaign-records",
+    "Before the White House: Trump\u2019s 2014\u20132017 Paper Trail"
+  ],
+  "/reels/alan-dershowitz-schedule-efta00352969": [
+    "/guides/epstein-chronological-source-guide",
+    "Epstein Records: Chronological Source Guide"
+  ],
+  "/reels/andrew-doj-judicial-review-efta00088020": [
+    "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026",
+    "Police Scotland Confirms Balmoral Inquiries Involving Epstein, Maxwell and Andrew"
+  ],
+  "/reels/bill-gates-nikolic-points-efta02730265": [
+    "/investigations/nikolic-gates-epstein-bridge",
+    "The Nikolic Bridge: From Gates\u2019s First Epstein Dinner to the 2013 Exit Negotiations"
+  ],
+  "/reels/bill-richardson-counsel-memo-efta00014374": [
+    "/investigations/george-mitchell-epstein-source-audit",
+    "George Mitchell in the Epstein Records: What Resolves Cleanly\u2014and What Does Not"
+  ],
+  "/reels/efta00035613-july-2019-donation-proposal": [
+    "/research/epstein-final-48-hours-mcc",
+    "Epstein Death Timeline: Jeffrey Epstein&#x27;s Final 48 Hours at MCC"
+  ],
+  "/reels/efta00035773-oig-voluntary-interview-waiver": [
+    "/research/epstein-final-48-hours-mcc",
+    "Epstein Death Timeline: Jeffrey Epstein&#x27;s Final 48 Hours at MCC"
+  ],
+  "/reels/efta00035828-epstein-cell-diagram": [
+    "/investigations/ch0080-video-file-windows",
+    "CH0080 File Windows Are Not Video Continuity"
+  ],
+  "/reels/elon-musk-holiday-email-efta02338119": [
+    "/reels/reid-hoffman-island-logistics-efta02300238",
+    "Reid Hoffman and EFTA02300238: the island-to-Bedford flight arrangements"
+  ],
+  "/reels/ghislaine-maxwell-travel-coordination-efta02332402": [
+    "/investigations/giuffre-maxwell-docket-1320-privilege-gap",
+    "Giuffre v. Maxwell Docket 1320: The 57-Document Criminal-Investigation Gap"
+  ],
+  "/reels/indyke-kahn-civil-complaint-flight-records": [
+    "/investigations/darren-indyke-investment-execution-layer",
+    "The Execution Layer: Darren Indyke Across Four Technology Deals"
+  ],
+  "/reels/jean-luc-brunel-mc2-account-efta01972778": [
+    "/guides/epstein-chronological-source-guide",
+    "Epstein Records: Chronological Source Guide"
+  ],
+  "/reels/jeff-bezos-email-list-efta00759004": [
+    "/reels/mark-zuckerberg-mentions-efta00034221",
+    "Mark Zuckerberg: EFTA00034221, EFTA02262778 and the limits of mentions"
+  ],
+  "/reels/larry-summers-harvard-planning-efta02239873": [
+    "/guides/epstein-chronological-source-guide",
+    "Epstein Records: Chronological Source Guide"
+  ],
+  "/reels/leon-black-dechert-158-million-efta02730996": [
+    "/investigations/black-phaidon-2015-tax-model-house-oversight",
+    "Epstein\u2019s 2015 Phaidon Tax Model: The $38.7M\u2013$44M Projection and Its Correction"
+  ],
+  "/reels/les-wexner-attorney-proffer-efta02731082": [
+    "/evidence-briefs/leon-black-158m-170m-epstein-payments",
+    "$158 Million Became $170 Million: Reconstructing Leon Black\u2019s Payments to Jeffrey Epstein"
+  ],
+  "/reels/mark-zuckerberg-mentions-efta00034221": [
+    "/reels/jeff-bezos-email-list-efta00759004",
+    "Jeff Bezos and EFTA00759004: what a shared email list establishes"
+  ],
+  "/reels/reid-hoffman-island-logistics-efta02300238": [
+    "/reels/elon-musk-holiday-email-efta02338119",
+    "Elon Musk and EFTA02338119: correspondence is not a completed visit"
+  ],
+  "/reels/shawn-ryan-peter-thiel-account-response": [
+    "/investigations/sascha-riley-claims-evidence-audit",
+    "The Sascha Riley Claims: What Survived a Six-Week Evidence Audit"
+  ],
+  "/reels/stephen-hawking-email-request-efta00695049": [
+    "/guides/epstein-chronological-source-guide",
+    "Epstein Records: Chronological Source Guide"
+  ],
+  "/reels/steve-bannon-barak-calendar-efta02240144": [
+    "/investigations/barak-scheduling-records-2010-2018",
+    "The Barak Record, 2010\u20132018: What the Scheduling Files Actually Show"
+  ],
+  "/research/epstein-final-48-hours-mcc": [
+    "/investigations/ch0080-video-file-windows",
+    "CH0080 File Windows Are Not Video Continuity"
+  ]
+};
+    const suggestion = readingPaths[cleanPath(policyPath)];
+    if (Array.isArray(suggestion) && !body.includes('id="gah-next-read"')) {
+      const [href, title] = suggestion;
+      const card = `<aside id="gah-next-read" aria-label="Continue reading" style="margin:1.6rem 0;padding:1.1rem;border:1px solid currentColor;border-radius:12px;overflow-wrap:anywhere"><strong>Continue reading</strong><p style="margin:.5rem 0 0;font-size:1.15em;line-height:1.45"><a href="${href}">${title} →</a></p></aside>`;
+      const end = body.indexOf('</main>');
+      const start = body.lastIndexOf('<article', end);
+      const at = start >= 0 && body.indexOf('<article') === start && body.indexOf('</article>', start) < end ? body.indexOf('</article>', start) : end;
+      if (at >= 0) body = body.slice(0, at) + card + body.slice(at);
+    }
+  }
   body = enhanceEditorialAuthorship(body, canonical);
   return ensureConsentScript(applyAdsensePlacements(body, policy, env), env, policyPath);
 }
