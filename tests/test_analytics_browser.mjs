@@ -131,5 +131,45 @@ try {
  assert.equal(await f.page.evaluate(()=>GAHConsent.current().ad_storage),'denied');
  await f.context.close();
  }
+ // Verify real browser interactions, without sending measurements to Google.
+ f=await fixture({url:'https://grokarchivehub.com/investigations/hold-the-letter?token=PRIVATE'});
+ await f.page.evaluate(()=>{
+  document.body.insertAdjacentHTML('beforeend', '<section id="gah-letter-next"><a id="letter-link" target="_blank" href="/investigations/epstein-npa-defense-access-victim-notification?token=PRIVATE#secret">Next investigation</a></section><aside id="gah-next-read"><a id="next-link" target="_blank" href="/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026">Continue reading</a><a id="external-link" target="_blank" href="https://example.com/news/other">External</a><a id="self-link" target="_blank" href="/investigations/hold-the-letter">Self</a></aside><a id="ordinary-link" target="_blank" href="/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026">Ordinary link</a>');
+ });
+ await f.page.getByRole('button',{name:'Reject nonessential',exact:true}).click();
+ await f.page.locator('#letter-link').click();
+ check('rejected reading click emits nothing',()=>{});assert.equal((await f.events('continue_reading_click')).length,0);
+ await f.page.getByRole('button',{name:'Privacy choices',exact:true}).click();
+ await f.page.getByRole('checkbox',{name:'Analytics storage',exact:true}).check();
+ await f.page.getByRole('button',{name:'Save',exact:true}).click();
+ await f.page.waitForFunction(()=>document.documentElement.dataset.gahAnalytics==='pageview-queued');
+ await f.page.locator('#letter-link').click();
+ let reading=await f.events('continue_reading_click');
+ check('trusted letter card queues exactly one sanitized event',()=>assert.equal(reading.length,1));
+ assert.equal(reading[0][2].page_location,'https://grokarchivehub.com/investigations/hold-the-letter');
+ assert.equal(reading[0][2].link_url,'https://grokarchivehub.com/investigations/epstein-npa-defense-access-victim-notification');
+ assert.equal(reading[0][2].link_id,'gah-letter-next');
+ await f.page.locator('#next-link').click({button:'middle'});
+ reading=await f.events('continue_reading_click');
+ check('middle click on generic card queues one event',()=>assert.equal(reading.length,2));
+ assert.equal(reading[1][2].link_id,'gah-next-read');
+ await f.page.locator('#next-link').focus();
+ await f.page.keyboard.press('Enter');
+ check('keyboard activation queues one event',()=>{});assert.equal((await f.events('continue_reading_click')).length,3);
+ await f.page.locator('#ordinary-link').click();
+ await f.page.locator('#external-link').click();
+ await f.page.locator('#self-link').click();
+ await f.page.locator('#next-link').dispatchEvent('click',{button:0});
+ check('ordinary, offsite, self and synthetic clicks excluded',()=>{});assert.equal((await f.events('continue_reading_click')).length,3);
+ await f.page.evaluate(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true,configurable:true}));
+ await f.page.locator('#next-link').click();
+ check('global privacy control excludes reading event',()=>{});assert.equal((await f.events('continue_reading_click')).length,3);
+ await f.page.evaluate(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:false,configurable:true}));
+ await f.page.getByRole('button',{name:'Privacy choices',exact:true}).click();
+ await f.page.getByRole('checkbox',{name:'Analytics storage',exact:true}).uncheck();
+ await f.page.getByRole('button',{name:'Save',exact:true}).click();
+ await f.page.locator('#next-link').click();
+ check('withdrawn consent suppresses reading event',()=>{});assert.equal((await f.events('continue_reading_click')).length,3);
+ await f.context.close();
  console.log('PASS '+checks+' isolated browser checks; zero live measurements');
 } finally {await browser.close();}
