@@ -16,7 +16,7 @@ Menu
 [Skip to content](https://grokarchivehub.com/atlas/#main)
 [GAH GROK ARCHIVE HUB ](https://grokarchivehub.com/)
 
-THE DOCUMENTS, CONNECTED · V3.90
+THE DOCUMENTS, CONNECTED · V3.91
 
 # Story Atlas
 A map of connected stories in the public Epstein document corpus, built from the documents. Follow the people, events, and money through cited records to an endpoint—or the dated point where the trail goes cold.
@@ -25,7 +25,7 @@ A map of connected stories in the public Epstein document corpus, built from the
 **55** probable chains
 **150** fragments
 
-235 entries · Corpus scope: 1,380,938 documents · 2026-11-29
+235 entries · Corpus scope: 1,380,938 documents · 2026-12-07
 [Explore the stories ↓](https://grokarchivehub.com/atlas/#story-index)[Download the data ↗](https://grokarchivehub.com/atlas/data.json)
 
 **A survey, not a census.** These are mapped stories from surveyed material, not the total number of stories in the files. A confirmed chain confirms only the claim described in that entry. Association does not establish wrongdoing; allegations remain allegations; a proposed meeting does not establish attendance. [See exactly what was examined.](https://grokarchivehub.com/atlas/#coverage)
@@ -295,6 +295,14 @@ v3.80 extension (DS8 protected pass, cut 43). [EFTA00030866](https://grokarchive
 [EFTA00087089](https://grokarchivehub.com/search?q=EFTA00087089) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
 
 [EFTA00087617](https://wiki.grokarchivehub.com/archive/EFTA00087617) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+EFTA00088139 — August 23, 2021 SDNY circulated an excerpt of a law-firm submission about alleged Palm Beach-era conduct. The submission itself, underlying dates and individuals are not established by the excerpt; thin anchor.
+
+[EFTA00089265](https://grokarchivehub.com/search?q=EFTA00089265) — April 22, 2008 FBI communication records a completed lead and refers to an attached interview report not present in the read text; substantive interview findings not asserted.
+
+EFTA00089618 — March 1, 2007 MySpace transmitted subpoena response material to the FBI; subscriber and network identifiers omitted.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 3 SDNY federal case 2019 Confirmed Verification: V-C
@@ -865,6 +873,72 @@ Additional source-crew material: [EFTA00078005](https://grokarchivehub.com/searc
 [EFTA00087077](https://wiki.grokarchivehub.com/archive/EFTA00087077) — On Aug 10, 2020 SDNY emailed about the state of JPMorgan Chase's subpoena response: the bank was ready to produce some additional wire data for Epstein and Maxwell and to reproduce, with Bates stamps, some documents, via FTP; that production would complete the onboarding documents, KYC forms, account opening forms, signature cards, monthly account statements for 66 accounts (including credit card and trust accounts), and wire documentation. No loan files were found and no safe deposit records; cashier's checks were drawn from the general register and so difficult to get, and searches had found nothing. As discussed the previous fall, the bank had held off collecting and producing email correspondence (and calls); SDNY advised it would hold in abeyance any current requirement to produce email and telephonic communication, while noting it may seek such records in the future. The email also notes a subpoena from the Attorney General of the U.S. Virgin Islands, and that SDNY advised it generally prefers entities not produce to others precisely what they gave SDNY — in particular the subpoena itself — and that other entities had received similar requests with similar objections expected. The production scope and the 66-account figure are JPMorgan's counsel's account as relayed by SDNY, not a verified inventory; the email/telephonic hold is stated as current, not permanent.
 
 [EFTA00087079](https://grokarchivehub.com/search?q=EFTA00087079) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088962](https://grokarchivehub.com/search?q=EFTA00088962), [EFTA00088963](https://grokarchivehub.com/search?q=EFTA00088963) — March 6, 2020 internal sentencing-guidelines calculation for an unnamed subject; draft internal calculation, no identity or disposition asserted. (One evidence family; additional copies are citation-only.)
+
+[EFTA00088984](https://wiki.grokarchivehub.com/archive/EFTA00088984), [EFTA00088989](https://wiki.grokarchivehub.com/archive/EFTA00088989) — October 18, 2019 grand-jury subpoenas to estate executors sought 1953 Trust documents; issuance is not proof of production. (One evidence family; additional copies are citation-only.)
+
+[EFTA00089001](https://wiki.grokarchivehub.com/archive/EFTA00089001) — October 28, 2019 SDNY received a media FOIA request for bank-related records; request, not records released.
+
+[EFTA00089023](https://grokarchivehub.com/search?q=EFTA00089023) — August 7, 2019 CBP records supplied to prosecutors list recent Epstein travel; dates overlap the carried affidavit and are not independent new events. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00089045](https://wiki.grokarchivehub.com/archive/EFTA00089045) — New warrant-face detail is Attachment A authorization to document the interior and seize occupancy, ownership and layout evidence. The signing and start are already carried via [EFTA00082672](https://grokarchivehub.com/search?q=EFTA00082672); issue date and case number await image review.
+
+[EFTA00089152](https://wiki.grokarchivehub.com/archive/EFTA00089152) — August 14, 2019 SDNY described forfeiture of Little Saint James as an ongoing unresolved question; not a forfeiture decision.
+
+[EFTA00089235](https://wiki.grokarchivehub.com/archive/EFTA00089235) — August 21–22, 2019 JPMorgan correspondence describes coordination and collection for subpoenas concerning Epstein and Maxwell; collection in progress, not completion.
+
+[EFTA00089353](https://wiki.grokarchivehub.com/archive/EFTA00089353) — December 20, 2019 subpoena correspondence describes planned initial production of travel records; plan, not completed production.
+
+EFTA00089603 — February 5, 2020 interview material contains an account requiring privacy minimization; no identity merge or new account label asserted publicly. Allegations remain allegations.
+
+EFTA00089661 — October 2020 correspondence concerns attempted contact with a former employee; an attempted contact does not establish a completed interview. Identifying circumstances omitted.
+
+[EFTA00089668](https://grokarchivehub.com/search?q=EFTA00089668), [EFTA00089669](https://grokarchivehub.com/search?q=EFTA00089669) — October 27–28, 2020 prosecution correspondence circulates a signed device-search warrant; a signed-warrant transmission, not evidence of completed analysis. (One evidence family; additional copies are citation-only.)
+
+[EFTA00089714](https://grokarchivehub.com/search?q=EFTA00089714) — October 28, 2021 scheduling order; zero new condensed lines; citation only. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00089737](https://grokarchivehub.com/search?q=EFTA00089737) — May 20, 2021 SDNY responded to the court's direction to confer and propose exhibit redactions; procedural response, not a final ruling.
+
+[EFTA00089739](https://wiki.grokarchivehub.com/archive/EFTA00089739) — May 21, 2021 SDNY made a discovery production under the protective order; production described, not independent corroboration of its contents.
+
+[EFTA00089743](https://grokarchivehub.com/search?q=EFTA00089743) — May 2021 discovery-deficiency correspondence relays technical explanations regarding photo metadata matching; vendor explanation, not an independently verified conclusion.
+
+[EFTA00089749](https://wiki.grokarchivehub.com/archive/EFTA00089749) — May 14, 2021 internal status update describes review of reported discovery-file problems; reported technical review, not independent completeness certification.
+
+[EFTA00089817](https://grokarchivehub.com/search?q=EFTA00089817) — April 3, 2019 travel-approval request for West Palm Beach meetings and interviews; thin procedural leg, not proof of interview content.
+
+[EFTA00089844](https://wiki.grokarchivehub.com/archive/EFTA00089844) — November 30, 2018 prosecution discussion proposed a subpoena for civil deposition materials; proposal only.
+
+[EFTA00090283](https://wiki.grokarchivehub.com/archive/EFTA00090283) — January 14, 2021 SDNY reported technical format problems with vendor-scanned SDFL material; internal report, not a finding of lost evidence.
+
+EFTA00090575 — February 12, 2020 SDNY correspondence concerns obtaining corroborating records; personal and educational identifying details omitted.
+
+EFTA00090594 — September 18, 2019 FBI interview material; privacy-minimized account, allegations not findings. Account-classification decision remains open.
+
+EFTA00090598 — November 1, 2019 FBI telephone interview with counsel concerning possible investigative leads; reported recommendations, not completed investigations.
+
+EFTA00090599 — August 28, 2019 FBI interview material; personal account and identifying circumstances omitted, allegations not findings.
+
+EFTA00090600 — August 12, 2019 FBI interview concerning island security work; personal details omitted, attributed account.
+
+EFTA00090601 — August 12, 2019 FBI interview concerning island security work; personal details omitted, separate attributed account.
+
+EFTA00090602 — August 9, 2019 FBI interview concerning former telecommunications work on the island; attributed recollection, not a finding.
+
+[EFTA00090620](https://wiki.grokarchivehub.com/archive/EFTA00090620) — Existing P42 reference only. October–November 2019 TD Bank subpoena correspondence; existing P42 anchor retained, cross-reference only here.
+
+EFTA00090626 — November 2019 hotline material, unverified report; no identifying information or account linkage, not a finding. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090675](https://grokarchivehub.com/search?q=EFTA00090675) — October 8, 2021 collection of two boxes of Palm Beach Police materials; custody/collection record, not a second underlying event.
+
+Cut 52 correction note — [EFTA00090773](https://grokarchivehub.com/search?q=EFTA00090773): the reported contact took place January 6, 2019; July 23, 2019 is the form date, not the contact date. The full read reports four additional proffer-agreement interviews of one unnamed former employee. Personal information is omitted; no new anchor or identity mapping.
+
+Cut 52 correction note — [EFTA00020141](https://grokarchivehub.com/search?q=EFTA00020141): the duplicate affidavit [EFTA00089056](https://grokarchivehub.com/search?q=EFTA00089056) adds reported witness-account and employee travel details to the carried affidavit summary. These are statements in a probable-cause affidavit, not findings. Identifying circumstances omitted; no duplicate anchor.
+
+Cut 52 travel-chain extension — [EFTA00089817](https://grokarchivehub.com/search?q=EFTA00089817) / [EFTA00089841](https://grokarchivehub.com/search?q=EFTA00089841): Ren reports a distinct June 12, 2019 Los Angeles travel-approval leg in the same chain. Approval only; interview contents and completed participation are not established. Cross-reference pending source-family review, no additional anchor counted.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 4 MCC detention and death Confirmed Verification: V-C
@@ -1211,6 +1285,28 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078028](https://wiki.grokarc
 [EFTA00087073](https://wiki.grokarchivehub.com/archive/EFTA00087073) — On Dec 29, 2019 an SDNY prosecutor wrote to colleagues that a Google alert on Epstein had turned up an Atlanta newspaper item reporting that Epstein 'consulted an Atlanta attorney days before death' and gave 'a huge, crazy, absurdly self-aggrandizing interview,' adding 'I don't believe a word of his. Just unreal.' Colleagues replied Dec 29–30, 2019 ('Can you imagine moving forward with that case with that attorney as the "quarterback" of the defense team?' / 'It is literally unimaginable.' / 'More of the same from him.'). The consultation rests on the press/interview account as relayed in these emails, with the prosecutors' own skepticism on the record; no document in the text establishes the consultation itself, and the interview's contents are not in the text read. The same chain carries the Aug 17, 2019 New York Times article on Epstein's death, shared among the prosecutors that day.
 
 [EFTA00087827](https://wiki.grokarchivehub.com/archive/EFTA00087827) — On Aug 22, 2019, DOJ OIG Cyber Investigations Office personnel manually reviewed three BOP-issued phones at MCC New York to determine whether they contained any unauthorized communication related to Epstein's suicide (OIG case 2019-010614). The review was sought by the OIG New York Field Office agent investigating alleged BOP employee misconduct related to Epstein's suicide, out of an abundance of caution; there were no allegations of misconduct against the employees to whom the phones had been issued, so CYBER did a manual review only, to limit disruption of service and minimize intrusiveness — full forensic analysis would have required manipulating settings, with a loss of data and a need to wipe and reissue each phone, though the report states the manual review did not limit the data recoverable with forensic tools for this model. The review searched communication-capable applications on each device, excluding email; only one messaging application per device met the criteria, and only messages after the morning of Aug 10, 2019 were reviewed. It found no messages that appeared to contain inappropriate or unauthorized communication related to Epstein's death; the only Epstein-related message, on Device 1, was described as an appropriate exchange reiterating staff instructions not to comment on the ongoing matter. The report form is dated as submitted Aug 13, 2019, the OIG Digital Forensics Examination Request form is dated Dec 7, 2019, and the report was signed Feb 21, 2020. The finding is limited to the manual review's stated scope — one messaging application per device, messages after Aug 10, 2019, email excluded — and the single message found is the Aug 11–14, 2019 thread already carried ([EFTA00087826](https://grokarchivehub.com/search?q=EFTA00087826) et al.).
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088201](https://grokarchivehub.com/search?q=EFTA00088201) — October 30, 2019 SDNY circulated a press report of a pathologist's disputed opinion; press report only, not independent forensic evidence. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00088202](https://wiki.grokarchivehub.com/archive/EFTA00088202) — November 2, 2019 counsel for Epstein's former cellmate offered a meeting and characterized possible information; counsel's representations, not completed testimony.
+
+[EFTA00088589](https://wiki.grokarchivehub.com/archive/EFTA00088589) — August 12, 2019 OIG, FBI and SDNY conducted a voluntary interview of the MCC warden; summary of reported recollections, not a finding.
+
+[EFTA00088998](https://grokarchivehub.com/search?q=EFTA00088998), [EFTA00089002](https://wiki.grokarchivehub.com/archive/EFTA00089002) — October 31, 2019 counsel for Epstein's former cellmate raised discovery-access concerns; correspondence family, not a judicial finding. (One evidence family; additional copies are citation-only.)
+
+[EFTA00089020](https://grokarchivehub.com/search?q=EFTA00089020) — October 30, 2019 internal prosecution correspondence discussed a press report of a disputed forensic opinion; no new forensic conclusion. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00089106](https://wiki.grokarchivehub.com/archive/EFTA00089106) — August 12, 2019 internal legal research considered elements of 18 U.S.C. section 1519; legal research is not a charging decision.
+
+[EFTA00089117](https://wiki.grokarchivehub.com/archive/EFTA00089117) — July 30, 2019 BOP psychology record addresses competency for a disciplinary proceeding; not a finding about Epstein's later death.
+
+[EFTA00089238](https://grokarchivehub.com/search?q=EFTA00089238) — August 26, 2019 counsel for Epstein's former cellmate sought discussion of conditions for possible withdrawal of a transfer request; no agreement established here.
+
+[EFTA00089244](https://wiki.grokarchivehub.com/archive/EFTA00089244) — August 12, 2019 BOP responded to a family request to preserve and produce detention records; a response, not proof of a complete production.
+
+[EFTA00089865](https://wiki.grokarchivehub.com/archive/EFTA00089865) — July 25, 2019 counsel requested preservation of surveillance recordings concerning the earlier detention incident; request does not establish preservation or footage availability.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 5 Maxwell case Confirmed Verification: V
@@ -1908,6 +2004,112 @@ Correction to the earlier description of [EFTA00084366](https://grokarchivehub.c
 [EFTA00087967](https://wiki.grokarchivehub.com/archive/EFTA00087967) — On Sep 12, 2020 SDNY wrote to SDFL that its budget office had approved payment to a vendor to complete the scanning of the 28 Epstein-related boxes in SDFL, asking how to coordinate vendor access and whether the vendor might be permitted to take the boxes to its office for processing, which the vendor said would be much faster. A funding and coordination step only; it does not establish the scans were completed or what the boxes held.
 
 [EFTA00087973](https://wiki.grokarchivehub.com/archive/EFTA00087973) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00087980](https://grokarchivehub.com/search?q=EFTA00087980) — Defense letter of September 21, 2020 raised unresolved discovery-access and detention-condition complaints; these are counsel's representations, not judicial findings. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00088129](https://wiki.grokarchivehub.com/archive/EFTA00088129) — August 10, 2020 correspondence confirmed dispatch of the CART-materials drive for the Maxwell discovery upload. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00088205](https://grokarchivehub.com/search?q=EFTA00088205) — August 24, 2020 defense reply requested modification of the protective order to permit sealed disclosure to the courts; a request, not an order granting it.
+
+EFTA00088600 — March 26, 2021 prosecution correspondence discussed seeking approval for a subpoena to counsel; approval or issuance is not established here. Identifying details omitted.
+
+[EFTA00088731](https://grokarchivehub.com/search?q=EFTA00088731) — April 13, 2021 counsel asked Judge Nathan for an order allowing access to legal papers while Maxwell awaited evidence review; request only.
+
+EFTA00088755 — November 2021 stipulation concerns authenticity of three school-record exhibits. Individual and educational identifying details omitted.
+
+[EFTA00088802](https://grokarchivehub.com/search?q=EFTA00088802), [EFTA00088886](https://wiki.grokarchivehub.com/archive/EFTA00088886) — October 25, 2021 government omnibus opposition to defense motions in limine addresses proposed expert evidence and admissibility; litigation argument, not a finding. (One evidence family; additional copies are citation-only.)
+
+[EFTA00088945](https://grokarchivehub.com/search?q=EFTA00088945) — Government exhibit 416-B is a document-properties page showing February 2002 creation and editing metadata; properties do not establish the content or author identity.
+
+[EFTA00088968](https://wiki.grokarchivehub.com/archive/EFTA00088968) — December 8–15, 2020 defense correspondence sought daily video legal conferences during the suspension of in-person legal visits; requests and counsel's representations.
+
+[EFTA00088971](https://wiki.grokarchivehub.com/archive/EFTA00088971) — Defense-commissioned financial-condition report on Maxwell for 2015–2020 is a defense exhibit; its estimates are not independently verified here.
+
+[EFTA00089154](https://grokarchivehub.com/search?q=EFTA00089154) — December 16, 2020 government memorandum opposed renewed bail, arguing flight risk; a litigant position, not a new adjudication.
+
+[EFTA00089268](https://grokarchivehub.com/search?q=EFTA00089268) — October 6, 2020 internal prosecution correspondence circulated draft factual language for a possible presentence-report proposal; not an adopted statement or finding.
+
+[EFTA00089364](https://grokarchivehub.com/search?q=EFTA00089364) — July 2, 2020 government detention memorandum argued Maxwell posed a flight risk; government argument, not a new finding. (Citation-only / overlap review; not independent proof.)
+
+EFTA00089381 — July 2, 2020 FBI interview concerning security employment at a residence; reported interview account, with individual identifying circumstances omitted.
+
+[EFTA00089424](https://wiki.grokarchivehub.com/archive/EFTA00089424) — July 2, 2020 New Mexico Attorney General's office offered assistance and indicated interest in viable state-level charges; no state charge established here.
+
+[EFTA00089439](https://grokarchivehub.com/search?q=EFTA00089439) — July 8, 2020 grand-jury presentation proposed correction of clerical errors in the six-count indictment; procedural record.
+
+[EFTA00089451](https://grokarchivehub.com/search?q=EFTA00089451) — May 17, 2021 defense renewed its application for pretrial release in the Second Circuit after the April 27 ruling; application, not relief granted.
+
+[EFTA00089465](https://grokarchivehub.com/search?q=EFTA00089465) — Appendix to the May 17 renewed bond motion carries the underlying dispute about conditions of confinement; competing submissions are not findings.
+
+[EFTA00089645](https://grokarchivehub.com/search?q=EFTA00089645), [EFTA00089649](https://wiki.grokarchivehub.com/archive/EFTA00089649) — October 19–20, 2020 prosecution review reported responsiveness classifications within the search-warrant document database; internal reported counts, not a corpus-wide independently audited total. (One evidence family; additional copies are citation-only.)
+
+EFTA00089656 — October 26–27, 2020 SDNY correspondence records receipt of materials from the Georgia U.S. Attorney's Office; contents and personal information not reproduced.
+
+[EFTA00089755](https://wiki.grokarchivehub.com/archive/EFTA00089755), [EFTA00089774](https://wiki.grokarchivehub.com/archive/EFTA00089774), [EFTA00089781](https://wiki.grokarchivehub.com/archive/EFTA00089781) — May 20, 2021 SDNY advised defense counsel of an additional discovery production and dispatch arrangements; one dispatch family, distinct from the substantive Interlochen cover-letter entry in Story 27 ( EFTA00089762 ). (Citation-only / overlap review; not independent proof.)
+
+[EFTA00089798](https://grokarchivehub.com/search?q=EFTA00089798), [EFTA00089800](https://grokarchivehub.com/search?q=EFTA00089800) — November 5, 2020 correspondence records handling steps on the media-records FOIA request in the Maxwell case; not proof that records were released. (One evidence family; additional copies are citation-only.)
+
+[EFTA00089804](https://wiki.grokarchivehub.com/archive/EFTA00089804) — November 5, 2020 filter-team report raised technical problems with device-review reports; the reported review issue does not establish missing evidence.
+
+[EFTA00089860](https://grokarchivehub.com/search?q=EFTA00089860) — July 19–20, 2021 SDNY requested chain-of-custody documents and received a set from the FBI; receipt does not establish an exhaustive inventory.
+
+EFTA00089901 — November 22, 2021 CBP and defense counsel discussed the scope of subpoenaed travel records and release of records; personal details withheld.
+
+EFTA00089959 — November 26–27, 2021 correspondence concerns preparation of proposed cross-examination limitations and related disclosure; not a ruling or finding.
+
+EFTA00089986 — November 19, 2021 Judge Nathan's memorandum and order resolved a defense motion in limine concerning a witness; an evidentiary ruling, not a determination of all underlying allegations.
+
+[EFTA00090017](https://grokarchivehub.com/search?q=EFTA00090017) — May 7, 2021 defense correspondence raised a potential local-rule concern regarding reported press comments; counsel's contention only.
+
+[EFTA00090101](https://grokarchivehub.com/search?q=EFTA00090101) — April 2, 2021 internal prosecution status update recounts indictment, arrest, detention and discovery milestones. Notification to OIA of intent to proceed with MLAT is not proof of a filed request; no identity inference.
+
+[EFTA00090108](https://wiki.grokarchivehub.com/archive/EFTA00090108) — May 5, 2021 government letter concerning detention conditions; zero new condensed lines; citation only. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090129](https://grokarchivehub.com/search?q=EFTA00090129) — November 1, 2021 defense disclosed proposed expert witnesses under Rule 16(b)(1)(C); disclosure is not proof testimony occurred. (Citation-only / overlap review; not independent proof.)
+
+EFTA00090200 — November 19, 2021 court order addressed the fourth defense motion in limine; high-overlap reference, not a separate adjudication. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090223](https://grokarchivehub.com/search?q=EFTA00090223) — November 18, 2021 government moved to quash a defense Rule 17(c)(3) subpoena to the compensation program administrator; motion, not a ruling.
+
+[EFTA00090304](https://wiki.grokarchivehub.com/archive/EFTA00090304) — January 9, 2021 counsel corresponded with MDC about search conditions; counsel's request, not a finding.
+
+EFTA00090339 — FBI interview material dated November 2020; personal account and identifying circumstances omitted. Allegations are not findings.
+
+EFTA00090348 — October 29, 2020 FBI video interview concerning former employment and hiring arrangements; attributed recollection, not a finding.
+
+EFTA00090353 — January 13, 2021 prosecution serialization records addition of collected-item documentation to the Maxwell file; identifying material omitted.
+
+[EFTA00090451](https://grokarchivehub.com/search?q=EFTA00090451) — October 18, 2021 defense motion sought exclusion of alleged co-conspirator statements; a requested evidentiary ruling.
+
+EFTA00090466 — October 18, 2021 defense motion sought exclusion of identification testimony; litigation position, not a finding.
+
+EFTA00090474 — July 23, 2021 SDNY made a defense production concerning individuals not then intended as trial witnesses; personal details omitted.
+
+EFTA00090552 , EFTA00090553 — August 1, 2021 prosecutors requested photographs referenced in an interview report; request only, not proof of recovery. Personal material omitted. (One evidence family; additional copies are citation-only.)
+
+EFTA00090587 — February 2020 prosecution correspondence concerns an attorney proffer; no completed proffer or personal identification asserted.
+
+EFTA00090648 — February–March 2020 correspondence concerns a proposed voluntary attorney proffer; neither the proposed meeting nor completion of a proffer is established. Identity mapping remains nonpublic. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090656](https://grokarchivehub.com/search?q=EFTA00090656), [EFTA00090668](https://grokarchivehub.com/search?q=EFTA00090668) — April–May 2021 correspondence concerns discovery-production issues and vendor coordination; correspondence family, not independent proof from each copy. (One evidence family; additional copies are citation-only.)
+
+[EFTA00090721](https://grokarchivehub.com/search?q=EFTA00090721) — October 27, 2021 defense reply in support of motions in limine; litigation argument, not an order.
+
+[EFTA00090925](https://grokarchivehub.com/search?q=EFTA00090925) — October 28, 2021 prosecutors circulated draft trial-exhibit stipulations for confirmation; draft, not a signed stipulation.
+
+[EFTA00090935](https://grokarchivehub.com/search?q=EFTA00090935) — November 2021 stipulation reference; zero new condensed lines; citation only. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090937](https://grokarchivehub.com/search?q=EFTA00090937) — November 2021 stipulation material; high-overlap reference, not independent corroboration. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090953](https://grokarchivehub.com/search?q=EFTA00090953) — October 29, 2021 Judge Nathan ordered a government response to a defense letter; a response deadline, not disposition of the issue. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090957](https://grokarchivehub.com/search?q=EFTA00090957) — April 19, 2021 order scheduled arraignment on the superseding indictment for April 23; scheduling only. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00090964](https://wiki.grokarchivehub.com/archive/EFTA00090964) — January 25, 2021 SDNY requested batches for search-warrant database review; request, not a completed-review count.
+
+Cut 52 correction note — [EFTA00016784](https://grokarchivehub.com/search?q=EFTA00016784): full-read comparison with [EFTA00089447](https://wiki.grokarchivehub.com/archive/EFTA00089447) adds the defense expert analysis of the Peterson matter, ministerial discretion and the EU–US Agreement. This is the expert opinion, not a French court finding; no duplicate anchor.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 6 Rothstein/Edwards Ponzi dispute Confirmed Verification: V
@@ -2602,6 +2804,14 @@ v3.127 extension (DS9 reading pass, cut 45). [EFTA00077218](https://grokarchiveh
 [EFTA00086283](https://grokarchivehub.com/search?q=EFTA00086283) — In a supplemental declaration executed in January 2021 in The New York Times Company v. Federal Bureau of Prisons, No. 20-CV-833, Counsel to the Acting United States Attorney for SDNY described the records returned to BOP by the DOJ Inspector General and withheld under FOIA Exemption 7(A) on account of likely interference with Noel (and, in part, Tartaglione): inmate-count documents, staffing records, psychology records, and entries on certain BOP logs for Aug 9 and 10, 2019. Prosecutors determined that SHU rosters for Aug 9 and 10, 2019 and SHU records showing which BOP employees conducted rounds could be released in part, with the SHU occupants' details and the rounds staff redacted, and that a one-page attorney visit room inventory log dated Jul 21, 2019 and an 18-page inmate census roster dated Aug 9, 2019, previously withheld in full, could be released without a reasonable expectation of interference; daily assignment rosters for Jul 23, Aug 9, and Aug 10, 2019 were expected to be trial exhibits or testimony subjects in Noel. Portions of psychological records and one entry in a lieutenant's log dated Jul 23, 2019, concerning the circumstances of Epstein's apparent suicide attempt on Jul 23, 2019, were withheld on account of likely interference with Tartaglione, whose defense had put his July 2019 interactions with Epstein at issue in connection with a potential penalty phase. The declaration is the Government's sworn account of its withholding decisions, not a finding on the underlying records; the released records themselves are not in the text read; the declaration's execution day is left blank in the text layer.
 
 [EFTA00087806](https://wiki.grokarchivehub.com/archive/EFTA00087806) — On Feb 21, 2020 the DOJ OIG produced its forensic report (case 2019-010614) on three BOP-issued cell phones, the request being to analyze the phones 'surrounding the Epstein suicide and investigation into staff failure to do proper rounds and falsification of documents.' The report states the phones were not seized as evidence — no collection, no disposal, no electronic-device examination — and were manually reviewed on site at BOP on Aug 22, 2019 and returned to their users; the SIM card and MicroSD were not analyzed on any of them. For the first phone (Evidence 0001, reviewed 09:00–09:20) the manual review found '1 message of potential relevancy captured via screenshot'; for the second and third phones (Evidence 0002, 09:15–09:27; Evidence 0003, 09:40–10:08) 'no items of relevance' were located. The case was opened Dec 12, 2019, the technical review is dated Feb 13, 2020, and the phones were delivered back to BOP staff on Aug 22, 2019 at 10:30. The parent previously carried only the Mar 4, 2020 OIG message ([EFTA00023535](https://grokarchivehub.com/search?q=EFTA00023535)) saying the Cyber team's analysis was complete and had found one discussion of Epstein in a text exchange, with the report itself noted as not inspected; this is that report. Limits: a manual review only, with SIM and MicroSD unanalyzed; the content of the one message of potential relevancy is not in the text read (only that a screenshot was captured); device serial numbers, IMEIs and property numbers in the report are not reproduced.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088032](https://grokarchivehub.com/search?q=EFTA00088032) — June 9, 2020 Judge Torres denied a motion to compel in United States v. Noel and Thomas; procedural order, high-overlap copy. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00089485](https://grokarchivehub.com/search?q=EFTA00089485) — May 18, 2021 Pretrial Services transmitted diversion documentation ahead of the May 20 deferred prosecution agreements; no additional disposition inferred.
+
+[EFTA00089598](https://wiki.grokarchivehub.com/archive/EFTA00089598) — September 9–10, 2020 prosecutors sought a BOP report for the corrections-officer prosecution; request, not production established.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 25 DOJ Office of Professional Responsibility investigation of the 2008 NPA Confirmed Verification: V
@@ -2676,6 +2886,10 @@ Additional source-crew material: [EFTA00077309](https://grokarchivehub.com/searc
 **DS9 cut 51 — v3.133 additions:**
 
 [EFTA00085681](https://wiki.grokarchivehub.com/archive/EFTA00085681) — On Aug 4, 2020 OPR counsel told SDNY that in the next day or so OPR would provide its draft report on the USAO-SDFL's 2006–2008 handling of the Epstein matter to the Acting U.S. Attorney by transmittal from the OPR Director; SDNY would be copied on the transmittal letter and emailed the draft report as well; SDNY might want to let the Acting U.S. Attorney know the report was coming for review and comment, with comments requested within a couple of weeks; and OPR would ask that the draft be closely held. A transmittal notice, not the report's contents; the parent carries the Aug 6, 2020 draft report to SDNY, and this Aug 4 notice is its run-up.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088965](https://grokarchivehub.com/search?q=EFTA00088965) — April 3, 2020 SDNY notified counsel of possible OPR outreach concerning the original plea agreement; possible contact, not proof it occurred.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 26 Hyperion Air sells the S-76C++ helicopter N722JE for $1.8M Confirmed Verification: V
@@ -2796,6 +3010,16 @@ v3.6 (WS-D) extension — Nov 12, 1993 $15,000 Interlochen contribution prologue
 [EFTA00086533](https://grokarchivehub.com/search?q=EFTA00086533) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
 
 [EFTA00087132](https://wiki.grokarchivehub.com/archive/EFTA00087132) — On Nov 20, 2021 SDNY produced to Maxwell defense counsel materials stamped SDNY_GM_02772262 through SDNY_GM_02775031, indexed as records relating to a person (redacted in the text layer), records from an aircraft-title service, and Interlochen records. The letter notes the July 31, 2020 Protective Order governs the production and that, per a DOJ direction to stop using the 'confidential' marking to avoid confusion with classified markings, the production is instead marked 'SUBJECT TO PROTECTIVE ORDER PARAGRAPHS 7, 8, 9, 10, 15, and 17.' A production date and index only; the produced records themselves are not in the text read, and the redacted person's identity is not established here.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+EFTA00088556 — February 21, 2020 Interlochen counsel transmitted custodian certifications and described confidential production; no attribution to previously withdrawn counsel.
+
+EFTA00089762 — May 20, 2021 discovery-production letter identifies Interlochen records and native image files previously produced in PDF; substantive Interlochen leg, Story 5 dispatch refers to it without recounting.
+
+EFTA00089960 , EFTA00089962 — November 17, 2021 SDNY requested further admissions-file materials from the school; request only, identifying details omitted. (One evidence family; additional copies are citation-only.)
+
+EFTA00090261 — 1993–1997 Interlochen correspondence carried as a government trial exhibit; correspondence record, not independent proof of allegations.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 28 Radar Online / National Enquirer FOIA pursuit → case closed Confirmed Verification: V
@@ -3301,6 +3525,14 @@ Additional source-crew material: [EFTA00076380](https://grokarchivehub.com/searc
 [EFTA00087277](https://wiki.grokarchivehub.com/archive/EFTA00087277) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
 
 [EFTA00087853](https://grokarchivehub.com/search?q=EFTA00087853) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+EFTA00088095 — July 26–28, 2020 correspondence concerns an updated Touhy response and Rule 6(e) grand-jury secrecy limits; high-overlap reference. (Citation-only / overlap review; not independent proof.)
+
+EFTA00088111 — August 2, 2020 internal discussion considered whether discretionary Touhy production could be a disclosable Giglio benefit; legal discussion, not a court ruling.
+
+EFTA00090476 — July 8, 2021 civil counsel renewed a request for government documentary and tangible evidence; request only, personal information omitted.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P4 Apollo / Leon Black: Dechert review → Senate Finance inquiry Probable Verification: V
@@ -3398,6 +3630,10 @@ v3.124 extension (DS9 reading pass, cut 42). [EFTA00076034](https://wiki.grokarc
 **DS9 cut 51 — v3.133 additions:**
 
 [EFTA00087610](https://grokarchivehub.com/search?q=EFTA00087610) — On Aug 15, 2006 FBI agents interviewed an Epstein pilot (employed since July 1991, salary $165,000 plus benefits) at the FBI Palm Beach County Resident Agency office, with his attorney present (FD-302, file 31E-MM-108062, dictated the same day). He said Epstein had two other full-time pilots, Larry Visoski and Bill Hammond, plus a full-time flight engineer; that he was Chief Captain until January 2005, when Visoski took over after 'a continual disagreement' over landing techniques — a demotion and pay decrease; and that he provided, via grand-jury subpoena, his 2004–2005 log book and passenger manifest forms for the 727 (N908JE, JEGE Inc., up to 26 passengers) and the Gulfstream (N909JE, Hyperion Air Inc., up to 12), filled out by the captain or co-pilot on every flight, listing travelers by gender ('male'/'female') or 'passenger'/'pax' when names could not be obtained, plus a six-passenger Bell 407 helicopter (tail 491GM). He said flight-notification lead time was commonly 8–24 hours, that an unnamed personal assistant coordinated travel and 'took over primary duties as Epstein's personal assistant from Ghislaine Maxwell in late 2001,' that he 'had never witnessed any underage females aboard the aircrafts' but that there had been 'too many to count' females aged 21 to 23, and that he had never observed sex toys aboard either aircraft. The pilot's account as interviewed, not a finding; his denial is his statement, and the manifest-by-gender practice he describes is itself a limit on what the manifests can show. The text as read ends mid-list at p. 87612 with no closing block, so completeness is not established.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00089010](https://wiki.grokarchivehub.com/archive/EFTA00089010), [EFTA00089006](https://wiki.grokarchivehub.com/archive/EFTA00089006), [EFTA00089008](https://wiki.grokarchivehub.com/archive/EFTA00089008) — January 4, 2019 receipt of CBP travel records covering the period from October 2016; same travel-record family, not independent proofs. (One evidence family; additional copies are citation-only.)
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P8 Maxwell bank paper Probable Verification: V-C
@@ -3480,6 +3716,16 @@ Additional source-crew material: [EFTA00074147](https://grokarchivehub.com/searc
 **DS9 cut 51 — v3.133 additions:**
 
 [EFTA00084830](https://grokarchivehub.com/search?q=EFTA00084830) — The Financial Trust Company, Inc. account statement for October 1999 (JPMorgan) records a $6,700,000 portfolio in the JPMorgan Institutional Prime Money Market Fund and, on Oct 19, 1999, a sale of $18,300,000 of the fund and a wire of $18,300,000 to Bear Stearns for the account of Ghislaine Maxwell. The transfer itself is already carried via the bank investigator's description ([EFTA00021994](https://grokarchivehub.com/search?q=EFTA00021994)); this anchor adds the statement as the primary source. The account number is redacted in the text layer and is not reproduced.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088730](https://grokarchivehub.com/search?q=EFTA00088730) — June 25, 2021 FBI forensic-accountant summary of JPMorgan production concerning Financial Trust; summary of produced material, not a finding.
+
+[EFTA00089336](https://wiki.grokarchivehub.com/archive/EFTA00089336) — December 13, 2019 corporate property-purchase closing record; closing documents establish transaction paperwork, not a finding about beneficial control.
+
+[EFTA00090633](https://grokarchivehub.com/search?q=EFTA00090633), [EFTA00090637](https://grokarchivehub.com/search?q=EFTA00090637) — December 2019 SDNY correspondence requests and discusses bank regulatory reports; correspondence family, not an independent determination of wrongdoing. (One evidence family; additional copies are citation-only.)
+
+[EFTA00090638](https://wiki.grokarchivehub.com/archive/EFTA00090638), [EFTA00090639](https://grokarchivehub.com/search?q=EFTA00090639) — March 3, 2020 bank counsel's response to grand-jury subpoenas; described production, not independently verified completeness. (One evidence family; additional copies are citation-only.)
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P9 LSJ Employees / LSJE island operating account Probable Verification: V-C; v3.3 WS5: Sep 5, 2019 date confirmed from the page image (p.12)
@@ -3723,6 +3969,18 @@ Additional source-crew material: [EFTA00077370](https://grokarchivehub.com/searc
 [EFTA00087075](https://grokarchivehub.com/search?q=EFTA00087075) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
 
 [EFTA00087604](https://wiki.grokarchivehub.com/archive/EFTA00087604) — Investigative or litigation material concerning witness/victim accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted. Allegations and counsel’s characterizations are not findings, and proposed interviews or meetings do not establish completed participation. Unresolved identity links are not asserted.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088016](https://wiki.grokarchivehub.com/archive/EFTA00088016) — June 18, 2020 correspondence concerns the April 3 mutual legal assistance request for testimony and UK Central Authority handling; no completed interview established.
+
+[EFTA00089377](https://grokarchivehub.com/search?q=EFTA00089377) — March 27, 2020 SDNY forwarded a draft UK mutual legal assistance request for interview coordination; draft only.
+
+[EFTA00090538](https://grokarchivehub.com/search?q=EFTA00090538), [EFTA00090544](https://wiki.grokarchivehub.com/archive/EFTA00090544) — June 8, 2020 correspondence relays a public statement from the Duke of York's legal representatives; a party statement, not proof of an interview. (One evidence family; additional copies are citation-only.)
+
+[EFTA00090545](https://wiki.grokarchivehub.com/archive/EFTA00090545) — June 3, 2020 UK counsel correspondence reports what the UK Central Authority told them about a US request; attributed account, not completed testimony.
+
+[EFTA00090619](https://grokarchivehub.com/search?q=EFTA00090619) — November 21, 2019 journalist inquiry about possible questioning; a media inquiry, not an investigative outcome. (Citation-only / overlap review; not independent proof.)
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P14 Ruemmler counsel arc Probable Verification: V
@@ -3911,6 +4169,12 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078008](https://wiki.grokarc
 [EFTA00087603](https://grokarchivehub.com/search?q=EFTA00087603) — On Jun 15, 2020 an SDNY email recorded that the Civil Division was handling a New York Times FOIA request to the Bureau of Prisons for documents relating to Epstein; some responsive documents referenced Tartaglione, and the team prosecuting the MCC guards 'has decided to withhold all of the pages that reference Tartaglione as potentially interfering with their prosecution.' The email added that if the guards' case ended before Tartaglione's trial finished, 'we will need to consider whether those documents need to be held back to prevent interference with our case.' A withholding decision, not a finding about the documents' contents; the later steps already carried are the Jul 24, 2020 BOP withhold list ([EFTA00024658](https://grokarchivehub.com/search?q=EFTA00024658)) and the May 4, 2021 first in camera production ([EFTA00080423](https://grokarchivehub.com/search?q=EFTA00080423)).
 
 [EFTA00087831](https://wiki.grokarchivehub.com/archive/EFTA00087831) — On Apr 15, 2020 the parties in The New York Times Co. v. Federal Bureau of Prisons, 20 Civ. 833 (PAE), filed a joint letter (Doc 12): the Times, which sued Jan 30, 2020 under FOIA for records related to Epstein and his BOP custody, had received no documents; the Government's position was that responsive records were exempt, including under FOIA Exemption 7(A) (law-enforcement records whose production could reasonably be expected to interfere with enforcement proceedings). The parties anticipated cross-motions for summary judgment but could not agree a schedule — the Government proposed filing its motion by Jul 15, 2020, citing the COVID-19 national emergency and BOP FOIA staffing, while the Times proposed May 25, 2020 — and did not believe settlement was possible. Judge Engelmayer endorsed the letter the same day: no case management plan or scheduling order was required, and the initial pretrial conference would be held telephonically Apr 20, 2020 at 11 a.m. A procedural step only; no ruling on the withholdings, which were litigated in the later summary-judgment briefs already carried.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00088701](https://grokarchivehub.com/search?q=EFTA00088701) — September 10, 2020 Times cross-motion brief describes prior FOIA activity; litigant account, high-overlap reference. (Citation-only / overlap review; not independent proof.)
+
+[EFTA00089864](https://grokarchivehub.com/search?q=EFTA00089864) — May 2, 2021 prosecution correspondence discusses preservation in the FOIA production; not proof of comprehensive preservation.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P19 Epstein's successive wills, 2001–2014 Probable Verification: V
@@ -4190,6 +4454,12 @@ Additional source-crew material: [EFTA00077200](https://grokarchivehub.com/searc
 [EFTA00084083](https://wiki.grokarchivehub.com/archive/EFTA00084083) — On March 9, 2021 the French Ministry of Justice wrote to the U.S. Department of Justice (via the U.S. Embassy in Paris) that under articles 696-2 and 694-4 of the French Code of Criminal Procedure, French nationality — assessed at the time of the offense — is an 'insuperable obstacle' to extradition, and later loss of nationality does not lift it. The person sought is not named in the letter; the letter states the rule of French law.
 
 [EFTA00084090](https://grokarchivehub.com/search?q=EFTA00084090) — Investigative or litigation material concerning victim/witness accounts or related procedure. Personal accounts, identities and identifying circumstances are omitted from this public summary. Allegations and counsel’s characterizations are not findings; proposed interviews do not establish completed participation.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00090290](https://grokarchivehub.com/search?q=EFTA00090290) — January 8, 2021 US Central Authority sent France a mutual legal assistance request concerning a voluntary interview and records; request sent, completion not shown.
+
+[EFTA00090630](https://grokarchivehub.com/search?q=EFTA00090630) — November 28, 2019 French judicial police correspondence described responsibility for the French investigation; agency description, not a finding.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P23 The Epstein Victims' Compensation Program — contested design, then an operating fund Probable Verification: V
@@ -4447,6 +4717,10 @@ Additional source-crew material: [EFTA00039802](https://grokarchivehub.com/searc
 [EFTA00087228](https://grokarchivehub.com/search?q=EFTA00087228) — On June 25, 2021 Judge Nathan ordered unsealed the April 9, 2019 memorandum decision and order on the Government's application to modify the protective order in Giuffre v. Maxwell, No. 15-cv-7433, as well as the transcripts of the March 26, 2019 and April 9, 2019 ex parte hearings on that application; the documents had previously been filed under seal as Exhibits D, E, F, and G to the memorandum of law in support of Maxwell's first motion to suppress (Dkt. No. 134). The parties were to confer and file under seal any proposed redactions within one week, narrowly tailored under the cited sealing standard and excluding information already public. The same order denied the suppression motions (Dkt. Nos. 133, 139); that denial is already carried via the anchored opinion [EFTA00040664](https://grokarchivehub.com/search?q=EFTA00040664), and this anchor rests on the unsealing half only.
 
 Order-date qualification ([EFTA00084605](https://grokarchivehub.com/search?q=EFTA00084605)): the newly reviewed order is dated April 1, 2019; earlier accounts describe a sealed order and memorandum decision on April 9, 2019. These dates are not silently equated. The relationship between the dated order, the memorandum decision and filing/service dates remains unresolved pending source reconciliation. The June 25, 2021 suppression-denial endpoint is unchanged.
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+[EFTA00090426](https://wiki.grokarchivehub.com/archive/EFTA00090426) — February 11, 2021 trial-team conference call recorded a former prosecutor's recollections of the February 29, 2016 meeting; recollection, not a contemporaneous transcript.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P27 Doe v. JPMorgan Chase / Deutsche Bank — class settlement, objections, and claims determinations Probable Verification: V
@@ -5131,6 +5405,10 @@ v3.32 extension (ordered DS8 continuation). [EFTA00029283](https://grokarchivehu
 
 v3.6 (WS-D) extension — Feb 12–20, 2020: the Barclays-announcement / FCA-notification sequence. Feb 12 ([EFTA00104912](https://wiki.grokarchivehub.com/archive/EFTA00104912)): SDNY heads-up that Barclays planned a public statement noting Staley was “under investigation”. Feb 13: the FCA emailed SDNY that the investigation had been announced by Barclays ([EFTA00094148](https://wiki.grokarchivehub.com/archive/EFTA00094148)) and confirmed it did not intend to comment ([EFTA00094151](https://wiki.grokarchivehub.com/archive/EFTA00094151)); the FBI noted the FCA’s heads-up the same morning ([EFTA00079559](https://grokarchivehub.com/search?q=EFTA00079559)). Feb 20 ([EFTA00079569](https://grokarchivehub.com/search?q=EFTA00079569)): Reuters inquiry — UK regulators opened the Staley probe after receiving JPMorgan emails (press-sourced, not document-established). No FCA outcome is established. Mid-span: Nov–Dec 2014 Staley emails ([EFTA01000994](https://grokarchivehub.com/search?q=EFTA01000994), [EFTA01001884](https://grokarchivehub.com/search?q=EFTA01001884), [EFTA01002102](https://grokarchivehub.com/search?q=EFTA01002102), [EFTA01002494](https://grokarchivehub.com/search?q=EFTA01002494), [EFTA01002887](https://grokarchivehub.com/search?q=EFTA01002887); HEAD) plus sampled Nov–Dec 2014 items ([EFTA01001899](https://grokarchivehub.com/search?q=EFTA01001899), [EFTA01002497](https://grokarchivehub.com/search?q=EFTA01002497), [EFTA01002519](https://grokarchivehub.com/search?q=EFTA01002519); SNIPPET) and a Feb 13, 2020 SDNY news-clips press leg ([EFTA00065241](https://grokarchivehub.com/search?q=EFTA00065241), HEAD). Press: Barclays CEO to step down after the Epstein inquiry ([EFTA00077955](https://grokarchivehub.com/search?q=EFTA00077955), SNIPPET).
 **Restored in v3.84 (WS-A)** — live-line DS8 prose missing from the v3.83 merge, restored verbatim from the live v3.82 line:
+
+**DS9 cut 52 — additive public review (v3.91).** The following summaries are based on Ren’s delivered crew findings and decisions memo; underlying source-level review was not independently repeated.
+
+EFTA00090718 — October 18, 2021 FBI closed a referral as information only. Relayed allegations are not findings; unnamed persons remain unnamed and no new identity link is asserted.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P50 Maxwell's correspondence with "The Invisible Man" (signs "A"; in-thread evidence points to Andrew), 2001–2002 Probable Verification: V-WS1; v3.5 WS1: document-level verified
@@ -5922,7 +6200,7 @@ F-40-1. Post-death fund holds: Honeycomb, Aug 2019 (WS3). EFTA00068100 (DS9, 1 p
 
 - F-36-2. Epstein asks a contact to call JPMorgan's lead counsel, Feb 7, 2011. EFTA00029436 (DS8, 1 p., JPM-SDNY-00001413, JPMorgan production): "Kenny, Steve Culter [sic] at JPM, says he has left a number of messages for you.. I would really appreciate it if you could call him. As I had mentioned to [y]ou - He is the lead counsel for Morgan, and needs to be reassured that I am a good egg." Recipient's full name not in the text layer ("Kenny" only). Single document; same JPMorgan production run and period as P49's EFTA00029437 (Mar 2011). Not merged into P49 (no Staley in the document). Links: P49, P27.
 
-- F-37-1. Palm Beach Police file 2600-8 continuation, Oct 2005 to Aug 2009. EFTA00077923 and EFTA00090685 (DS9, two copies of the PBPD case report; 2600-8 portions read, not the full ~50 KB text): after the Oct 11, 2005 note, supplements are filed under 2600-8: trash pulls at 358 El Brillo on Oct 18 to 20 and Nov 14 to 18, 2005 (one note with a telephone number held for follow-up; the pulls are then discontinued on a sergeant's instruction); a residence search warrant executed (date not captured in the text read); a 07-03-08 entry on the Jun 30, 2008 plea and sentence; an entry that a planned meeting with attorney Edwards' clients did not occur because they "were already covered" by the original agreement; and an 08/25/09 entry quoting news of the Jul 22, 2009 release. Resolves the v3.5/v3.6 "PBAC file 2600-8 continuation" flag as located. Links: P51, Story 1. v3.9 extension: EFTA00013428 (1 p., Oct 11, 2021) forwards a draft 302 for files the detective says were picked up the previous Friday. EFTA00013429 (1 p., marked DRAFT, describing Oct 8, 2021) reports receipt of two boxes marked Epstein from a locked Palm Beach Police storage room, additional reports and digital notes from the case-management system, and a subpoena and property receipt. The draft reports no other related boxes observed in the locations shown; that is not proof no other records existed. This is a later collection/custody leg, not a new 2005 trash-pull event, and it does not establish that a particular 2600-8 item was inside these boxes. Draft status retained. Later collection stopping point: Oct 11, 2021 cover email. v3.86 extension — EFTA00077923 (Palm Beach Police case report, printed Oct 8, 2021) read in full in the DS9 cut-47 pass also prints five entries the atlas had not captured: (1) Jul 18, 2008 — after a press report, the officer telephoned an ASA and asked which victims the plea covered; told all victims presented originally in the probable-cause affidavit were covered; (2) Aug 19, 2009 — the officer confirmed with Epstein's probation officer what he was allowed to do while on community control for one year, and, while driving in the area, observed Epstein walking northbound along the ocean; (3) Oct 9, 2009 — a state prosecutor reported Epstein had come to a victim's deposition, in apparent breach of a no-contact condition, and was seeking prosecution; the officer suggested she contact the federal prosecutor (an account of a prosecutor's report, not a finding; not merged with the carried Sep 16, 2009 no-contact letter — dates differ); (4) Oct 17, 2019 — note on Epstein's death (Aug 10, 2019 as reported by news outlets; Jul 6, 2019 arrest on federal charges); (5) Sep 2020 — abusive email from a member of the public (Sep 6–7, 2020 forwarded email, subject "Epstein's Buddy Clinton"). Entries (1) and (2) fall inside this fragment's Oct 2005–Aug 2009 span; entries (3)–(5) are later entries printed in the same case report and are recorded here as such, not as part of the 2005–2009 continuation; the fragment's stopping point is unchanged. The "2600-8 portions read, not the full ~50 KB text" qualifier above is superseded for this copy by the full read. EFTA00077923 is NOT added as a new anchor — it was already carried in this fragment and in Story 1. Added per merge direction answering flag F-3129-4; no separate ruling by Thomas.
+- F-37-1. Palm Beach Police file 2600-8 continuation, Oct 2005 to Aug 2009. EFTA00077923 and EFTA00090685 (DS9, two copies of the PBPD case report; 2600-8 portions read, not the full ~50 KB text): after the Oct 11, 2005 note, supplements are filed under 2600-8: trash pulls at 358 El Brillo on Oct 18 to 20 and Nov 14 to 18, 2005 (one note with a telephone number held for follow-up; the pulls are then discontinued on a sergeant's instruction); a residence search warrant executed (date not captured in the text read); a 07-03-08 entry on the Jun 30, 2008 plea and sentence; an entry that a planned meeting with attorney Edwards' clients did not occur because they "were already covered" by the original agreement; and an 08/25/09 entry quoting news of the Jul 22, 2009 release. Resolves the v3.5/v3.6 "PBAC file 2600-8 continuation" flag as located. Links: P51, Story 1. v3.9 extension: EFTA00013428 (1 p., Oct 11, 2021) forwards a draft 302 for files the detective says were picked up the previous Friday. EFTA00013429 (1 p., marked DRAFT, describing Oct 8, 2021) reports receipt of two boxes marked Epstein from a locked Palm Beach Police storage room, additional reports and digital notes from the case-management system, and a subpoena and property receipt. The draft reports no other related boxes observed in the locations shown; that is not proof no other records existed. This is a later collection/custody leg, not a new 2005 trash-pull event, and it does not establish that a particular 2600-8 item was inside these boxes. Draft status retained. Later collection stopping point: Oct 11, 2021 cover email. v3.86 extension — EFTA00077923 (Palm Beach Police case report, printed Oct 8, 2021) read in full in the DS9 cut-47 pass also prints five entries the atlas had not captured: (1) Jul 18, 2008 — after a press report, the officer telephoned an ASA and asked which victims the plea covered; told all victims presented originally in the probable-cause affidavit were covered; (2) Aug 19, 2009 — the officer confirmed with Epstein's probation officer what he was allowed to do while on community control for one year, and, while driving in the area, observed Epstein walking northbound along the ocean; (3) Oct 9, 2009 — a state prosecutor reported Epstein had come to a victim's deposition, in apparent breach of a no-contact condition, and was seeking prosecution; the officer suggested she contact the federal prosecutor (an account of a prosecutor's report, not a finding; not merged with the carried Sep 16, 2009 no-contact letter — dates differ); (4) Oct 17, 2019 — note on Epstein's death (Aug 10, 2019 as reported by news outlets; Jul 6, 2019 arrest on federal charges); (5) Sep 2020 — abusive email from a member of the public (Sep 6–7, 2020 forwarded email, subject "Epstein's Buddy Clinton"). Entries (1) and (2) fall inside this fragment's Oct 2005–Aug 2009 span; entries (3)–(5) are later entries printed in the same case report and are recorded here as such, not as part of the 2005–2009 continuation; the fragment's stopping point is unchanged. The "2600-8 portions read, not the full ~50 KB text" qualifier above is superseded for this copy by the full read. EFTA00077923 is NOT added as a new anchor — it was already carried in this fragment and in Story 1. Added per merge direction answering flag F-3129-4; no separate ruling by Thomas. Cut 52 correction note: EFTA00090685 adds detail to the October 9, 2009 prosecutor-reported deposition incident already carried from EFTA00077923. The reported encounter and apparent no-contact breach remain an allegation, not an adjudicated violation. No additional anchor or endpoint change.
 
 - F-37-2. DOJ Office of International Affairs letters, Apr 7 and Dec 30, 2020. EFTA00022061 (Apr 7, 2020): OIA (U.S. Embassy London) transmits to the UK Central Authority a request for the interview of a witness and documents, captioned "Material Witness PA", for an SDNY/FBI sex-trafficking investigation; the designation is not expanded in the document and is not identified here. EFTA00023110 (Dec 30, 2020): OIA Paris forwards to an SDNY AUSA an incoming French request for legal assistance under the 1998 U.S.-France MLAT (CRM-182-74832; French MOJ/BEPI 2020002015); the investigation's subject is redacted. Requests sent/received; execution not documented. Links: Story 5, P22.
 
@@ -5941,7 +6219,7 @@ F-40-1. Post-death fund holds: Honeycomb, Aug 2019 (WS3). EFTA00068100 (DS9, 1 p
 - F-39-1. Bruce Green's filed correction of a professional-role attribution. EFTA00011025 (1 p., filed Sep 4, 2019 in 19-cr-490, Doc. 55) responds to remarks at the Aug 27 hearing: Green says he had never been counsel to Epstein, his estate, or anyone in an Epstein-related case. He distinguishes an expert declaration supporting a motion to disqualify Boies and his firm in a related defamation case from serving as counsel or advocate, and says that expert work ended in June. This is Green's own correction, not an adjudicated finding; it prevents an unsupported counsel-role inference. Single filed letter, no resolution of the underlying litigation established here. Classification: fragment. Links: Story 3, P3.
 
 ## Verification and review scope
-Merged v3.90 adds cut 51 to the preserved public atlas: 85 stories, 150 fragments, 3,739 reference entries. Adds 149 references; three already-cited references are not recounted. Three identical P18 descriptions represent one evidence family, not independent proofs. Additional copies and the zero-new-line EFTA00086901 are citation-only pending novelty review. DS9: 3,897 listing entries processed through cut 51: 2,948 crew-labelled condensed reads, 433 near-duplicates, 481 scans, one OCR read, seven unavailable entries and 27 unobtained media. Latest cut: 498 distinct IDs from 500 links, 391 labelled condensed reads, 72 near-duplicates and 35 scans. Crew reports 33/33 primary and 23/25 independent checks. The threshold check FAILED: 33 full-labelled documents at least 90% seen, eight with zero new lines; three near-duplicates below 90%. A grandparent approval memo changed after staging, causing the other non-pass. Source-level validation was not repeated; reading packet and seen.pkl withheld. Historical validation failures and partial evidence roles remain disclosed. References are not independent proofs. No current DS8 unopened total has been established. DS8 and DS9 remain incomplete.
+v3.91 merges cut 52 into preserved v3.90. 136 added reference entries, 1 already cited and 2 held. 38 added entries are citation-only, not independent proofs. Crew-reported 33/33 primary, 24/25 independent. Near-duplicate threshold check FAILED; 92 classification calls remain for re-adjudication. Source packet and seen.pkl withheld under standing privacy protocol; original source-level validation not repeated. No new public identity mapping. The Touhy comparison EFTA00089731 / EFTA00023326 and warrant image check EFTA00089045 remain open. EFTA00090036 held as fragment candidate, not a P17 extension. DS9 4,395 listing entries processed; DS8 and DS9 incomplete. No current DS8 unopened total has been established.
 **Completed DS8 passes through v3.82:** the actionable first-open pass, non-protected substantive deepening pass, and 1,050-document protected pass are complete at their stated depths. The protected pass added 191 anchors. The v3.82 baseline contains 2,458 story-anchor references across all sets, 82 mapped stories and 139 fragments. These are surveyed counts, not a corpus census.
 The inherited 4,167-document partial queue now comprises 3,899 condensed text-layer reads, 82 opening-only reads, four structure scans, 55 near-duplicates with residual lines read, and 127 bulk items dropped after earlier screening. The image queue contains 223 lower-confidence OCR reads and 165 “No Images Produced” placeholders. The two queues overlap by 86 IDs and must not be added as distinct-document totals. The two earlier capped skips were characterized without an established story connection.
 **Reading method:** condensed reads inspect lines not already read in another document or packet, omitting repeated lines, selected address headers and confidentiality footers. This does not establish human review or a full page-image audit. Opening-only reads and scans are not full reads. A dropped bulk item is a screening decision, not proof it contains no story.
@@ -6074,6 +6352,6 @@ EXPLICIT OPEN ENDS
 - Anchor eligibility: IDs previously mentioned only in queue notes or range boundaries were excluded by the crew’s strict novelty check. They are not silently added here; a mention alone does not establish a substantive citation.
 - [“Lawrence H. Summers” in the 2014 will](https://grokarchivehub.com/atlas/#story-p19): identity with P12’s Larry Summers is not established; no document states the equation.
 - [Nidal / “Ronen Cohen”](https://grokarchivehub.com/atlas/#story-13): whether they are different people is not established. The Barak-traveled-as-Cohen hypothesis remains unproven.
-- DS9: current ledger records seven unavailable entries and 27 unobtained media. The torrent route is deferred; unavailable material is not classified as deleted.
+- DS9: current ledger records seven unavailable entries and 28 unobtained media. The torrent route is deferred; unavailable material is not classified as deleted.
 
 [Wiki receipt cards](https://wiki.grokarchivehub.com/) · [Identifier dossiers](https://grokarchivehub.com/archive/ids)
