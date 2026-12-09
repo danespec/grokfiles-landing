@@ -15,12 +15,13 @@ async function call(path,{method='GET',key='',data,config=env}={}){
  const r=await bulkCredits(new Request(root+path,{method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)}),config,admin);
  return [r.status,await r.json()];
 }
-let captureCalls=0,createCalls=0,sourceCalls=0,order,mode='CREATED',wrongMerchant=false,wrongAmount=false,sourceFailure=false;
+let captureCalls=0,createCalls=0,sourceCalls=0,order,mode='CREATED',wrongMerchant=false,wrongAmount=false,sourceFailure=false,redirected=false;
 const originalFetch=globalThis.fetch;
 globalThis.fetch=async(u,options={})=>{
+ assert.equal(options.redirect,'manual');
  const url=String(u);
  assert(!url.includes('api-m.paypal.com'),'Live provider must never be used');
- if(url.endsWith('/v1/oauth2/token'))return Response.json({token_type:'Bearer',access_token:'sandbox-token'});
+ if(url.endsWith('/v1/oauth2/token'))return redirected?new Response(null,{status:302,headers:{Location:'https://example.invalid'}}):Response.json({token_type:'Bearer',access_token:'sandbox-token'});
  if(url.endsWith('/v2/checkout/orders')&&options.method==='POST'){
   createCalls++;const p=JSON.parse(options.body);
   order={id:'TESTORDER123',status:'CREATED',purchase_units:p.purchase_units.map(x=>({...x,payee:{merchant_id:'TESTMERCHANT'}}))};
@@ -55,6 +56,7 @@ try{
  assert.equal((await req('/retrieve',{request_id:crypto.randomUUID(),page:1}))[0],402);
  assert.equal(sourceCalls,0);
  assert.equal((await req('/orders',{request_id:id,units:1001}))[0],400);
+ redirected=true;assert.equal((await req('/orders',{request_id:id,units:1000}))[0],503);assert.equal(createCalls,0);redirected=false;
  assert.equal((await req('/orders',{request_id:id,units:1000}))[0],200);
  assert.equal((await req('/orders',{request_id:id,units:1000}))[0],200);
  assert.equal(createCalls,1);
