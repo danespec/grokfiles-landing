@@ -1,5 +1,5 @@
-// GAH prepaid retrieval pilot. Sandbox only; no live funds or public-route changes.
-const ROOT='/api/bulk/v1', PP='https://api-m.sandbox.paypal.com';
+// GAH prepaid retrieval: explicit buyer approval, separate sandbox and live ledgers.
+const ROOT='/api/bulk/v1';
 const PACKS=Object.freeze([1000,10000,100000,1000000].map(units=>({units,amount_minor:units/10,currency:'USD'})));
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const tokenPattern=/^gahbulk_[a-f0-9]{64}$/;
@@ -10,22 +10,29 @@ const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers
 const first=(db,q,...a)=>db.prepare(q).bind(...a).first();
 const run=(db,q,...a)=>db.prepare(q).bind(...a).run();
 const bearer=r=>/^Bearer ([^ ]+)$/.exec(r.headers.get('Authorization')||'')?.[1]||'';
-const enabled=e=>e.GAH_BULK_SANDBOX_ENABLED==='true'&&e.GAH_BULK_DB?.prepare;
-const paymentReady=e=>Boolean(e.PAYPAL_SANDBOX_CLIENT_ID&&e.PAYPAL_SANDBOX_CLIENT_SECRET&&e.GAH_BULK_SANDBOX_MERCHANT_ID);
-async function body(req){
+function configuration(e,host){
+ const live=host==='grokarchivehub.com'&&e.GAH_BULK_LIVE_ENABLED==='true';
+ if(live){
+  const db=e.GAH_BULK_LIVE_DB,ready=Boolean(e.PAYPAL_LIVE_CLIENT_ID&&e.PAYPAL_LIVE_CLIENT_SECRET&&e.GAH_BULK_LIVE_MERCHANT_ID&&e.GAH_BULK_LIVE_WEBHOOK_ID);
+  return {live:true,enabled:!!(db?.prepare&&db!==e.MEMBERS_DB&&db!==e.GAH_BULK_DB&&ready),db,ready,base:'https://api-m.paypal.com',id:e.PAYPAL_LIVE_CLIENT_ID,secret:e.PAYPAL_LIVE_CLIENT_SECRET,merchant:e.GAH_BULK_LIVE_MERCHANT_ID,webhook:e.GAH_BULK_LIVE_WEBHOOK_ID,approvalHost:'www.paypal.com'};
+ }
+ const db=e.GAH_BULK_DB,ready=Boolean(e.PAYPAL_SANDBOX_CLIENT_ID&&e.PAYPAL_SANDBOX_CLIENT_SECRET&&e.GAH_BULK_SANDBOX_MERCHANT_ID);
+ return {live:false,enabled:!!(e.GAH_BULK_SANDBOX_ENABLED==='true'&&db?.prepare&&db!==e.MEMBERS_DB&&db!==e.GAH_BULK_LIVE_DB),db,ready,base:'https://api-m.sandbox.paypal.com',id:e.PAYPAL_SANDBOX_CLIENT_ID,secret:e.PAYPAL_SANDBOX_CLIENT_SECRET,merchant:e.GAH_BULK_SANDBOX_MERCHANT_ID,webhook:e.GAH_BULK_SANDBOX_WEBHOOK_ID,approvalHost:'www.sandbox.paypal.com'};
+}
+async function body(req,max=4096){
  const r=req.body?.getReader();if(!r)throw Error('invalid_body');
  let n=0,parts=[];
- try{for(;;){const {done,value}=await r.read();if(done)break;n+=value.byteLength;if(n>4096){await r.cancel();throw Error('invalid_body');}parts.push(value);}}finally{r.releaseLock();}
+ try{for(;;){const {done,value}=await r.read();if(done)break;n+=value.byteLength;if(n>max){await r.cancel();throw Error('invalid_body');}parts.push(value);}}finally{r.releaseLock();}
  const bytes=new Uint8Array(n);let i=0;for(const v of parts){bytes.set(v,i);i+=v.length;}
  const j=JSON.parse(new TextDecoder().decode(bytes));if(!j||typeof j!=='object'||Array.isArray(j))throw Error('invalid_body');return j;
 }
-async function paypal(env,path,method='GET',data,idem){
- const auth=await fetch(PP+'/v1/oauth2/token',{method:'POST',headers:{Authorization:'Basic '+btoa(env.PAYPAL_SANDBOX_CLIENT_ID+':'+env.PAYPAL_SANDBOX_CLIENT_SECRET),'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=client_credentials',redirect:'error',signal:AbortSignal.timeout(8000)});
+async function paypal(cfg,path,method='GET',data,idem){
+ const auth=await fetch(cfg.base+'/v1/oauth2/token',{method:'POST',headers:{Authorization:'Basic '+btoa(cfg.id+':'+cfg.secret),'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=client_credentials',redirect:'error',signal:AbortSignal.timeout(8000)});
  if(!auth.ok)throw Error('provider_unavailable');
  const j=await auth.json();if(j.token_type!=='Bearer'||!j.access_token)throw Error('provider_unavailable');
  const headers={Authorization:'Bearer '+j.access_token,Accept:'application/json','Content-Type':'application/json'};
  if(idem)headers['PayPal-Request-Id']=idem;
- const r=await fetch(PP+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(12000)});
+ const r=await fetch(cfg.base+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),redirect:'error',signal:AbortSignal.timeout(12000)});
  if(!r.ok)throw Error('provider_unavailable');return r.json();
 }
 function verifiedCapture(order,local,merchant){
@@ -48,13 +55,54 @@ async function publicPage(page){
  if(!ids.length||ids.length>100||new Set(ids).size!==ids.length)throw Error('source_unavailable');
  return {source:url,records:ids.map(id=>({id,classification:'PDF recorded'})),units:ids.length};
 }
+const providerId=v=>typeof v==='string'&&/^[-A-Z0-9]{6,40}$/.test(v);
+const HOLD_EVENTS=new Set(['PAYMENT.CAPTURE.REFUNDED','PAYMENT.CAPTURE.REVERSED','PAYMENT.CAPTURE.DENIED','CHECKOUT.PAYMENT-APPROVAL.REVERSED','CUSTOMER.DISPUTE.CREATED','CUSTOMER.DISPUTE.UPDATED']);
+function holdReferences(event){
+ const r=event.resource||{},related=r.supplementary_data?.related_ids||{},refs=new Map();
+ const add=(kind,id)=>{if(providerId(id))refs.set(kind+':'+id,{kind,id});};
+ add('order',related.order_id);add('capture',related.capture_id);
+ if(['PAYMENT.CAPTURE.REVERSED','PAYMENT.CAPTURE.DENIED'].includes(event.event_type))add('capture',r.id);
+ if(event.event_type==='CHECKOUT.PAYMENT-APPROVAL.REVERSED')add('order',r.id);
+ for(const t of Array.isArray(r.disputed_transactions)?r.disputed_transactions:[])add('capture',t.seller_transaction_id);
+ for(const l of Array.isArray(r.links)?r.links:[]){
+  try{const u=new URL(l.href);if(u.protocol!=='https:'||!['api-m.paypal.com','api.paypal.com','api-m.sandbox.paypal.com','api.sandbox.paypal.com'].includes(u.hostname))continue;
+   const m=/^[/]v2[/](payments[/]captures|checkout[/]orders)[/]([-A-Z0-9]{6,40})$/.exec(u.pathname);
+   if(m)add(m[1]==='payments/captures'?'capture':'order',m[2]);
+  }catch(_){}
+ }
+ return [...refs.values()];
+}
+async function paymentWebhook(request,cfg){
+ if(request.method!=='POST')return reply({error:'method_not_allowed'},405);
+ if(!cfg.webhook||!cfg.ready||!cfg.db?.batch)return reply({error:'webhook_unavailable'},503);
+ const signature={};
+ for(const [key,header] of Object.entries({auth_algo:'paypal-auth-algo',cert_url:'paypal-cert-url',transmission_id:'paypal-transmission-id',transmission_sig:'paypal-transmission-sig',transmission_time:'paypal-transmission-time'})){
+  const v=request.headers.get(header);if(!v||v.length>2048)return reply({error:'signature_required'},400);signature[key]=v;
+ }
+ // The provider verifies its own signed event; never fetch a caller-provided certificate URL.
+ const event=await body(request,65536);
+ if(typeof event.id!=='string'||!/^WH-[-A-Z0-9]{6,100}$/.test(event.id)||typeof event.event_type!=='string')return reply({error:'invalid_event'},400);
+ const verified=await paypal(cfg,'/v1/notifications/verify-webhook-signature','POST',{...signature,webhook_id:cfg.webhook,webhook_event:event});
+ if(verified.verification_status!=='SUCCESS')return reply({error:'invalid_signature'},401);
+ if(!HOLD_EVENTS.has(event.event_type))return reply({received:true});
+ const refs=holdReferences(event);if(!refs.length)return reply({error:'unresolved_payment_reference'},422);
+ await cfg.db.batch(refs.map(ref=>cfg.db.prepare('INSERT OR IGNORE INTO bulk_payment_holds(event_id,kind,reference,event_type,created_at) VALUES(?,?,?,?,?)').bind(event.id,ref.kind,ref.id,event.event_type,now())));
+ return reply({received:true});
+}
 export async function bulkCredits(request,env,admin){
  const u=new URL(request.url),path=u.pathname,method=request.method;
  if(u.hostname!=='grokarchivehub.com'&&!u.hostname.endsWith('.gah-staging-517b8499.pages.dev')&&!(u.hostname==='gah-bulk-sandbox.pages.dev'&&env.GAH_BULK_SANDBOX_HOST===u.hostname))return reply({error:'not_found'},404);
- if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:enabled(env)?'sandbox':'disabled',live_charges:false,payment_configured:paymentReady(env),packages:PACKS,unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; no automatic charges'});
- if(!enabled(env))return reply({error:'bulk_pilot_disabled',live_charges:false},503);
- const db=env.GAH_BULK_DB;
+ const cfg=configuration(env,u.hostname),db=cfg.db;
+ // A live flag is insufficient: a separately provisioned live ledger must attest its mode.
+ let liveLedger=false;
+ if(cfg.live&&cfg.enabled){try{liveLedger=(await first(db,"SELECT mode FROM bulk_environment WHERE singleton=1"))?.mode==='live';}catch(_){}}
+ const active=cfg.enabled&&(!cfg.live||liveLedger);
+ if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:active?(cfg.live?'live':'sandbox'):'disabled',live_charges:!!(cfg.live&&active),payment_configured:cfg.ready,packages:PACKS,unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; buyer approval for each purchase; no automatic charges'});
+ if(!active)return reply({error:'bulk_service_disabled',live_charges:false},503);
  try{
+  if(path===ROOT+'/webhook')return await paymentWebhook(request,cfg);
+  if((path===ROOT+'/checkout-return'||path===ROOT+'/checkout-cancel')&&method==='GET')return reply({message:path.endsWith('return')?'Return to your original API client and submit the order ID to /api/bulk/v1/capture. This page does not capture payment.':'Checkout canceled; no credits issued by this page.'});
+
   if(path===ROOT+'/operator/revoke'){
    if(method!=='POST')return reply({error:'method_not_allowed'},405);
    if(!admin(request,env))return reply({error:'operator_required'},401);
@@ -68,7 +116,7 @@ export async function bulkCredits(request,env,admin){
    if(!admin(request,env))return reply({error:'operator_required'},401);
    const id=crypto.randomUUID(),key='gahbulk_'+hex(crypto.getRandomValues(new Uint8Array(32)));
    await run(db,'INSERT INTO bulk_clients(id,key_hash,created_at) VALUES(?,?,?)',id,await sha(key),now());
-   return reply({client_id:id,api_key:key,sandbox:true,balance:0},201);
+   return reply({client_id:id,api_key:key,sandbox:!cfg.live,balance:0},201);
   }
   if(!tokenPattern.test(bearer(request)))return reply({error:'client_key_required'},401);
   const client=await first(db,'SELECT id,balance,enabled FROM bulk_clients WHERE key_hash=?',await sha(bearer(request)));
@@ -76,44 +124,47 @@ export async function bulkCredits(request,env,admin){
   const minute=Math.floor(Date.now()/60000);
   const throttle=await run(db,"UPDATE bulk_clients SET request_count=CASE WHEN request_minute=? THEN request_count+1 ELSE 1 END,request_minute=? WHERE id=? AND enabled=1 AND (request_minute<>? OR request_count<30)",minute,minute,client.id,minute);
   if(throttle.meta?.changes!==1)return reply({error:'rate_limited',retry_after:60},429);
-  if(path===ROOT+'/balance'&&method==='GET')return reply({balance:client.balance,sandbox:true});
+  if(path===ROOT+'/balance'&&method==='GET')return reply({balance:client.balance,sandbox:!cfg.live});
   if(path===ROOT+'/orders'&&method==='POST'){
-   if(!paymentReady(env))return reply({error:'sandbox_payment_not_configured'},503);
+   if(!cfg.ready)return reply({error:'payment_not_configured'},503);
    const j=await body(request),id=j.request_id,p=PACKS.find(x=>x.units===j.units);
+   if(cfg.live&&(j.accept_price!==true||j.amount_minor!==p?.amount_minor||j.currency!=='USD'))return reply({error:'explicit_price_acceptance_required'},400);
    if(!uuid.test(id||'')||!p)return reply({error:'invalid_package_or_request_id'},400);
    await run(db,'INSERT OR IGNORE INTO bulk_orders(id,client_id,units,cents,created_at) VALUES(?,?,?,?,?)',id,client.id,p.units,p.amount_minor,now());
    let o=await first(db,'SELECT * FROM bulk_orders WHERE id=?',id);
    if(o.client_id!==client.id||o.units!==p.units)return reply({error:'request_id_conflict'},409);
    if(o.state==='credited')return reply({order_id:id,state:'credited'});
-   let provider=o.provider_order?await paypal(env,'/v2/checkout/orders/'+o.provider_order):await paypal(env,'/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:id,custom_id:client.id,amount:{currency_code:'USD',value:(p.amount_minor/100).toFixed(2)}}]},id);
+   let provider=o.provider_order?await paypal(cfg,'/v2/checkout/orders/'+o.provider_order):await paypal(cfg,'/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:id,custom_id:client.id,description:p.units+' GAH public metadata retrieval credits',amount:{currency_code:'USD',value:(p.amount_minor/100).toFixed(2)}}],...(cfg.live?{payment_source:{paypal:{experience_context:{shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW',return_url:'https://grokarchivehub.com'+ROOT+'/checkout-return',cancel_url:'https://grokarchivehub.com'+ROOT+'/checkout-cancel'}}}}:{})},id);
    if(!/^[-A-Z0-9]{6,40}$/.test(provider.id||''))throw Error('provider_unavailable');
    await run(db,'UPDATE bulk_orders SET provider_order=? WHERE id=? AND provider_order IS NULL',provider.id,id);
    o=await first(db,'SELECT * FROM bulk_orders WHERE id=?',id);
    if(o.provider_order!==provider.id)throw Error('provider_unavailable');
    const approval=provider.links?.find(l=>l.rel==='approve'||l.rel==='payer-action')?.href;
    const url=approval?new URL(approval):null;
-   return reply({order_id:id,state:provider.status,approval_url:url?.protocol==='https:'&&url.hostname==='www.sandbox.paypal.com'?url.href:null,sandbox:true});
+   return reply({order_id:id,state:provider.status,approval_url:url?.protocol==='https:'&&url.hostname===cfg.approvalHost&&!url.username&&!url.password?url.href:null,sandbox:!cfg.live});
   }
   if(path===ROOT+'/capture'&&method==='POST'){
-   if(!paymentReady(env))return reply({error:'sandbox_payment_not_configured'},503);
+   if(!cfg.ready)return reply({error:'payment_not_configured'},503);
    const j=await body(request);
    if(!uuid.test(j.order_id||''))return reply({error:'invalid_order'},400);
    const o=await first(db,'SELECT * FROM bulk_orders WHERE id=? AND client_id=?',j.order_id,client.id);
    if(!o?.provider_order)return reply({error:'unknown_order'},404);
    if(o.state==='credited')return reply({state:'credited',units:o.units});
-   let provider=await paypal(env,'/v2/checkout/orders/'+o.provider_order);
+   if(cfg.live&&await first(db,"SELECT 1 AS held FROM bulk_payment_holds WHERE kind='order' AND reference=? LIMIT 1",o.provider_order))return reply({error:'payment_held'},409);
+   let provider=await paypal(cfg,'/v2/checkout/orders/'+o.provider_order);
    if(provider.status==='APPROVED'){
     const u=provider.purchase_units?.[0];
-    if(provider.id!==o.provider_order||provider.purchase_units?.length!==1||u?.reference_id!==o.id||u?.custom_id!==client.id||u?.payee?.merchant_id!==env.GAH_BULK_SANDBOX_MERCHANT_ID||u?.amount?.currency_code!=='USD'||u?.amount?.value!==(o.cents/100).toFixed(2))return reply({error:'order_mismatch'},409);
+    if(provider.id!==o.provider_order||provider.purchase_units?.length!==1||u?.reference_id!==o.id||u?.custom_id!==client.id||u?.payee?.merchant_id!==cfg.merchant||u?.amount?.currency_code!=='USD'||u?.amount?.value!==(o.cents/100).toFixed(2))return reply({error:'order_mismatch'},409);
     const active=await first(db,'SELECT enabled FROM bulk_clients WHERE id=?',client.id);
     if(!active?.enabled)return reply({error:'invalid_client'},401);
-    await paypal(env,'/v2/checkout/orders/'+o.provider_order+'/capture','POST',{},(await sha('capture:'+o.id)).slice(0,32));
-    provider=await paypal(env,'/v2/checkout/orders/'+o.provider_order);
+    await paypal(cfg,'/v2/checkout/orders/'+o.provider_order+'/capture','POST',{},(await sha('capture:'+o.id)).slice(0,32));
+    provider=await paypal(cfg,'/v2/checkout/orders/'+o.provider_order);
    }
-   const cap=verifiedCapture(provider,o,env.GAH_BULK_SANDBOX_MERCHANT_ID);
+   const cap=verifiedCapture(provider,o,cfg.merchant);
    if(!cap)return reply({error:'verified_capture_required'},409);
+   if(cfg.live&&await first(db,"SELECT 1 AS held FROM bulk_payment_holds WHERE (kind='capture' AND reference=?) OR (kind='order' AND reference=?) LIMIT 1",cap,o.provider_order))return reply({error:'payment_held'},409);
    await run(db,"UPDATE bulk_orders SET capture_id=?,state='credited' WHERE id=? AND state='created'",cap,o.id);
-   return reply({state:'credited',units:o.units,sandbox:true});
+   return reply({state:'credited',units:o.units,sandbox:!cfg.live});
   }
   if(path===ROOT+'/retrieve'&&method==='POST'){
    const j=await body(request),id=j.request_id,page=j.page;
