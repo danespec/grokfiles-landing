@@ -19490,6 +19490,7 @@ export default {
   async handleStagingFetch(request, env) {
     const url = new URL(request.url);
     const path = cleanPath(url.pathname);
+    if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok);
     // GAH-SEO-EXPORT-001: serve only three reviewed public metadata snapshots.
     // Explicit allowlist prevents the legacy proof proxy from swallowing CSV/JSON requests.
     if ((request.method === "GET" || request.method === "HEAD") && url.hostname === APEX_HOST && path.startsWith("/research-data/")) {
@@ -19959,7 +19960,6 @@ export default {
     if (path==="/paypal/all-access") return gah090SubscriptionPage(request,env);
     if (path==="/paypal/logout") return gah090Logout(request,env);
     if (path.startsWith("/api/commerce/")) return gahCommerce082Handler(request,path,env);
-    if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok);
 
     if (path.startsWith("/api/research/source-manifest/")) {
       return gahPublicSourceManifestHttp(request,env,path.slice("/api/research/source-manifest/".length));

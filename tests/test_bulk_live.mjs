@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {bulkCredits} from '../workers/lib/bulk-credits.mjs';
+import worker from '../_worker.js';
+function database(live){
+ const sql=new DatabaseSync(':memory:');
+ for(const p of ['schema.sql',...(live?['live-schema.sql']:[])])sql.exec(readFileSync(new URL('../workers/bulk-credits/'+p,import.meta.url),'utf8'));
+ const db={prepare(q){return {bind(...a){return {
+  first:async()=>sql.prepare(q).get(...a)||null,
+  run:async()=>{const r=sql.prepare(q).run(...a);return {success:true,meta:{changes:Number(r.changes)}};}
+ };}};},async batch(stmts){sql.exec('BEGIN');try{const r=[];for(const s of stmts)r.push(await s.run());sql.exec('COMMIT');return r;}catch(e){sql.exec('ROLLBACK');throw e;}}};
+ return {sql,db};
+}
+const {sql,db}=database(true),sandbox=database(false);
+const env={GAH_BULK_LIVE_ENABLED:'true',GAH_BULK_LIVE_DB:db,PAYPAL_LIVE_CLIENT_ID:'fixture-only',PAYPAL_LIVE_CLIENT_SECRET:'fixture-only',GAH_BULK_LIVE_MERCHANT_ID:'TESTMERCHANT',GAH_BULK_LIVE_WEBHOOK_ID:'TESTWEBHOOK'};
+const root='https://grokarchivehub.com/api/bulk/v1';
+const admin=r=>r.headers.get('Authorization')==='Bearer test-operator';
+async function call(path,{method='GET',key='',data,config=env,headers={},host=root}={}){
+ const r=await bulkCredits(new Request(host+path,{method,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',...headers},body:data===undefined?undefined:JSON.stringify(data)}),config,admin);
+ return [r.status,await r.json()];
+}
+const original=globalThis.fetch;
+let orderNumber=0,captures=0,validSignature=true;
+const orders=new Map();
+globalThis.fetch=async(u,opt={})=>{
+ const url=new URL(u);assert.equal(url.hostname,'api-m.paypal.com','All provider requests are simulated; no external network');
+ if(url.pathname==='/v1/oauth2/token')return Response.json({token_type:'Bearer',access_token:'mock'});
+ if(url.pathname==='/v1/notifications/verify-webhook-signature'){
+  const b=JSON.parse(opt.body);assert.equal(b.webhook_id,'TESTWEBHOOK');assert(b.transmission_sig);
+  return Response.json({verification_status:validSignature?'SUCCESS':'FAILURE'});
+ }
+ if(url.pathname==='/v2/checkout/orders'&&opt.method==='POST'){
+  const b=JSON.parse(opt.body);assert.equal(b.intent,'CAPTURE');assert.equal(b.payment_source.paypal.experience_context.user_action,'PAY_NOW');assert.equal(b.payment_source.paypal.experience_context.shipping_preference,'NO_SHIPPING');
+  const id='ORDERTEST'+(++orderNumber);
+  const order={id,status:'CREATED',purchase_units:b.purchase_units.map(x=>({...x,payee:{merchant_id:'TESTMERCHANT'}})),links:[{rel:'payer-action',href:'https://www.paypal.com/checkoutnow?token='+id}]};
+  orders.set(id,order);return Response.json(order);
+ }
+ const m=/^\/v2\/checkout\/orders\/([^/]+)(\/capture)?$/.exec(url.pathname);assert(m);
+ const o=orders.get(m[1]);assert(o);
+ if(m[2]){assert.equal(o.status,'APPROVED');captures++;o.status='COMPLETED';o.purchase_units[0].payments={captures:[{id:'CAPTURE'+m[1],status:'COMPLETED',final_capture:true,amount:o.purchase_units[0].amount}]};return Response.json(o);}
+ return Response.json(o);
+};
+try{
+ const r=await worker.handleStagingFetch(new Request(root+'/catalog'),{});assert.equal(r.status,200);assert.equal((await r.json()).mode,'disabled');
+ assert.equal((await call('/catalog',{config:{...env,GAH_BULK_LIVE_ENABLED:'false'}}))[1].live_charges,false);
+ assert.equal((await call('/catalog',{config:{...env,GAH_BULK_LIVE_WEBHOOK_ID:undefined}}))[1].live_charges,false);
+ assert.equal((await call('/catalog',{config:{...env,GAH_BULK_LIVE_DB:sandbox.db}}))[1].live_charges,false);
+ assert.equal((await call('/catalog',{config:{...env,MEMBERS_DB:db}}))[1].live_charges,false);
+ assert.equal((await call('/catalog',{host:'https://gah-bulk-sandbox.pages.dev/api/bulk/v1',config:{...env,GAH_BULK_SANDBOX_HOST:'gah-bulk-sandbox.pages.dev'}}))[1].live_charges,false);
+ assert.equal((await call('/catalog'))[1].live_charges,true);
+ assert.equal((await call('/operator/client',{method:'POST'}))[0],401);
+ const [status,c]=await call('/operator/client',{method:'POST',key:'test-operator'});assert.equal(status,201);assert.equal(c.sandbox,false);
+ const req=(path,data)=>call(path,{method:'POST',key:c.api_key,data});
+ const id=crypto.randomUUID();
+ assert.equal((await req('/orders',{request_id:id,units:1000}))[0],400);
+ assert.equal((await req('/orders',{request_id:id,units:1000,accept_price:true,amount_minor:99,currency:'USD'}))[0],400);
+ const pack={request_id:id,units:1000,accept_price:true,amount_minor:100,currency:'USD'};
+ const [ok,o]=await req('/orders',pack);assert.equal(ok,200);assert.match(o.approval_url,/^https:\/\/www.paypal.com\//);
+ assert.equal((await req('/capture',{order_id:id}))[0],409);assert.equal(captures,0);
+ orders.get('ORDERTEST1').status='APPROVED';
+ assert.equal((await req('/capture',{order_id:id}))[0],200);
+ assert.equal((await req('/capture',{order_id:id}))[0],200);assert.equal(captures,1);
+ assert.equal((await call('/balance',{key:c.api_key}))[1].balance,1000);
+ const h={'paypal-auth-algo':'SHA256withRSA','paypal-cert-url':'https://api.paypal.com/cert/test','paypal-transmission-id':'test','paypal-transmission-sig':'test','paypal-transmission-time':'test'};
+ const event={id:'WH-TESTEVENT1',event_type:'PAYMENT.CAPTURE.REFUNDED',resource:{links:[{rel:'up',href:'https://api.paypal.com/v2/payments/captures/CAPTUREORDERTEST1'}]}};
+ assert.equal((await call('/webhook',{method:'POST',data:event}))[0],400);
+ validSignature=false;assert.equal((await call('/webhook',{method:'POST',data:event,headers:h}))[0],401);
+ assert.equal((await call('/balance',{key:c.api_key}))[0],200);
+ validSignature=true;assert.equal((await call('/webhook',{method:'POST',data:event,headers:h}))[0],200);
+ assert.equal((await call('/webhook',{method:'POST',data:event,headers:h}))[0],200);
+ assert.equal((await call('/balance',{key:c.api_key}))[0],401);
+ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM bulk_payment_holds').get().n,1);
+ assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM bulk_ledger').get().n,1);
+ const [,c2]=await call('/operator/client',{method:'POST',key:'test-operator'}),id2=crypto.randomUUID();
+ const req2=(path,data)=>call(path,{method:'POST',key:c2.api_key,data});
+ assert.equal((await req2('/orders',{...pack,request_id:id2}))[0],200);
+ orders.get('ORDERTEST2').status='APPROVED';
+ const reversed={id:'WH-TESTEVENT2',event_type:'CHECKOUT.PAYMENT-APPROVAL.REVERSED',resource:{id:'ORDERTEST2'}};
+ assert.equal((await call('/webhook',{method:'POST',data:reversed,headers:h}))[0],200);
+ assert.equal((await req2('/capture',{order_id:id2}))[0],401);assert.equal(captures,1);
+ assert.throws(()=>sql.prepare("UPDATE bulk_orders SET capture_id=?,state='credited' WHERE id=?").run('CAPTUREORDERTEST2',id2));
+ assert.equal(sandbox.sql.prepare('SELECT COUNT(*) AS n FROM bulk_orders').get().n,0);
+ console.log('PASS live-mode isolation, disabled-by-default, explicit price acceptance, approved payment only, exact capture, signature checks, refund/dispute hold, event replay and ledger isolation (mock provider)');
+}finally{globalThis.fetch=original;}
