@@ -24,6 +24,7 @@ const original=globalThis.fetch;
 let orderNumber=0,captures=0,validSignature=true;
 const orders=new Map();
 globalThis.fetch=async(u,opt={})=>{
+ assert.equal(opt.redirect,'manual');
  const url=new URL(u);assert.equal(url.hostname,'api-m.paypal.com','All provider requests are simulated; no external network');
  if(url.pathname==='/v1/oauth2/token')return Response.json({token_type:'Bearer',access_token:'mock'});
  if(url.pathname==='/v1/notifications/verify-webhook-signature'){
@@ -43,7 +44,10 @@ globalThis.fetch=async(u,opt={})=>{
 };
 try{
  const r=await worker.handleStagingFetch(new Request(root+'/catalog'),{});assert.equal(r.status,200);assert.equal((await r.json()).mode,'disabled');
- assert.equal((await call('/catalog',{config:{...env,GAH_BULK_LIVE_ENABLED:'false'}}))[1].live_charges,false);
+ const paused={...env,GAH_BULK_LIVE_ENABLED:'false'};
+ const pausedCatalog=(await call('/catalog',{config:paused}))[1];assert.equal(pausedCatalog.live_charges,false);assert.equal(pausedCatalog.payment_configured,true);
+ assert.equal((await call('/orders',{method:'POST',config:paused}))[0],503);
+ assert.equal((await call('/webhook',{method:'POST',config:paused,data:{}}))[0],400);
  assert.equal((await call('/catalog',{config:{...env,GAH_BULK_LIVE_WEBHOOK_ID:undefined}}))[1].live_charges,false);
  assert.equal((await call('/catalog',{config:{...env,GAH_BULK_LIVE_DB:sandbox.db}}))[1].live_charges,false);
  assert.equal((await call('/catalog',{config:{...env,MEMBERS_DB:db}}))[1].live_charges,false);
@@ -67,7 +71,7 @@ try{
  assert.equal((await call('/webhook',{method:'POST',data:event}))[0],400);
  validSignature=false;assert.equal((await call('/webhook',{method:'POST',data:event,headers:h}))[0],401);
  assert.equal((await call('/balance',{key:c.api_key}))[0],200);
- validSignature=true;assert.equal((await call('/webhook',{method:'POST',data:event,headers:h}))[0],200);
+ validSignature=true;assert.equal((await call('/webhook',{method:'POST',data:event,headers:h,config:paused}))[0],200);
  assert.equal((await call('/webhook',{method:'POST',data:event,headers:h}))[0],200);
  assert.equal((await call('/balance',{key:c.api_key}))[0],401);
  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM bulk_payment_holds').get().n,1);
