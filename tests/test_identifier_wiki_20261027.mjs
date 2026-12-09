@@ -174,3 +174,46 @@ assert.equal(scaleRequest('/archive/EFTA99999999').headers.Location,'https://gro
 assert.equal(scaleRequest('/archive/EFTA00013764').headers.Location,'https://grokarchivehub.com/archive/EFTA00013764');
 files.set('/app/efta-index-eligible-20261120.json',JSON.stringify(EFTA_CATALOG));
 console.log('PASS isolated 60,001-record scale regression: 3 sitemap partitions, complete coverage, existing routing safeguards');
+
+// Separate, metadata-only finding aid fixture. No private candidate queue is used.
+const findingIds=Array.from({length:13010},(_,i)=>'EFTA'+String(91000000+i));
+const findingBin=Buffer.alloc(findingIds.length*5);
+for(const [i,id] of findingIds.entries()){
+ findingBin.writeUInt32BE(Number(id.slice(4)),i*5);
+ findingBin.writeUInt8(i===0?57:5,i*5+4);
+}
+files.set('/app/efta-unified-ids-v1.bin',findingBin);
+files.set('/app/efta-unified-summary-v1.json',JSON.stringify({...catalogFixtureSummary,records:findingIds.length,source_ids:findingIds.length,pdf_ids:findingIds.length-1,ocr_ids:0,video_ids:1,audio_ids:1,bin_sha256:crypto.createHash('sha256').update(findingBin).digest('hex')}));
+const finding=await import('data:text/javascript;base64,'+Buffer.from(s+'\n// finding aid fixture').toString('base64'));
+function findingRequest(path,method='GET'){
+ const res={status:0,headers:{},body:'',writeHead(status,headers){this.status=status;this.headers=headers},end(body){this.body=body||''}};
+ const handled=finding.identifierHostPolicy({method,url:path,headers:{host:'wiki.grokarchivehub.com'}},res);
+ return {...res,handled};
+}
+const rootFinding=findingRequest('/catalog/finding-aids');
+assert.equal(rootFinding.status,200);
+assert.equal(rootFinding.headers['X-Robots-Tag'],'index,follow');
+assert.match(rootFinding.body,/12,900 additional identifiers/);
+const findingSitemap=findingRequest('/sitemap-finding-aids.xml');
+assert.equal(findingSitemap.status,200);
+const findingUrls=[...findingSitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(findingUrls.length,130);
+assert(findingRequest('/sitemap-index.xml').body.includes('/sitemap-finding-aids.xml'));
+const seenFinding=[];
+for(let i=1;i<=129;i++){
+ const p='/catalog/finding-aids/'+i;
+ const r=findingRequest(p);
+ assert.equal(r.status,200);
+ assert.equal(r.headers['X-Robots-Tag'],'index,follow');
+ assert(r.body.includes('rel="canonical" href="https://wiki.grokarchivehub.com'+p+'"'));
+ assert.doesNotMatch(r.body,/<(?:iframe|video|audio|img)\b|href="[^"]*(?:\.pdf|\/archive\/EFTA)/i);
+ const ids=[...r.body.matchAll(/<th scope="row">(EFTA\d{8})<\/th>/g)].map(m=>m[1]);
+ assert.equal(ids.length,100);
+ seenFinding.push(...ids);
+}
+assert.deepEqual(seenFinding,findingIds.slice(1,12901));
+assert.equal(findingRequest('/catalog/finding-aids/130').status,404);
+assert.equal(findingRequest('/catalog/finding-aids/1','HEAD').body,'');
+assert.equal(findingRequest('/catalog/'+findingIds[1]).headers['X-Robots-Tag'],'noindex,follow');
+assert.equal(findingRequest('/archive/'+findingIds[1]).headers.Location,'https://grokarchivehub.com/archive/'+findingIds[1]);
+console.log('PASS 129 grouped finding aids, 12,900 metadata-only identifiers, no OCR or source links, archive admission unchanged');

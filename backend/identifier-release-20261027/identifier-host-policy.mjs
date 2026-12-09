@@ -45,7 +45,7 @@ function eftaLookupForm(){
 }
 function eftaCatalogOverviewPage(){
  const c=EFTA_UNIFIED_CATALOG_SUMMARY;
- const body='<h2>Unified source holdings</h2><p>Across original file collections and OCR derivatives, '+eftaCatalogNum(c.records)+' distinct EFTA identifiers have been reconciled. These are identifiers, not the count of Google-indexed webpages.</p><table><caption>Source-file availability by identifier; categories overlap</caption><tbody><tr><th scope="row">Original source identifiers</th><td>'+eftaCatalogNum(c.source_ids)+'</td></tr><tr><th scope="row">PDF source</th><td>'+eftaCatalogNum(c.pdf_ids)+'</td></tr><tr><th scope="row">OCR text</th><td>'+eftaCatalogNum(c.ocr_ids)+'</td></tr><tr><th scope="row">Identified video files</th><td>'+eftaCatalogNum(c.video_ids)+'</td></tr><tr><th scope="row">Identified audio files</th><td>'+eftaCatalogNum(c.audio_ids)+'</td></tr></tbody></table><p>Visual artifact index: '+eftaCatalogNum(c.visual_indexed_ids)+' EFTA identifiers with '+eftaCatalogNum(c.visual_entries)+' visual references. These are not necessarily unique photographs.</p><h2>Search source text</h2><p>Search the existing OCR document index by keyword. Results show source IDs and formats only, not unreviewed OCR excerpts.</p><form action="/catalog/search" method="post"><label for="q-fulltext">Keyword query</label> <input id="q-fulltext" name="q" type="search" maxlength="120" required> <button type="submit">Search OCR</button></form><h2>Look up a source</h2>'+eftaLookupForm()+'<h2>Publication and search indexing</h2><p>Search engines are invited to the published source-record sitemap, which is separate from the full source inventory. Raw OCR, metadata-only records, and media files that need source or identity review do not acquire an indexable article simply because they are present. The exact-ID lookup discloses only source types and document availability.</p><p><a href="/sitemap-index.xml">Research and EFTA sitemaps</a> · <a href="/catalog/media">Media-aware source inventory</a> · <a href="/research-index">Find research guides</a></p>';
+ const body='<h2>Unified source holdings</h2><p>Across original file collections and OCR derivatives, '+eftaCatalogNum(c.records)+' distinct EFTA identifiers have been reconciled. These are identifiers, not the count of Google-indexed webpages.</p><table><caption>Source-file availability by identifier; categories overlap</caption><tbody><tr><th scope="row">Original source identifiers</th><td>'+eftaCatalogNum(c.source_ids)+'</td></tr><tr><th scope="row">PDF source</th><td>'+eftaCatalogNum(c.pdf_ids)+'</td></tr><tr><th scope="row">OCR text</th><td>'+eftaCatalogNum(c.ocr_ids)+'</td></tr><tr><th scope="row">Identified video files</th><td>'+eftaCatalogNum(c.video_ids)+'</td></tr><tr><th scope="row">Identified audio files</th><td>'+eftaCatalogNum(c.audio_ids)+'</td></tr></tbody></table><p>Visual artifact index: '+eftaCatalogNum(c.visual_indexed_ids)+' EFTA identifiers with '+eftaCatalogNum(c.visual_entries)+' visual references. These are not necessarily unique photographs.</p><h2>Search source text</h2><p>Search the existing OCR document index by keyword. Results show source IDs and formats only, not unreviewed OCR excerpts.</p><form action="/catalog/search" method="post"><label for="q-fulltext">Keyword query</label> <input id="q-fulltext" name="q" type="search" maxlength="120" required> <button type="submit">Search OCR</button></form><h2>Browse source-format finding aids</h2><p><a href="/catalog/finding-aids">Browse additional inventory identifiers by range</a> (metadata only; individual publication decisions remain unchanged).</p><h2>Look up a source</h2>'+eftaLookupForm()+'<h2>Publication and search indexing</h2><p>Search engines are invited to the published source-record sitemap, which is separate from the full source inventory. Raw OCR, metadata-only records, and media files that need source or identity review do not acquire an indexable article simply because they are present. The exact-ID lookup discloses only source types and document availability.</p><p><a href="/sitemap-index.xml">Research and EFTA sitemaps</a> · <a href="/catalog/media">Media-aware source inventory</a> · <a href="/research-index">Find research guides</a></p>';
  return eftaCatalogPage('/catalog','EFTA document inventory and source lookup','Search the complete on-disk EFTA identifier inventory, including PDF, OCR, video and audio classifications, without publishing protected raw content.',body);
 }
 function eftaCatalogMediaPage(){
@@ -65,6 +65,38 @@ function eftaCatalogExactIdPage(id,flags){
 const EFTA_SEARCH_CATALOG=JSON.parse(fs.readFileSync('/app/efta-index-eligible-20261120.json','utf8'));
 const EFTA_INDEX_IDS=Object.freeze(EFTA_SEARCH_CATALOG.ids.filter(id=>/^EFTA\d{8}$/.test(id)));
 const EFTA_INDEX_SET=new Set(EFTA_INDEX_IDS);
+// Public inventory finding aids: identifiers and source-format metadata only.
+// This collection is independent of OCR admission and never reads document content.
+const FINDING_AID_LIMIT=12900,FINDING_AID_PAGE_SIZE=100;
+const FINDING_AID_ROOT='/catalog/finding-aids';
+const FINDING_AID_IDS=Object.freeze((()=>{
+ const ids=[];
+ for(let i=0;i<EFTA_UNIFIED_CATALOG_SUMMARY.records&&ids.length<FINDING_AID_LIMIT;i++){
+  const offset=i*5,flags=EFTA_UNIFIED_CATALOG_BUF.readUInt8(offset+4);
+  if((flags&5)!==5||(flags&56))continue;
+  const id='EFTA'+String(EFTA_UNIFIED_CATALOG_BUF.readUInt32BE(offset)).padStart(8,'0');
+  if(EFTA_INDEX_SET.has(id)||entries.has(id))continue;
+  if([MAIN+'/archive/'+id,ORIGIN+'/archive/'+id,ORIGIN+'/receipts/'+id,ORIGIN+'/catalog/'+id].some(u=>publicationRule(u)))continue;
+  ids.push(id);
+ }
+ return ids;
+})());
+const FINDING_AID_PAGES=Math.ceil(FINDING_AID_IDS.length/FINDING_AID_PAGE_SIZE);
+function findingAidPage(page=0){
+ const root=FINDING_AID_ROOT;
+ const description='A source-format finding aid derived from the GAH public identifier inventory. It lists identifiers and recorded PDF availability, not document contents or publication clearance.';
+ if(!page){
+  const ranges=Array.from({length:FINDING_AID_PAGES},(_,n)=>{
+   const ids=FINDING_AID_IDS.slice(n*FINDING_AID_PAGE_SIZE,(n+1)*FINDING_AID_PAGE_SIZE);
+   return '<li><a href="'+root+'/'+(n+1)+'">'+ids[0]+' through '+ids.at(-1)+'</a> ('+ids.length+' identifiers)</li>';
+  }).join('');
+  return eftaCatalogPage(root,'EFTA public source-format finding aids',description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. '+eftaCatalogNum(FINDING_AID_IDS.length)+' additional identifiers, excluding existing published records and known policy dispositions.</p><ol>'+ranges+'</ol><p><a href="/catalog">Exact-ID inventory lookup</a></p>');
+ }
+ const ids=FINDING_AID_IDS.slice((page-1)*FINDING_AID_PAGE_SIZE,page*FINDING_AID_PAGE_SIZE);
+ const rows=ids.map(id=>'<tr><th scope="row">'+id+'</th><td>PDF recorded</td></tr>').join('');
+ const nav='<nav><a href="'+root+'">All ranges</a>'+(page>1?' · <a href="'+root+'/'+(page-1)+'">Previous range</a>':'')+(page<FINDING_AID_PAGES?' · <a href="'+root+'/'+(page+1)+'">Next range</a>':'')+'</nav>';
+ return eftaCatalogPage(root+'/'+page,'EFTA source inventory '+ids[0]+' to '+ids.at(-1),description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. Source availability may change. No OCR text, media, or original PDF is reproduced or linked here.</p>'+nav+'<table><caption>Recorded file availability</caption><thead><tr><th>Identifier</th><th>Source format</th></tr></thead><tbody>'+rows+'</tbody></table>'+nav+'<p><a href="/catalog">Use the exact-ID catalog</a></p>');
+}
 const EFTA_SITEMAP_LIMIT=30000;
 const EFTA_SITEMAP_COUNT=Math.ceil(EFTA_INDEX_IDS.length/EFTA_SITEMAP_LIMIT);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -82,6 +114,19 @@ export function identifierHostPolicy(req,res){
  const url=new URL(req.url,ORIGIN);const path=url.pathname.replace(/\/+$/,'')||'/';
  if((path==='/pdf-lite'||path==='/pdf-lite.html')&&!/^EFTA\d{8}$/.test(url.searchParams.get('id')||''))return send(req,res,404,'<!doctype html><html><head><title>Document not found | Grok Archive Hub</title><meta name="robots" content="noindex,follow"></head><body><main><h1>Document not found</h1><p>Supply a valid EFTA document identifier.</p></main></body></html>');
  if(path==='/catalog')return send(req,res,200,eftaCatalogOverviewPage(),'text/html; charset=utf-8','index,follow');
+ if(path===FINDING_AID_ROOT&&FINDING_AID_PAGES)return send(req,res,200,findingAidPage(),'text/html; charset=utf-8','index,follow');
+ const findingAidRoute=path.match(/^\/catalog\/finding-aids\/([1-9][0-9]*)$/);
+ if(findingAidRoute){
+  const page=Number(findingAidRoute[1]);
+  if(!Number.isSafeInteger(page)||page>FINDING_AID_PAGES)return send(req,res,404,'Finding aid not found','text/plain; charset=utf-8','noindex,follow');
+  return send(req,res,200,findingAidPage(page),'text/html; charset=utf-8','index,follow');
+ }
+ if(path==='/sitemap-finding-aids.xml'){
+  if(!FINDING_AID_PAGES)return send(req,res,404,'No finding aids','text/plain; charset=utf-8','noindex,follow');
+  const paths=[FINDING_AID_ROOT,...Array.from({length:FINDING_AID_PAGES},(_,i)=>FINDING_AID_ROOT+'/'+(i+1))];
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+ORIGIN+p+'</loc></url>').join('')+'</urlset>';
+  return send(req,res,200,xml,'application/xml; charset=utf-8','index,follow');
+ }
  if(path==='/catalog/media')return send(req,res,200,eftaCatalogMediaPage(),'text/html; charset=utf-8','index,follow');
  if(path==='/catalog/lookup'){
   const raw=String(url.searchParams.get('id')||'').trim().toUpperCase();
@@ -121,7 +166,7 @@ export function identifierHostPolicy(req,res){
  }
  if(path==='/robots.txt')return send(req,res,200,'User-agent: *\nContent-signal: search=yes, ai-input=yes, ai-train=no, use=reference\nAllow: /\nDisallow: /api/\nDisallow: /pdf-viewer\nDisallow: /pdf-viewer.html\nSitemap: '+ORIGIN+'/sitemap-index.xml\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: anthropic-ai\nUser-agent: Claude-Web\nUser-agent: Amazonbot\nUser-agent: Bytespider\nUser-agent: Diffbot\nUser-agent: omgili\nUser-agent: cohere-ai\nUser-agent: MistralAI-Training\nUser-agent: meta-externalagent\nUser-agent: GoogleOther\nUser-agent: Google-CloudVertexBot\nUser-agent: Baiduspider\nUser-agent: PetalBot\nDisallow: /\n','text/plain; charset=utf-8','index,follow');
  if(path==='/sitemap-index.xml'){
-  const locs=[ORIGIN+'/sitemap.xml',...Array.from({length:EFTA_SITEMAP_COUNT},(_,i)=>ORIGIN+'/sitemap-efta-'+(i+1)+'.xml')];
+  const locs=[ORIGIN+'/sitemap.xml',...(FINDING_AID_PAGES?[ORIGIN+'/sitemap-finding-aids.xml']:[]),...Array.from({length:EFTA_SITEMAP_COUNT},(_,i)=>ORIGIN+'/sitemap-efta-'+(i+1)+'.xml')];
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(loc=>'<sitemap><loc>'+loc+'</loc></sitemap>').join('\n')+'\n</sitemapindex>\n';
   return send(req,res,200,xml,'application/xml; charset=utf-8','index,follow');
  }
