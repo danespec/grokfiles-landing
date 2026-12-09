@@ -83,11 +83,19 @@ const indexXml=request('/sitemap-index.xml').body;
 assert.match(indexXml,/<sitemapindex/);
 assert.match(indexXml,/https:\/\/wiki\.grokarchivehub\.com\/sitemap\.xml/);
 assert.match(indexXml,/https:\/\/wiki\.grokarchivehub\.com\/sitemap-efta-1\.xml/);
-const eftaXml=request('/sitemap-efta-1.xml').body;
-const actualEftaUrls=[...eftaXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(actualEftaUrls.length,12100);
-assert.equal(new Set(actualEftaUrls).size,12100);
-assert.equal(actualEftaUrls[0],'https://wiki.grokarchivehub.com/archive/'+EFTA_CATALOG.ids[0]);
+const actualEftaUrls=[];
+const pageCount=Math.ceil(EFTA_CATALOG.ids.length/30000);
+for(let page=1;page<=pageCount;page++){
+ const url='/sitemap-efta-'+page+'.xml';
+ assert(indexXml.includes('<loc>https://wiki.grokarchivehub.com'+url+'</loc>'));
+ const r=request(url);
+ assert.equal(r.status,200);
+ const urls=[...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert(urls.length>0 && urls.length<=30000);
+ actualEftaUrls.push(...urls);
+}
+assert.deepEqual(actualEftaUrls,EFTA_CATALOG.ids.map(id=>'https://wiki.grokarchivehub.com/archive/'+id));
+assert.equal(new Set(actualEftaUrls).size,EFTA_CATALOG.ids.length);
 assert.equal(request('/sitemap-archive-1.xml').headers.Location,'https://wiki.grokarchivehub.com/sitemap-efta-1.xml');
 assert.match(request('/robots.txt').body,/Sitemap: https:\/\/wiki\.grokarchivehub\.com\/sitemap-index\.xml/);
 
@@ -138,3 +146,31 @@ for(const route of RESEARCH_ROUTES){
  for(const m of source.matchAll(/href=["'](?:https:\/\/grokarchivehub\.com)?\/archive\/(EFTA\d{8})["']/g))assert.ok(registry.entries.some(e=>e.indexable&&e.id===m[1]),route.path+' links only published dossiers');
 }
 console.log('PASS research source IDs remain searchable without inventing unpublished dossier targets');
+
+// Scale regression: synthetic identifiers are confined to this isolated fixture.
+const syntheticIds=Array.from({length:60001},(_,i)=>'EFTA'+String(90000000+i).padStart(8,'0'));
+files.set('/app/efta-index-eligible-20261120.json',JSON.stringify({...EFTA_CATALOG,ids:syntheticIds}));
+const scaled=await import('data:text/javascript;base64,'+Buffer.from(s+'\n// isolated scale fixture').toString('base64'));
+function scaleRequest(path){
+ const res={status:0,headers:{},body:'',writeHead(status,headers){this.status=status;this.headers=headers},end(body){this.body=body||''}};
+ const handled=scaled.identifierHostPolicy({method:'GET',url:path,headers:{host:'wiki.grokarchivehub.com'}},res);
+ return {...res,handled};
+}
+const scaleIndex=scaleRequest('/sitemap-index.xml');
+assert.equal(scaleIndex.status,200);
+assert.equal((scaleIndex.body.match(/<loc>[^<]+sitemap-efta-\d+\.xml<\/loc>/g)||[]).length,3);
+const scaledUrls=[];
+for(const [page,count] of [[1,30000],[2,30000],[3,1]]){
+ const r=scaleRequest('/sitemap-efta-'+page+'.xml');
+ assert.equal(r.status,200);
+ const urls=[...r.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(urls.length,count);
+ scaledUrls.push(...urls);
+}
+assert.deepEqual(scaledUrls,syntheticIds.map(id=>'https://wiki.grokarchivehub.com/archive/'+id));
+assert.equal(scaleRequest('/sitemap-efta-4.xml').status,404);
+assert.equal(scaleRequest('/archive/'+syntheticIds[60000]).handled,false);
+assert.equal(scaleRequest('/archive/EFTA99999999').headers.Location,'https://grokarchivehub.com/archive/EFTA99999999');
+assert.equal(scaleRequest('/archive/EFTA00013764').headers.Location,'https://grokarchivehub.com/archive/EFTA00013764');
+files.set('/app/efta-index-eligible-20261120.json',JSON.stringify(EFTA_CATALOG));
+console.log('PASS isolated 60,001-record scale regression: 3 sitemap partitions, complete coverage, existing routing safeguards');

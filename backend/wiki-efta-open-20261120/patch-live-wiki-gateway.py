@@ -10,7 +10,8 @@ args=parser.parse_args()
 args.output_dir.mkdir(parents=True,exist_ok=True)
 catalog=Path(__file__).with_name('efta-index-eligible.json')
 ids=json.loads(catalog.read_text())['ids']
-assert len(ids)==12100 and all(re.fullmatch(r'EFTA\d{8}',id) for id in ids)
+assert ids and all(isinstance(id,str) and re.fullmatch(r'EFTA\d{8}',id) for id in ids)
+assert ids == sorted(set(ids)), 'Admission manifest must contain sorted unique identifiers'
 host=args.host_policy.read_text()
 server=args.server.read_text()
 def replace_once(s,old,new,desc):
