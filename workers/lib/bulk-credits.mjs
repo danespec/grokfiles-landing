@@ -50,8 +50,8 @@ async function publicPage(page){
 }
 export async function bulkCredits(request,env,admin){
  const u=new URL(request.url),path=u.pathname,method=request.method;
- if(u.hostname!=='grokarchivehub.com'&&!u.hostname.endsWith('.gah-staging-517b8499.pages.dev'))return reply({error:'not_found'},404);
- if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:enabled(env)?'sandbox':'disabled',live_charges:false,packages:PACKS,unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; no automatic charges'});
+ if(u.hostname!=='grokarchivehub.com'&&!u.hostname.endsWith('.gah-staging-517b8499.pages.dev')&&!(u.hostname==='gah-bulk-sandbox.pages.dev'&&env.GAH_BULK_SANDBOX_HOST===u.hostname))return reply({error:'not_found'},404);
+ if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:enabled(env)?'sandbox':'disabled',live_charges:false,payment_configured:paymentReady(env),packages:PACKS,unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; no automatic charges'});
  if(!enabled(env))return reply({error:'bulk_pilot_disabled',live_charges:false},503);
  const db=env.GAH_BULK_DB;
  try{

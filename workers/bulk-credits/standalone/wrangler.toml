@@ -1,0 +1,10 @@
+name = "gah-bulk-sandbox"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-09"
+[vars]
+GAH_BULK_SANDBOX_ENABLED = "true"
+GAH_BULK_SANDBOX_HOST = "gah-bulk-sandbox.pages.dev"
+[[d1_databases]]
+binding = "GAH_BULK_DB"
+database_name = "gah-bulk-credits-sandbox"
+database_id = "2b5b2ae9-8a2a-422b-83ef-8d4ce3af0cc6"
