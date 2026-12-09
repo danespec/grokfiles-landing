@@ -1,3 +1,4 @@
+import {bulkCredits} from "./workers/lib/bulk-credits.mjs";
 import { forensicMedia } from './content/forensic-media.mjs';
 import {askEditorialExtract,askSourceWithdrawn,askEditorialRestricted,askEditorialProduction,ASK_VERSION,ASK_PRODUCTION_VERSION} from "./content/ask-editorial-extraction.mjs";
 import { webBotDirectory } from "./workers/lib/web-bot-auth.mjs";
@@ -19958,6 +19959,7 @@ export default {
     if (path==="/paypal/all-access") return gah090SubscriptionPage(request,env);
     if (path==="/paypal/logout") return gah090Logout(request,env);
     if (path.startsWith("/api/commerce/")) return gahCommerce082Handler(request,path,env);
+    if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok);
 
     if (path.startsWith("/api/research/source-manifest/")) {
       return gahPublicSourceManifestHttp(request,env,path.slice("/api/research/source-manifest/".length));
