@@ -35,6 +35,10 @@ jobs:
         run: node tests/test_unified_efta_catalog_20261120.mjs
       - name: Verify EFTA source archive sitemap and privacy admission gate
         run: node tests/test_wiki_efta_open_20261120.mjs
+      - name: Verify scalable reviewed EFTA admission and directory coverage
+        run: |
+          python3 tests/test_scalable_efta_registry.py
+          python3 tests/test_efta_directory.py
       - name: Verify full reader quality regression gates
         run: node tests/test_reader_quality_20261027.mjs
       - name: Verify source PDF bytes, route coverage and editorial metadata
