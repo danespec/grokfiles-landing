@@ -220,3 +220,46 @@ assert.equal(findingRequest('/catalog/finding-aids/1','HEAD').body,'');
 assert.equal(findingRequest('/catalog/'+findingIds[1]).headers['X-Robots-Tag'],'noindex,follow');
 assert.equal(findingRequest('/archive/'+findingIds[1]).headers.Location,'https://grokarchivehub.com/archive/'+findingIds[1]);
 console.log('PASS full eligible inventory finding aids, 13,009 metadata-only identifiers, no OCR or source links, archive admission unchanged');
+
+// Media finding aids expose format labels only, not the underlying assets.
+const mediaFindingIds=Array.from({length:204},(_,i)=>'EFTA'+String(92000000+i));
+const mediaFindingBin=Buffer.alloc(mediaFindingIds.length*5);
+for(const [i,id] of mediaFindingIds.entries()){
+ mediaFindingBin.writeUInt32BE(Number(id.slice(4)),i*5);
+ mediaFindingBin.writeUInt8(i===0?57:i===1?5:i===2?13:i===3?21:37,i*5+4);
+}
+files.set('/app/efta-unified-ids-v1.bin',mediaFindingBin);
+files.set('/app/efta-unified-summary-v1.json',JSON.stringify({...catalogFixtureSummary,records:204,source_ids:204,pdf_ids:203,ocr_ids:0,video_ids:2,audio_ids:2,bin_sha256:crypto.createHash('sha256').update(mediaFindingBin).digest('hex')}));
+const mediaFinding=await import('data:text/javascript;base64,'+Buffer.from(s+'\n// media finding aid fixture').toString('base64'));
+function mediaFindingRequest(path,method='GET'){
+ const res={status:0,headers:{},body:'',writeHead(status,headers){this.status=status;this.headers=headers},end(body){this.body=body||''}};
+ const handled=mediaFinding.identifierHostPolicy({method,url:path,headers:{host:'wiki.grokarchivehub.com'}},res);
+ return {...res,handled};
+}
+const mediaRoot=mediaFindingRequest('/catalog/media-finding-aids');
+assert.equal(mediaRoot.status,200);
+assert.equal(mediaRoot.headers['X-Robots-Tag'],'index,follow');
+assert.match(mediaRoot.body,/202 additional media-classified identifiers/);
+assert.match(mediaFindingRequest('/sitemap-index.xml').body,/sitemap-media-finding-aids.xml/);
+assert.equal((mediaFindingRequest('/sitemap-media-finding-aids.xml').body.match(/<loc>/g)||[]).length,4);
+const mediaSeen=[];
+for(let page=1;page<=3;page++){
+ const p='/catalog/media-finding-aids/'+page,r=mediaFindingRequest(p);
+ assert.equal(r.status,200);
+ assert.equal(r.headers['X-Robots-Tag'],'index,follow');
+ assert(r.body.includes('rel="canonical" href="https://wiki.grokarchivehub.com'+p+'"'));
+ assert.doesNotMatch(r.body,/<(?:iframe|video|audio|img)\b|href="[^"]*(?:\.pdf|\/archive\/EFTA)/i);
+ const ids=[...r.body.matchAll(/<th scope="row">(EFTA\d{8})<\/th>/g)].map(m=>m[1]);
+ assert.equal(ids.length,page===3?2:100);
+ mediaSeen.push(...ids);
+}
+assert.deepEqual(mediaSeen,mediaFindingIds.slice(2));
+assert.match(mediaFindingRequest('/catalog/media-finding-aids/1').body,/Video classification/);
+assert.match(mediaFindingRequest('/catalog/media-finding-aids/1').body,/Audio classification/);
+assert.match(mediaFindingRequest('/catalog/media-finding-aids/1').body,/Visual reference/);
+assert.equal(mediaFindingRequest('/catalog/media-finding-aids/4').status,404);
+assert.equal(mediaFindingRequest('/catalog/media-finding-aids/1','HEAD').body,'');
+assert.equal(mediaFindingRequest('/catalog/'+mediaFindingIds[2]).headers['X-Robots-Tag'],'noindex,follow');
+assert.equal(mediaFindingRequest('/archive/'+mediaFindingIds[2]).headers.Location,'https://grokarchivehub.com/archive/'+mediaFindingIds[2]);
+assert.equal((mediaFindingRequest('/sitemap-finding-aids.xml').body.match(/<loc>/g)||[]).length,3);
+console.log('PASS media metadata finding aids, exact classification, complete distinct coverage and unchanged source routes');

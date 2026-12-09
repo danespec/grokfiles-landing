@@ -50,7 +50,7 @@ function eftaCatalogOverviewPage(){
 }
 function eftaCatalogMediaPage(){
  const c=EFTA_UNIFIED_CATALOG_SUMMARY;
- const body='<h2>Evidence formats</h2><p>The file inventory confirms '+eftaCatalogNum(c.video_ids)+' EFTA identifiers with video assets and '+eftaCatalogNum(c.audio_ids)+' with audio. These are distinct identifiers, not verified unique recordings. Individual media files can be duplicated between data-set collections.</p><p>Photographs and scans are frequently embedded in PDFs rather than represented by standalone image extensions. The embedded-image and audiovisual transcript counts have <strong>not</strong> been established. No photograph, video or audio has been automatically published or embedded by this catalog.</p><h2>Visual artifact references</h2><p>GAH has '+eftaCatalogNum(c.visual_entries)+' indexed visual references across '+eftaCatalogNum(c.visual_indexed_ids)+' EFTA identifiers. Some may be duplicated assets, PDF imagery, or redacted source material; this count does not establish unique photographs or approved public previews.</p><h2>Browse media source identifiers</h2><p>Identifiers only. No original media is embedded here, and a source entry is not publication clearance.</p>'+['video','audio'].map(kind=>'<details><summary>'+ (kind==='video'?'Video':'Audio')+' source IDs ('+EFTA_MEDIA_SOURCE_LIST[kind].length+')</summary><ol>'+EFTA_MEDIA_SOURCE_LIST[kind].map(id=>'<li><a href="/catalog/'+id+'">'+id+'</a></li>').join('')+'</ol></details>').join('')+'<h2>Search by exact record</h2>'+eftaLookupForm()+'<h2>Research workflow</h2><p>Use the identifier to determine whether a source record exists and which media formats are present. Verify the original file, redactions, provenance and any applicable access restriction before publication. A record appearing in a data set does not establish its authenticity, context or a particular allegation.</p><p><a href="/catalog">All source types</a></p>';
+ const body='<h2>Evidence formats</h2><p>The file inventory confirms '+eftaCatalogNum(c.video_ids)+' EFTA identifiers with video assets and '+eftaCatalogNum(c.audio_ids)+' with audio. These are distinct identifiers, not verified unique recordings. Individual media files can be duplicated between data-set collections.</p><p>Photographs and scans are frequently embedded in PDFs rather than represented by standalone image extensions. The embedded-image and audiovisual transcript counts have <strong>not</strong> been established. No photograph, video or audio has been automatically published or embedded by this catalog.</p><h2>Visual artifact references</h2><p>GAH has '+eftaCatalogNum(c.visual_entries)+' indexed visual references across '+eftaCatalogNum(c.visual_indexed_ids)+' EFTA identifiers. Some may be duplicated assets, PDF imagery, or redacted source material; this count does not establish unique photographs or approved public previews.</p><h2>Media metadata finding aids</h2><p><a href="/catalog/media-finding-aids">Browse media classifications by EFTA range</a>. No media content is embedded in the finding aids.</p><h2>Browse media source identifiers</h2><p>Identifiers only. No original media is embedded here, and a source entry is not publication clearance.</p>'+['video','audio'].map(kind=>'<details><summary>'+ (kind==='video'?'Video':'Audio')+' source IDs ('+EFTA_MEDIA_SOURCE_LIST[kind].length+')</summary><ol>'+EFTA_MEDIA_SOURCE_LIST[kind].map(id=>'<li><a href="/catalog/'+id+'">'+id+'</a></li>').join('')+'</ol></details>').join('')+'<h2>Search by exact record</h2>'+eftaLookupForm()+'<h2>Research workflow</h2><p>Use the identifier to determine whether a source record exists and which media formats are present. Verify the original file, redactions, provenance and any applicable access restriction before publication. A record appearing in a data set does not establish its authenticity, context or a particular allegation.</p><p><a href="/catalog">All source types</a></p>';
  return eftaCatalogPage('/catalog/media','Media-aware EFTA source catalog','Find EFTA source formats, including video, audio, OCR and PDF availability; media exposure remains subject to the existing source restrictions.',body);
 }
 function eftaCatalogExactIdPage(id,flags){
@@ -106,6 +106,37 @@ function findingAidPage(page=0,group=0){
  const nav='<nav><a href="'+root+'">All ranges</a> · <a href="'+root+'/group/'+Math.ceil(page/FINDING_AID_GROUP_SIZE)+'">This inventory group</a>'+(page>1?' · <a href="'+root+'/'+(page-1)+'">Previous range</a>':'')+(page<FINDING_AID_PAGES?' · <a href="'+root+'/'+(page+1)+'">Next range</a>':'')+'</nav>';
  return eftaCatalogPage(root+'/'+page,'EFTA source inventory '+ids[0]+' to '+ids.at(-1),description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. Source availability may change. No OCR text, media, or original PDF is reproduced or linked here.</p>'+nav+'<table><caption>Recorded file availability</caption><thead><tr><th>Identifier</th><th>Source format</th></tr></thead><tbody>'+rows+'</tbody></table>'+nav+'<p><a href="/catalog">Use the exact-ID catalog</a></p>');
 }
+// Separate media metadata inventory. No media bytes, source URLs, or OCR are read.
+const MEDIA_FINDING_ROOT='/catalog/media-finding-aids';
+const MEDIA_FINDING_ROWS=Object.freeze((()=>{
+ const rows=[];
+ for(let i=0;i<EFTA_UNIFIED_CATALOG_SUMMARY.records;i++){
+  const offset=i*5,flags=EFTA_UNIFIED_CATALOG_BUF.readUInt8(offset+4);
+  if((flags&5)!==5||!(flags&56))continue;
+  const id='EFTA'+String(EFTA_UNIFIED_CATALOG_BUF.readUInt32BE(offset)).padStart(8,'0');
+  if(EFTA_INDEX_SET.has(id)||entries.has(id))continue;
+  if([MAIN+'/archive/'+id,ORIGIN+'/archive/'+id,ORIGIN+'/receipts/'+id,ORIGIN+'/catalog/'+id].some(u=>publicationRule(u)))continue;
+  rows.push({id,flags});
+ }
+ return rows;
+})());
+const MEDIA_FINDING_PAGES=Math.ceil(MEDIA_FINDING_ROWS.length/FINDING_AID_PAGE_SIZE);
+function mediaFindingPage(page=0){
+ const root=MEDIA_FINDING_ROOT;
+ const description='Inventory metadata for EFTA records with visual references or recording classifications. A classification is not proof of unique media, content, or publication clearance.';
+ const limits='<p>No original photographs, recordings, OCR, thumbnails or direct source links are reproduced here. Existing galleries and access decisions are unchanged.</p>';
+ if(!page){
+  const ranges=Array.from({length:MEDIA_FINDING_PAGES},(_,i)=>{
+   const rows=MEDIA_FINDING_ROWS.slice(i*FINDING_AID_PAGE_SIZE,(i+1)*FINDING_AID_PAGE_SIZE);
+   return '<li><a href="'+root+'/'+(i+1)+'">'+rows[0].id+' through '+rows.at(-1).id+'</a> ('+rows.length+' identifiers)</li>';
+  }).join('');
+  return eftaCatalogPage(root,'EFTA media metadata finding aids',description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. '+eftaCatalogNum(MEDIA_FINDING_ROWS.length)+' additional media-classified identifiers.</p>'+limits+'<ol>'+ranges+'</ol><p><a href="/catalog/media">Media inventory overview</a></p>');
+ }
+ const rows=MEDIA_FINDING_ROWS.slice((page-1)*FINDING_AID_PAGE_SIZE,page*FINDING_AID_PAGE_SIZE);
+ const body=rows.map(({id,flags})=>'<tr><th scope="row">'+id+'</th><td>'+[(flags&32)?'Visual reference':null,(flags&8)?'Video classification':null,(flags&16)?'Audio classification':null].filter(Boolean).join('; ')+'</td></tr>').join('');
+ const nav='<nav><a href="'+root+'">All media ranges</a>'+(page>1?' · <a href="'+root+'/'+(page-1)+'">Previous range</a>':'')+(page<MEDIA_FINDING_PAGES?' · <a href="'+root+'/'+(page+1)+'">Next range</a>':'')+'</nav>';
+ return eftaCatalogPage(root+'/'+page,'EFTA media metadata '+rows[0].id+' to '+rows.at(-1).id,description,limits+nav+'<table><caption>Recorded inventory classification</caption><thead><tr><th>Identifier</th><th>Classification</th></tr></thead><tbody>'+body+'</tbody></table>'+nav);
+}
 const EFTA_SITEMAP_LIMIT=30000;
 const EFTA_SITEMAP_COUNT=Math.ceil(EFTA_INDEX_IDS.length/EFTA_SITEMAP_LIMIT);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -139,6 +170,19 @@ export function identifierHostPolicy(req,res){
  if(path==='/sitemap-finding-aids.xml'){
   if(!FINDING_AID_PAGES)return send(req,res,404,'No finding aids','text/plain; charset=utf-8','noindex,follow');
   const paths=[FINDING_AID_ROOT,...Array.from({length:FINDING_AID_GROUPS},(_,i)=>FINDING_AID_ROOT+'/group/'+(i+1)),...Array.from({length:FINDING_AID_PAGES},(_,i)=>FINDING_AID_ROOT+'/'+(i+1))];
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+ORIGIN+p+'</loc></url>').join('')+'</urlset>';
+  return send(req,res,200,xml,'application/xml; charset=utf-8','index,follow');
+ }
+ if(path===MEDIA_FINDING_ROOT&&MEDIA_FINDING_PAGES)return send(req,res,200,mediaFindingPage(),'text/html; charset=utf-8','index,follow');
+ const mediaFindingRoute=path.match(/^\/catalog\/media-finding-aids\/([1-9][0-9]*)$/);
+ if(mediaFindingRoute){
+  const page=Number(mediaFindingRoute[1]);
+  if(!Number.isSafeInteger(page)||page>MEDIA_FINDING_PAGES)return send(req,res,404,'Finding aid not found','text/plain; charset=utf-8','noindex,follow');
+  return send(req,res,200,mediaFindingPage(page),'text/html; charset=utf-8','index,follow');
+ }
+ if(path==='/sitemap-media-finding-aids.xml'){
+  if(!MEDIA_FINDING_PAGES)return send(req,res,404,'No media finding aids','text/plain; charset=utf-8','noindex,follow');
+  const paths=[MEDIA_FINDING_ROOT,...Array.from({length:MEDIA_FINDING_PAGES},(_,i)=>MEDIA_FINDING_ROOT+'/'+(i+1))];
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+ORIGIN+p+'</loc></url>').join('')+'</urlset>';
   return send(req,res,200,xml,'application/xml; charset=utf-8','index,follow');
  }
@@ -181,7 +225,7 @@ export function identifierHostPolicy(req,res){
  }
  if(path==='/robots.txt')return send(req,res,200,'User-agent: *\nContent-signal: search=yes, ai-input=yes, ai-train=no, use=reference\nAllow: /\nDisallow: /api/\nDisallow: /pdf-viewer\nDisallow: /pdf-viewer.html\nSitemap: '+ORIGIN+'/sitemap-index.xml\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: CCBot\nUser-agent: anthropic-ai\nUser-agent: Claude-Web\nUser-agent: Amazonbot\nUser-agent: Bytespider\nUser-agent: Diffbot\nUser-agent: omgili\nUser-agent: cohere-ai\nUser-agent: MistralAI-Training\nUser-agent: meta-externalagent\nUser-agent: GoogleOther\nUser-agent: Google-CloudVertexBot\nUser-agent: Baiduspider\nUser-agent: PetalBot\nDisallow: /\n','text/plain; charset=utf-8','index,follow');
  if(path==='/sitemap-index.xml'){
-  const locs=[ORIGIN+'/sitemap.xml',...(FINDING_AID_PAGES?[ORIGIN+'/sitemap-finding-aids.xml']:[]),...Array.from({length:EFTA_SITEMAP_COUNT},(_,i)=>ORIGIN+'/sitemap-efta-'+(i+1)+'.xml')];
+  const locs=[ORIGIN+'/sitemap.xml',...(FINDING_AID_PAGES?[ORIGIN+'/sitemap-finding-aids.xml']:[]),...(MEDIA_FINDING_PAGES?[ORIGIN+'/sitemap-media-finding-aids.xml']:[]),...Array.from({length:EFTA_SITEMAP_COUNT},(_,i)=>ORIGIN+'/sitemap-efta-'+(i+1)+'.xml')];
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+locs.map(loc=>'<sitemap><loc>'+loc+'</loc></sitemap>').join('\n')+'\n</sitemapindex>\n';
   return send(req,res,200,xml,'application/xml; charset=utf-8','index,follow');
  }
