@@ -67,11 +67,11 @@ const EFTA_INDEX_IDS=Object.freeze(EFTA_SEARCH_CATALOG.ids.filter(id=>/^EFTA\d{8
 const EFTA_INDEX_SET=new Set(EFTA_INDEX_IDS);
 // Public inventory finding aids: identifiers and source-format metadata only.
 // This collection is independent of OCR admission and never reads document content.
-const FINDING_AID_LIMIT=12900,FINDING_AID_PAGE_SIZE=100;
+const FINDING_AID_PAGE_SIZE=100,FINDING_AID_GROUP_SIZE=100;
 const FINDING_AID_ROOT='/catalog/finding-aids';
 const FINDING_AID_IDS=Object.freeze((()=>{
  const ids=[];
- for(let i=0;i<EFTA_UNIFIED_CATALOG_SUMMARY.records&&ids.length<FINDING_AID_LIMIT;i++){
+ for(let i=0;i<EFTA_UNIFIED_CATALOG_SUMMARY.records;i++){
   const offset=i*5,flags=EFTA_UNIFIED_CATALOG_BUF.readUInt8(offset+4);
   if((flags&5)!==5||(flags&56))continue;
   const id='EFTA'+String(EFTA_UNIFIED_CATALOG_BUF.readUInt32BE(offset)).padStart(8,'0');
@@ -82,19 +82,28 @@ const FINDING_AID_IDS=Object.freeze((()=>{
  return ids;
 })());
 const FINDING_AID_PAGES=Math.ceil(FINDING_AID_IDS.length/FINDING_AID_PAGE_SIZE);
-function findingAidPage(page=0){
+const FINDING_AID_GROUPS=Math.ceil(FINDING_AID_PAGES/FINDING_AID_GROUP_SIZE);
+function findingAidPage(page=0,group=0){
  const root=FINDING_AID_ROOT;
  const description='A source-format finding aid derived from the GAH public identifier inventory. It lists identifiers and recorded PDF availability, not document contents or publication clearance.';
  if(!page){
-  const ranges=Array.from({length:FINDING_AID_PAGES},(_,n)=>{
+  const start=group?(group-1)*FINDING_AID_GROUP_SIZE:0;
+  const end=group?Math.min(start+FINDING_AID_GROUP_SIZE,FINDING_AID_PAGES):FINDING_AID_GROUPS;
+  const ranges=Array.from({length:end-start},(_,i)=>{
+   const n=start+i;
+   if(!group){
+    const first=n*FINDING_AID_GROUP_SIZE*FINDING_AID_PAGE_SIZE;
+    const last=Math.min(first+FINDING_AID_GROUP_SIZE*FINDING_AID_PAGE_SIZE,FINDING_AID_IDS.length)-1;
+    return '<li><a href="'+root+'/group/'+(n+1)+'">'+FINDING_AID_IDS[first]+' through '+FINDING_AID_IDS[last]+'</a> ('+(last-first+1)+' identifiers)</li>';
+   }
    const ids=FINDING_AID_IDS.slice(n*FINDING_AID_PAGE_SIZE,(n+1)*FINDING_AID_PAGE_SIZE);
    return '<li><a href="'+root+'/'+(n+1)+'">'+ids[0]+' through '+ids.at(-1)+'</a> ('+ids.length+' identifiers)</li>';
   }).join('');
-  return eftaCatalogPage(root,'EFTA public source-format finding aids',description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. '+eftaCatalogNum(FINDING_AID_IDS.length)+' additional identifiers, excluding existing published records and known policy dispositions.</p><ol>'+ranges+'</ol><p><a href="/catalog">Exact-ID inventory lookup</a></p>');
+  return eftaCatalogPage(group?root+'/group/'+group:root,group?'EFTA source-format finding aids: group '+group:'EFTA public source-format finding aids',description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. '+eftaCatalogNum(FINDING_AID_IDS.length)+' additional identifiers, excluding existing published records and known policy dispositions.</p><p><a href="'+root+'">All inventory groups</a></p><ol>'+ranges+'</ol><p><a href="/catalog">Exact-ID inventory lookup</a></p>');
  }
  const ids=FINDING_AID_IDS.slice((page-1)*FINDING_AID_PAGE_SIZE,page*FINDING_AID_PAGE_SIZE);
  const rows=ids.map(id=>'<tr><th scope="row">'+id+'</th><td>PDF recorded</td></tr>').join('');
- const nav='<nav><a href="'+root+'">All ranges</a>'+(page>1?' · <a href="'+root+'/'+(page-1)+'">Previous range</a>':'')+(page<FINDING_AID_PAGES?' · <a href="'+root+'/'+(page+1)+'">Next range</a>':'')+'</nav>';
+ const nav='<nav><a href="'+root+'">All ranges</a> · <a href="'+root+'/group/'+Math.ceil(page/FINDING_AID_GROUP_SIZE)+'">This inventory group</a>'+(page>1?' · <a href="'+root+'/'+(page-1)+'">Previous range</a>':'')+(page<FINDING_AID_PAGES?' · <a href="'+root+'/'+(page+1)+'">Next range</a>':'')+'</nav>';
  return eftaCatalogPage(root+'/'+page,'EFTA source inventory '+ids[0]+' to '+ids.at(-1),description,'<p>Inventory snapshot: '+esc(EFTA_UNIFIED_CATALOG_SUMMARY.as_of)+'. Source availability may change. No OCR text, media, or original PDF is reproduced or linked here.</p>'+nav+'<table><caption>Recorded file availability</caption><thead><tr><th>Identifier</th><th>Source format</th></tr></thead><tbody>'+rows+'</tbody></table>'+nav+'<p><a href="/catalog">Use the exact-ID catalog</a></p>');
 }
 const EFTA_SITEMAP_LIMIT=30000;
@@ -115,6 +124,12 @@ export function identifierHostPolicy(req,res){
  if((path==='/pdf-lite'||path==='/pdf-lite.html')&&!/^EFTA\d{8}$/.test(url.searchParams.get('id')||''))return send(req,res,404,'<!doctype html><html><head><title>Document not found | Grok Archive Hub</title><meta name="robots" content="noindex,follow"></head><body><main><h1>Document not found</h1><p>Supply a valid EFTA document identifier.</p></main></body></html>');
  if(path==='/catalog')return send(req,res,200,eftaCatalogOverviewPage(),'text/html; charset=utf-8','index,follow');
  if(path===FINDING_AID_ROOT&&FINDING_AID_PAGES)return send(req,res,200,findingAidPage(),'text/html; charset=utf-8','index,follow');
+ const findingAidGroup=path.match(/^\/catalog\/finding-aids\/group\/([1-9][0-9]*)$/);
+ if(findingAidGroup){
+  const group=Number(findingAidGroup[1]);
+  if(!Number.isSafeInteger(group)||group>FINDING_AID_GROUPS)return send(req,res,404,'Finding aid not found','text/plain; charset=utf-8','noindex,follow');
+  return send(req,res,200,findingAidPage(0,group),'text/html; charset=utf-8','index,follow');
+ }
  const findingAidRoute=path.match(/^\/catalog\/finding-aids\/([1-9][0-9]*)$/);
  if(findingAidRoute){
   const page=Number(findingAidRoute[1]);
@@ -123,7 +138,7 @@ export function identifierHostPolicy(req,res){
  }
  if(path==='/sitemap-finding-aids.xml'){
   if(!FINDING_AID_PAGES)return send(req,res,404,'No finding aids','text/plain; charset=utf-8','noindex,follow');
-  const paths=[FINDING_AID_ROOT,...Array.from({length:FINDING_AID_PAGES},(_,i)=>FINDING_AID_ROOT+'/'+(i+1))];
+  const paths=[FINDING_AID_ROOT,...Array.from({length:FINDING_AID_GROUPS},(_,i)=>FINDING_AID_ROOT+'/group/'+(i+1)),...Array.from({length:FINDING_AID_PAGES},(_,i)=>FINDING_AID_ROOT+'/'+(i+1))];
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+ORIGIN+p+'</loc></url>').join('')+'</urlset>';
   return send(req,res,200,xml,'application/xml; charset=utf-8','index,follow');
  }

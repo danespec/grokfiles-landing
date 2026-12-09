@@ -193,14 +193,17 @@ function findingRequest(path,method='GET'){
 const rootFinding=findingRequest('/catalog/finding-aids');
 assert.equal(rootFinding.status,200);
 assert.equal(rootFinding.headers['X-Robots-Tag'],'index,follow');
-assert.match(rootFinding.body,/12,900 additional identifiers/);
+assert.match(rootFinding.body,/13,009 additional identifiers/);
 const findingSitemap=findingRequest('/sitemap-finding-aids.xml');
 assert.equal(findingSitemap.status,200);
 const findingUrls=[...findingSitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.equal(findingUrls.length,130);
+assert.equal(findingUrls.length,134);
+assert.equal(findingRequest('/catalog/finding-aids/group/1').status,200);
+assert.equal(findingRequest('/catalog/finding-aids/group/2').status,200);
+assert.equal(findingRequest('/catalog/finding-aids/group/3').status,404);
 assert(findingRequest('/sitemap-index.xml').body.includes('/sitemap-finding-aids.xml'));
 const seenFinding=[];
-for(let i=1;i<=129;i++){
+for(let i=1;i<=131;i++){
  const p='/catalog/finding-aids/'+i;
  const r=findingRequest(p);
  assert.equal(r.status,200);
@@ -208,12 +211,12 @@ for(let i=1;i<=129;i++){
  assert(r.body.includes('rel="canonical" href="https://wiki.grokarchivehub.com'+p+'"'));
  assert.doesNotMatch(r.body,/<(?:iframe|video|audio|img)\b|href="[^"]*(?:\.pdf|\/archive\/EFTA)/i);
  const ids=[...r.body.matchAll(/<th scope="row">(EFTA\d{8})<\/th>/g)].map(m=>m[1]);
- assert.equal(ids.length,100);
+ assert.equal(ids.length,i===131?9:100);
  seenFinding.push(...ids);
 }
-assert.deepEqual(seenFinding,findingIds.slice(1,12901));
-assert.equal(findingRequest('/catalog/finding-aids/130').status,404);
+assert.deepEqual(seenFinding,findingIds.slice(1));
+assert.equal(findingRequest('/catalog/finding-aids/132').status,404);
 assert.equal(findingRequest('/catalog/finding-aids/1','HEAD').body,'');
 assert.equal(findingRequest('/catalog/'+findingIds[1]).headers['X-Robots-Tag'],'noindex,follow');
 assert.equal(findingRequest('/archive/'+findingIds[1]).headers.Location,'https://grokarchivehub.com/archive/'+findingIds[1]);
-console.log('PASS 129 grouped finding aids, 12,900 metadata-only identifiers, no OCR or source links, archive admission unchanged');
+console.log('PASS full eligible inventory finding aids, 13,009 metadata-only identifiers, no OCR or source links, archive admission unchanged');
