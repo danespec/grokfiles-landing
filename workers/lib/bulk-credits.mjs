@@ -1,3 +1,6 @@
+import {register,rotate,history,dashboard,notifyFirstPayment} from './bulk-account.mjs';
+import {discovery,spec} from './bulk-discovery.mjs';
+import {page as commercePage} from './bulk-page.mjs';
 // GAH prepaid retrieval: explicit buyer approval, separate sandbox and live ledgers.
 const ROOT='/api/bulk/v1';
 const PACKS=Object.freeze([1000,10000,100000,1000000].map(units=>({units,amount_minor:units/10,currency:'USD'})));
@@ -87,7 +90,12 @@ async function paymentWebhook(request,cfg){
  if(verified.verification_status!=='SUCCESS')return reply({error:'invalid_signature'},401);
  if(!HOLD_EVENTS.has(event.event_type))return reply({received:true});
  const refs=holdReferences(event);if(!refs.length)return reply({error:'unresolved_payment_reference'},422);
- await cfg.db.batch(refs.map(ref=>cfg.db.prepare('INSERT OR IGNORE INTO bulk_payment_holds(event_id,kind,reference,event_type,created_at) VALUES(?,?,?,?,?)').bind(event.id,ref.kind,ref.id,event.event_type,now())));
+ const changes=refs.map(ref=>cfg.db.prepare('INSERT OR IGNORE INTO bulk_payment_holds(event_id,kind,reference,event_type,created_at) VALUES(?,?,?,?,?)').bind(event.id,ref.kind,ref.id,event.event_type,now()));
+ const refund=event.resource,cap=refs.find(ref=>ref.kind==='capture');
+ if(event.event_type==='PAYMENT.CAPTURE.REFUNDED'&&cap&&providerId(refund.id)&&refund.status==='COMPLETED'&&refund.amount?.currency_code==='USD'&&/^\d+\.\d{2}$/.test(refund.amount.value)){
+  changes.push(cfg.db.prepare('INSERT OR IGNORE INTO bulk_refunds VALUES(?,?,?,?)').bind(refund.id,cap.id,Math.round(Number(refund.amount.value)*100),now()));
+ }
+ await cfg.db.batch(changes);
  return reply({received:true});
 }
 export async function bulkCredits(request,env,admin){
@@ -98,13 +106,22 @@ export async function bulkCredits(request,env,admin){
  let liveLedger=false;
  if(cfg.live&&cfg.isolated&&cfg.ready){try{liveLedger=(await first(db,"SELECT mode FROM bulk_environment WHERE singleton=1"))?.mode==='live';}catch(_){}}
  const active=cfg.enabled&&(!cfg.live||liveLedger);
- if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:active?(cfg.live?'live':'sandbox'):'disabled',live_charges:!!(cfg.live&&active),payment_configured:cfg.ready,packages:PACKS,unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; buyer approval for each purchase; no automatic charges'});
+ if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:active?(cfg.live?'live':'sandbox'):'disabled',live_charges:!!(cfg.live&&active),payment_configured:cfg.ready,packages:PACKS,onboarding:ROOT+'/discovery',purchase:ROOT+'/purchase',unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; buyer approval for each purchase; no automatic charges'});
  try{
   // Keep signed payment holds available when new live purchases are paused.
   if(path===ROOT+'/webhook'&&(cfg.live?liveLedger:active))return await paymentWebhook(request,cfg);
   if(!active)return reply({error:'bulk_service_disabled',live_charges:false},503);
-  if((path===ROOT+'/checkout-return'||path===ROOT+'/checkout-cancel')&&method==='GET')return reply({message:path.endsWith('return')?'Return to your original API client and submit the order ID to /api/bulk/v1/capture. This page does not capture payment.':'Checkout canceled; no credits issued by this page.'});
-
+  if(method==='GET'){
+   if(path===ROOT+'/discovery')return reply(discovery(u.origin));
+   if(path===ROOT+'/openapi.json')return reply(spec(u.origin));
+   if(path===ROOT+'/operator/metrics'){if(!admin(request,env))return reply({error:'operator_required'},401);if(cfg.live)await notifyFirstPayment(db,env).catch(()=>{});return reply(await dashboard(db));}
+   if(['purchase','checkout-return','checkout-cancel','operator/dashboard'].some(route=>path===ROOT+'/'+route))return commercePage(u.origin,path.split('/').pop());
+  }
+  if(path===ROOT+'/register'&&method==='POST'){
+   if(request.headers.get('Origin')&&request.headers.get('Origin')!==u.origin)return reply({error:'invalid_origin'},403);
+   if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'json_required'},415);
+   return await register(request,cfg,{body,reply,sha,now});
+  }
   if(path===ROOT+'/operator/revoke'){
    if(method!=='POST')return reply({error:'method_not_allowed'},405);
    if(!admin(request,env))return reply({error:'operator_required'},401);
@@ -125,7 +142,14 @@ export async function bulkCredits(request,env,admin){
   if(!client?.enabled)return reply({error:'invalid_client'},401);
   const minute=Math.floor(Date.now()/60000);
   const throttle=await run(db,"UPDATE bulk_clients SET request_count=CASE WHEN request_minute=? THEN request_count+1 ELSE 1 END,request_minute=? WHERE id=? AND enabled=1 AND (request_minute<>? OR request_count<30)",minute,minute,client.id,minute);
-  if(throttle.meta?.changes!==1)return reply({error:'rate_limited',retry_after:60},429);
+  if(!(throttle.meta?.changes>=1))return reply({error:'rate_limited',retry_after:60},429);
+  if(path===ROOT+'/rotate'&&method==='POST')return await rotate(db,bearer(request),sha,reply);
+  if(path===ROOT+'/revoke'&&method==='POST'){
+   if((await body(request)).confirm!==true)return reply({error:'confirmation_required'},400);
+   await run(db,'UPDATE bulk_clients SET enabled=0 WHERE id=? AND key_hash=?',client.id,await sha(bearer(request)));
+   return reply({revoked:true});
+  }
+  if(path===ROOT+'/history'&&method==='GET')return reply({orders:await history(db,client.id,u.searchParams.get('before'))});
   if(path===ROOT+'/balance'&&method==='GET')return reply({balance:client.balance,sandbox:!cfg.live});
   if(path===ROOT+'/orders'&&method==='POST'){
    if(!cfg.ready)return reply({error:'payment_not_configured'},503);
@@ -136,7 +160,7 @@ export async function bulkCredits(request,env,admin){
    let o=await first(db,'SELECT * FROM bulk_orders WHERE id=?',id);
    if(o.client_id!==client.id||o.units!==p.units)return reply({error:'request_id_conflict'},409);
    if(o.state==='credited')return reply({order_id:id,state:'credited'});
-   let provider=o.provider_order?await paypal(cfg,'/v2/checkout/orders/'+o.provider_order):await paypal(cfg,'/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:id,custom_id:client.id,description:p.units+' GAH public metadata retrieval credits',amount:{currency_code:'USD',value:(p.amount_minor/100).toFixed(2)}}],...(cfg.live?{payment_source:{paypal:{experience_context:{shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW',return_url:'https://grokarchivehub.com'+ROOT+'/checkout-return',cancel_url:'https://grokarchivehub.com'+ROOT+'/checkout-cancel'}}}}:{})},id);
+   let provider=o.provider_order?await paypal(cfg,'/v2/checkout/orders/'+o.provider_order):await paypal(cfg,'/v2/checkout/orders','POST',{intent:'CAPTURE',purchase_units:[{reference_id:id,custom_id:client.id,description:p.units+' GAH public metadata retrieval credits',amount:{currency_code:'USD',value:(p.amount_minor/100).toFixed(2)}}],payment_source:{paypal:{experience_context:{shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW',return_url:u.origin+ROOT+'/checkout-return',cancel_url:u.origin+ROOT+'/checkout-cancel'}}}},id);
    if(!/^[-A-Z0-9]{6,40}$/.test(provider.id||''))throw Error('provider_unavailable');
    await run(db,'UPDATE bulk_orders SET provider_order=? WHERE id=? AND provider_order IS NULL',provider.id,id);
    o=await first(db,'SELECT * FROM bulk_orders WHERE id=?',id);
@@ -165,7 +189,10 @@ export async function bulkCredits(request,env,admin){
    const cap=verifiedCapture(provider,o,cfg.merchant);
    if(!cap)return reply({error:'verified_capture_required'},409);
    if(cfg.live&&await first(db,"SELECT 1 AS held FROM bulk_payment_holds WHERE (kind='capture' AND reference=?) OR (kind='order' AND reference=?) LIMIT 1",cap,o.provider_order))return reply({error:'payment_held'},409);
-   await run(db,"UPDATE bulk_orders SET capture_id=?,state='credited' WHERE id=? AND state='created'",cap,o.id);
+   const breakdown=provider.purchase_units[0].payments.captures[0].seller_receivable_breakdown;
+   const cents=m=>m?.currency_code==='USD'&&/^\d+\.\d{2}$/.test(m.value)?Math.round(Number(m.value)*100):null;
+   await db.batch([db.prepare("UPDATE bulk_orders SET capture_id=?,state='credited' WHERE id=? AND state='created'").bind(cap,o.id),db.prepare('INSERT OR IGNORE INTO bulk_receipts(order_id,fee_cents,net_cents,paid_at) VALUES(?,?,?,?)').bind(o.id,cents(breakdown?.paypal_fee),cents(breakdown?.net_amount),now())]);
+   if(cfg.live)await notifyFirstPayment(db,env).catch(()=>{});
    return reply({state:'credited',units:o.units,sandbox:!cfg.live});
   }
   if(path===ROOT+'/retrieve'&&method==='POST'){
@@ -183,5 +210,5 @@ export async function bulkCredits(request,env,admin){
    return prior.page===page?reply(JSON.parse(prior.response_json)):reply({error:'request_id_conflict'},409);
   }
   return reply({error:'unknown_route_or_method'},404);
- }catch(e){return reply({error:e instanceof SyntaxError||e.message==='invalid_body'?'invalid_body':'bulk_service_unavailable'},e instanceof SyntaxError||e.message==='invalid_body'?400:503);}
+ }catch(e){if(/registration_limit|order_limit/.test(String(e?.cause||e)))return reply({error:'rate_limited'},429);return reply({error:e instanceof SyntaxError||e.message==='invalid_body'?'invalid_body':'bulk_service_unavailable'},e instanceof SyntaxError||e.message==='invalid_body'?400:503);}
 }

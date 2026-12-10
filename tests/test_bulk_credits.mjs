@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 import {bulkCredits} from '../workers/lib/bulk-credits.mjs';
 const sql=new DatabaseSync(':memory:');
 sql.exec(readFileSync(new URL('../workers/bulk-credits/schema.sql',import.meta.url),'utf8'));
-const db={prepare(q){return {bind(...a){return {
+sql.exec(readFileSync(new URL('../workers/bulk-credits/commerce.sql',import.meta.url),'utf8'));
+const db={async batch(stmts){sql.exec('BEGIN');try{for(const s of stmts)await s.run();sql.exec('COMMIT');}catch(e){sql.exec('ROLLBACK');throw e;}},prepare(q){return {bind(...a){return {
  first:async()=>sql.prepare(q).get(...a)||null,
  run:async()=>{const r=sql.prepare(q).run(...a);return {success:true,meta:{changes:Number(r.changes)}};}
 };}};}};
