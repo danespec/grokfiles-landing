@@ -142,7 +142,7 @@ export async function bulkCredits(request,env,admin){
   if(!client?.enabled)return reply({error:'invalid_client'},401);
   const minute=Math.floor(Date.now()/60000);
   const throttle=await run(db,"UPDATE bulk_clients SET request_count=CASE WHEN request_minute=? THEN request_count+1 ELSE 1 END,request_minute=? WHERE id=? AND enabled=1 AND (request_minute<>? OR request_count<30)",minute,minute,client.id,minute);
-  if(throttle.meta?.changes!==1)return reply({error:'rate_limited',retry_after:60},429);
+  if(!(throttle.meta?.changes>=1))return reply({error:'rate_limited',retry_after:60},429);
   if(path===ROOT+'/rotate'&&method==='POST')return await rotate(db,bearer(request),sha,reply);
   if(path===ROOT+'/revoke'&&method==='POST'){
    if((await body(request)).confirm!==true)return reply({error:'confirmation_required'},400);
