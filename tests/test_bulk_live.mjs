@@ -5,8 +5,9 @@ import {bulkCredits} from '../workers/lib/bulk-credits.mjs';
 import worker from '../_worker.js';
 function database(live){
  const sql=new DatabaseSync(':memory:');
- for(const p of ['schema.sql',...(live?['live-schema.sql']:[])])sql.exec(readFileSync(new URL('../workers/bulk-credits/'+p,import.meta.url),'utf8'));
+ for(const p of ['schema.sql',...(live?['live-schema.sql']:[]),'commerce.sql'])sql.exec(readFileSync(new URL('../workers/bulk-credits/'+p,import.meta.url),'utf8'));
  const db={prepare(q){return {bind(...a){return {
+  all:async()=>({results:sql.prepare(q).all(...a)}),
   first:async()=>sql.prepare(q).get(...a)||null,
   run:async()=>{const r=sql.prepare(q).run(...a);return {success:true,meta:{changes:Number(r.changes)}};}
  };}};},async batch(stmts){sql.exec('BEGIN');try{const r=[];for(const s of stmts)r.push(await s.run());sql.exec('COMMIT');return r;}catch(e){sql.exec('ROLLBACK');throw e;}}};
@@ -87,3 +88,19 @@ try{
  assert.equal(sandbox.sql.prepare('SELECT COUNT(*) AS n FROM bulk_orders').get().n,0);
  console.log('PASS live-mode isolation, disabled-by-default, explicit price acceptance, approved payment only, exact capture, signature checks, refund/dispute hold, event replay and ledger isolation (mock provider)');
 }finally{globalThis.fetch=original;}
+
+const reg=()=>call('/register',{method:'POST',headers:{'CF-Connecting-IP':'192.0.2.2'},data:{accept_terms:true}});
+const [created,account]=await reg();assert.equal(created,201);assert.match(account.api_key,/^gahbulk_[0-9a-f]{64}$/);
+assert.notEqual(sql.prepare('SELECT key_hash FROM bulk_clients WHERE id=?').get(account.client_id).key_hash,account.api_key);
+assert.equal((await call('/history',{key:account.api_key}))[0],200);
+assert.equal((await call('/operator/metrics',{key:account.api_key}))[0],401);
+const rotated=(await call('/rotate',{method:'POST',key:account.api_key}))[1].api_key;
+assert.equal((await call('/balance',{key:account.api_key}))[0],401);
+assert.equal((await call('/balance',{key:rotated}))[1].balance,0);
+assert.equal((await call('/revoke',{method:'POST',key:rotated,data:{confirm:true}}))[0],200);
+assert.equal((await call('/balance',{key:rotated}))[0],401);
+for(let i=0;i<3;i++)assert.equal((await reg())[0],201);
+const count=sql.prepare('SELECT count(*) AS n FROM bulk_clients').get().n;
+assert.equal((await reg())[0],429);
+assert.equal(sql.prepare('SELECT count(*) AS n FROM bulk_clients').get().n,count);
+assert.equal((await call('/operator/metrics',{key:'test-operator'}))[1].periods['1'].registrations,4);

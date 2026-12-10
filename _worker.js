@@ -1,3 +1,4 @@
+import {discovery as bulkDiscovery} from "./workers/lib/bulk-discovery.mjs";
 import {bulkCredits} from "./workers/lib/bulk-credits.mjs";
 import { forensicMedia } from './content/forensic-media.mjs';
 import {askEditorialExtract,askSourceWithdrawn,askEditorialRestricted,askEditorialProduction,ASK_VERSION,ASK_PRODUCTION_VERSION} from "./content/ask-editorial-extraction.mjs";
@@ -3000,6 +3001,7 @@ async function gahMcpCallTool(name, args, request, env) {
     });
     return gahResponseJson(await handlePublicSearch(req, env));
   }
+  if (name === "get_bulk_research_service") return bulkDiscovery("https://grokarchivehub.com");
   if (name === "get_commerce_catalog") {
     return gahCommerce082Catalog();
   }
@@ -3643,6 +3645,7 @@ function gahAllMcpTools() {
   return GAH_MCP_TOOLS.concat(GAH_VISUAL_MCP_TOOLS, [GAH_DOCUMENT_BUNDLE_MCP_TOOL, GAH_SOURCE_MANIFEST_MCP_TOOL, GAH_CITATION_AUDIT_MCP_TOOL,
     {name:"list_atlas_stories",title:"List Public Atlas Story Locators",description:"Bounded published story IDs and editorial tiers; not findings of guilt.",inputSchema:{type:"object",properties:{limit:{type:"integer",minimum:1,maximum:50},cursor:{type:"integer",minimum:0},version:{type:"string"}},additionalProperties:false}},
     {name:"get_atlas_citation_graph",title:"Get Reviewed Atlas Citation Graph",description:"Partial citation membership only, version-bound; never infer guilt or absence of evidence.",inputSchema:{type:"object",properties:{story:{type:"string",pattern:"^P?[1-9][0-9]{0,5}$"},document:{type:"string",pattern:"^EFTA[0-9]{8}$"},version:{type:"string"}},additionalProperties:false}},
+    {name:"get_bulk_research_service",title:"Discover prepaid bulk research",description:"Read public metadata pricing, terms, buyer-approved PayPal checkout and self-service API registration instructions.",inputSchema:{type:"object",properties:{},additionalProperties:false}},
     {name:"get_commerce_catalog",title:"Get Preview Research Products",description:"Discovery of planned premium research products; none can be purchased or charged.",inputSchema:{type:"object",properties:{}}},
     {name:"get_commerce_readiness",title:"Get Commerce Activation Gates",description:"Read-only status of required merchant, verification and fulfillment gates; charging disabled.",inputSchema:{type:"object",properties:{}}}
   ]);
@@ -19490,6 +19493,7 @@ export default {
   async handleStagingFetch(request, env) {
     const url = new URL(request.url);
     const path = cleanPath(url.pathname);
+    if(path==="/.well-known/gah-bulk-commerce.json")return Response.json(bulkDiscovery("https://grokarchivehub.com"));
     if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok);
     // GAH-SEO-EXPORT-001: serve only three reviewed public metadata snapshots.
     // Explicit allowlist prevents the legacy proof proxy from swallowing CSV/JSON requests.
