@@ -55,6 +55,17 @@
     // A denied-state ping is not an observed consented pageview. Count one observed view on grant.
     if (automaticGrantedNavigation !== navigation) event('page_view', params);
     state('pageview-queued');
+    // Classify a consented public page open once per navigation. Send no search terms or link text.
+    if (navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
+      var path = location.pathname;
+      if (location.hostname === 'wiki.grokarchivehub.com') {
+        if (/^\/receipts\/[a-zA-Z0-9_-]+\/?$/.test(path)) event('wiki_receipt_view');
+      } else if (/^\/(news|investigations|dispatches|evidence-briefs|document-autopsies)\/[a-z0-9-]+\/?$/.test(path)) {
+        event('editorial_article_view');
+      } else if (/^\/archive\/EFTA[0-9]{8}\/?$/.test(path)) {
+        event('archive_dossier_view');
+      }
+    }
     if (/^\/pdf-lite(?:\.html)?$/.test(location.pathname)) event('pdf_view', {document_id: documentId(), viewer: 'pdf-lite'});
     clearTimeout(engagementTimer);
     if (documentId()) engagementTimer = setTimeout(function () {
