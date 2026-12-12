@@ -1,3 +1,4 @@
+import {crawlerReport} from "./workers/lib/crawler-report.mjs";
 import {discovery as bulkDiscovery} from "./workers/lib/bulk-discovery.mjs";
 import {bulkCredits} from "./workers/lib/bulk-credits.mjs";
 import { forensicMedia } from './content/forensic-media.mjs';
@@ -19494,6 +19495,10 @@ export default {
     const url = new URL(request.url);
     const path = cleanPath(url.pathname);
     if(path==="/.well-known/gah-bulk-commerce.json")return Response.json(bulkDiscovery("https://grokarchivehub.com"));
+    if(path==="/api/ops/crawler-report" && url.hostname==="grokarchivehub.com"){
+      const auth=xAdminDirectAuthContext(request,env);
+      return crawlerReport(request,env,auth.method==="bearer"&&auth.ok);
+    }
     if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok);
     // GAH-SEO-EXPORT-001: serve only three reviewed public metadata snapshots.
     // Explicit allowlist prevents the legacy proof proxy from swallowing CSV/JSON requests.
