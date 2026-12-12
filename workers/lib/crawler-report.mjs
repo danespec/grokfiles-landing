@@ -20,8 +20,14 @@ export async function crawlerReport(request,env,authorized) {
  const url=new URL('https://www.google-analytics.com/mp/collect');url.searchParams.set('measurement_id',env.GA4_MEASUREMENT_ID);url.searchParams.set('api_secret',env.GA4_API_SECRET);
  const payload={client_id:'3912258061.1796950800',timestamp_micros:(hour+3599)*1000000,consent:{ad_user_data:'DENIED',ad_personalization:'DENIED'},events};
  const validation=new URL(url);validation.pathname='/debug/mp/collect';
- const checked=await fetch(validation,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,validation_behavior:'ENFORCE_RECOMMENDATIONS'}),redirect:'error',signal:AbortSignal.timeout(8000)});
- if(!checked.ok||(await checked.json()).validationMessages?.length)return respond(422);
- const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'error',signal:AbortSignal.timeout(8000)});
+ try {
+ const checked=await fetch(validation.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,validation_behavior:'ENFORCE_RECOMMENDATIONS'}),redirect:'manual',signal:AbortSignal.timeout(8000)});
+ if(!checked.ok)return respond(424);
+ const messages=(await checked.json()).validationMessages || [];
+ if(messages.length)return Response.json({ok:false,issues:messages.map(m=>[m.fieldPath,m.validationCode])},{status:422});
+ } catch {return respond(504);}
+ try {
+ const res=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),redirect:'manual',signal:AbortSignal.timeout(8000)});
  return respond(res.ok?200:502,res.ok);
+ } catch {return respond(503);}
 }
