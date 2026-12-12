@@ -1,5 +1,6 @@
 """Hourly GA4 operational metrics, using the existing private reconciliation config."""
 import collections
+import fcntl
 import datetime as dt
 import json
 import os
@@ -58,9 +59,11 @@ if __name__=='__main__':
     cfg=json.loads(pathlib.Path(sys.argv[1]).read_text())
     cf=json.loads(subprocess.check_output([os.environ['WRANGLER'],'auth','token','--json'],stderr=subprocess.DEVNULL))['token']
     admin=pathlib.Path(sys.argv[2]).read_text().strip()
+    lock = open(sys.argv[3]+'.lock','a')
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     db=sqlite3.connect(sys.argv[3])
     db.execute('CREATE TABLE IF NOT EXISTS hours(hour INTEGER PRIMARY KEY, rows TEXT, offset INTEGER DEFAULT 0, pending INTEGER DEFAULT 0)')
-    latest=(int(time.time())//3600-2)*3600
+    latest=((int(time.time())-300)//3600-1)*3600
     last=db.execute('SELECT max(hour) FROM hours').fetchone()[0]
     for hour in range(max(last or latest,latest-67*3600),latest+1,3600):
         state=db.execute('SELECT rows,offset,pending FROM hours WHERE hour=?',(hour,)).fetchone()
@@ -70,7 +73,9 @@ if __name__=='__main__':
             offset=0
         else:
             rows,offset,pending=state;rows=json.loads(rows)
-            if pending:raise RuntimeError('Ambiguous batch; reconcile before replay: '+str(hour))
+            if pending:
+                print('Holding ambiguous batch for reconciliation:',hour,flush=True)
+                continue
         while offset<len(rows):
             batch=rows[offset:offset+25]
             with db:db.execute('UPDATE hours SET pending=1 WHERE hour=?',(hour,))
