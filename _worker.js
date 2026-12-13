@@ -117,6 +117,7 @@ const FRONTDOOR_PATHS = new Set([
   "/news/epstein-files-2026-campaigns-pre-election-oct29-2026",
   "/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026",
   "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026",
+  "/news/phang-foreign-language-review-status-december-10-2026",
   "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026",
   "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
   "/news/doe-privacy-act-motion-denied-november-24-2026",
@@ -382,6 +383,7 @@ const AD_EXCLUDED_EXACT_PATHS = new Map([
   ["/news/epstein-files-2026-campaigns-pre-election-oct29-2026", "election-campaign-records-sensitive-news-ad-free"],
   ["/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026", "sensitive-court-records-epstein-news-ad-free"],
   ["/news/police-scotland-balmoral-epstein-inquiries-october-30-2026", "sensitive-investigative-news-ad-free"],
+  ["/news/phang-foreign-language-review-status-december-10-2026", "sensitive-court-record-ad-free"],
   ["/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "sensitive-court-record-ad-free"],
   ["/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "sensitive-congressional-investigation-ad-free"],
   ["/news/doe-privacy-act-motion-denied-november-24-2026", "sensitive-court-order-epstein-documents-ad-free"],
@@ -1275,6 +1277,7 @@ const FRONTDOOR_ROUTE_ASSETS = new Map([
   ["/news/epstein-files-2026-campaigns-pre-election-oct29-2026", "/news/epstein-files-2026-campaigns-pre-election-oct29-2026.html"],
   ["/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026", "/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026.html"],
   ["/news/police-scotland-balmoral-epstein-inquiries-october-30-2026", "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026.html"],
+  ["/news/phang-foreign-language-review-status-december-10-2026", "/news/phang-foreign-language-review-status-december-10-2026.html"],
   ["/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026.html"],
   ["/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026.html"],
   ["/news/doe-privacy-act-motion-denied-november-24-2026", "/news/doe-privacy-act-motion-denied-november-24-2026.html"],
@@ -1480,6 +1483,7 @@ const CORE_SITEMAP_ENTRIES = [
   ["https://grokarchivehub.com/news/epstein-files-2026-campaigns-pre-election-oct29-2026", "2026-11-02"],
   ["https://grokarchivehub.com/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026", "2026-11-02"],
   ["https://grokarchivehub.com/news/police-scotland-balmoral-epstein-inquiries-october-30-2026", "2026-10-30"],
+  ["https://grokarchivehub.com/news/phang-foreign-language-review-status-december-10-2026", "2026-12-13"],
   ["https://grokarchivehub.com/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "2026-12-06"],
   ["https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "2026-12-01"],
   ["https://grokarchivehub.com/news/doe-privacy-act-motion-denied-november-24-2026", "2026-11-25"],
@@ -8942,6 +8946,10 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
     "/investigations/norway-brende-epstein-hearing-2026",
     "B\u00f8rge Brende &amp; Epstein: Norway\u2019s 2017 Email Question"
   ],
+  "/news/phang-foreign-language-review-status-december-10-2026": [
+    "/news/phang-foreign-language-review-joint-notice-november-2-2026",
+    "DOJ Says Foreign-Language Epstein Records Review Has Begun"
+  ],
   "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026": [
     "/news/phang-appeals-expedited-briefing-november-20-2026",
     "Epstein Records Appeal Accelerated: Court Sets March Argument Window as DOJ Files Record Submission"
@@ -8963,8 +8971,8 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
     "Judge Orders Redacted FBI Notes for Private Review by October 16"
   ],
   "/news/phang-foreign-language-review-joint-notice-november-2-2026": [
-    "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026",
-    "Phang Appeals Consolidated: FBI Notes Stay"
+    "/news/phang-foreign-language-review-status-december-10-2026",
+    "DOJ Reports 5,724 Responsive Foreign-Language Epstein Records"
   ],
   "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026": [
     "/investigations/andrew-search-warrants-quashed-2026-doj-judicial-review",
