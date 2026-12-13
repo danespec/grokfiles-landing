@@ -90,16 +90,25 @@ def health(config):
         out.append({'route':route,'status':'pass' if ok else 'check','note':'HTTP '+status+'; '+('shared HTML instrumentation' if ok else failure)})
     return out
 
+def referral(host):
+    h=(host or '').lower().strip().rstrip('.')
+    if h in ('com.reddit.frontpage','reddit.com','redd.it') or h.endswith('.reddit.com'):return 'reddit'
+    if h in ('t.co','x.com','twitter.com'):return 'x'
+    if h in HOSTS:return 'internal'
+    if h in ('google.com','www.google.com','www.bing.com','search.yahoo.com','duckduckgo.com'):return 'search'
+    return 'other' if h else 'unknown'
+
 def collect(config,token,now=None):
     now=now or dt.datetime.now(UTC)
     reporting_timezone=config.get('reporting_timezone','UTC');zone=ZoneInfo(reporting_timezone)
     until=now.astimezone(zone).replace(hour=0,minute=0,second=0,microsecond=0);since=until-dt.timedelta(days=7)
     iso=lambda d:d.astimezone(UTC).isoformat().replace('+00:00','Z')
-    primary=web(config,token,iso(since),iso(until),config['primary_site_tag'])
+    shared=config.get('browser_property')=='legacy'
+    primary=web(config,token,iso(since),iso(until),config['legacy_site_tag' if shared else 'primary_site_tag'])
     # Browser bot=0 means not identified as a bot by this dataset, never verified human.
     main=[r for r in primary if r['dimensions']['requestHost'] in HOSTS[:2] and not r['dimensions']['bot']]
     legacy=[];legacy_status='unavailable'
-    try:legacy=web(config,token,iso(since),iso(until),config['legacy_site_tag']);legacy_status='connected'
+    try:legacy=primary if shared else web(config,token,iso(since),iso(until),config['legacy_site_tag']);legacy_status='connected'
     except Exception:pass
     raw=[];raw_status='connected'
     try:
@@ -139,7 +148,7 @@ def collect(config,token,now=None):
     main_count=sum(int(r['count']) for r in main);non_us=sum(int(r['count']) for r in main if r['dimensions']['countryName'] not in ['US','United States','','XX','ZZ','Unknown','unknown'])
     metrics=[
       {'label':'Cloudflare raw HTTP requests','value':raw_count,'status':raw_status,'note':'All public hosts; assets and automation included; adaptive estimates; 7 complete calendar days in '+reporting_timezone+' (GA4 may still revise recent data)'},
-      {'label':'Cloudflare browser pageviews · main','value':main_count,'status':'connected','note':'Primary property; apex/www only; known browser bots excluded; not confirmed humans'},
+      {'label':'Cloudflare browser pageviews · main','value':main_count,'status':'connected','note':('Shared property' if shared else 'Primary property')+'; apex/www only; known browser bots excluded; not confirmed humans'},
       {'label':'Cloudflare browser pageviews · wiki','value':sum(int(r['count']) for r in wiki) if legacy_status=='connected' else None,'status':legacy_status,'note':'Legacy property; wiki hostname only; not added to main for a parity claim'},
       {'label':'GA4 pageviews · main','value':sum(d['ga4'] for d in days.values()) if ga is not None else None,'status':ga_status,'note':'Apex/www; consenting measured browser activity; property timezone '+str(timezone or 'unavailable')},
       {'label':'GA4 pageviews · wiki','value':ga4_wiki,'status':ga_status,'note':'Wiki hostname only; consenting measured browser activity; same GA4 reporting calendar as main; not a count of document requests'},
@@ -149,7 +158,12 @@ def collect(config,token,now=None):
       {'label':'GA4 sessions · public hosts','value':sessions,'status':ga_status,'note':'GA4 session definition; not HTTP requests or CF visits'},
       {'label':'GA4 active users · public hosts','value':users,'status':ga_status,'note':'Aggregate GA4 active users over the full period; never summed across days or hostnames'},
       {'label':'Legacy CF property · all public hosts','value':sum(int(r['count']) for r in legacy) if legacy_status=='connected' else None,'status':legacy_status,'note':'Diagnostic parallel property; do not add to primary-property counts'}]
-    return {'schema':'gah_reconciliation_v1','generated_at':iso(now),'since':iso(since),'until':iso(until),'metrics':metrics,'daily':list(days.values()),'health':health(config),'countries':group(main,'countryName'),'referrals':group(main,'refererHost'),'reporting_timezone':reporting_timezone,'audience_note':'Calendar dates use '+reporting_timezone+'. '+str(non_us)+' of '+str(main_count)+' main-site browser views originated outside the US; country signal only. Known browser bots excluded; undetected bots may remain. CF groups and raw requests may be sampled. GA4 reporting can lag 24–48 hours. Daily comparisons below are main-site only. Wiki GA4 and Cloudflare browser views are reported separately above. Consent, blocking and different collection definitions prevent interpreting these counts as a required one-to-one match. No parity conclusion while GA4 is unavailable or date boundaries differ.','provider_status':{'raw':raw_status,'ga4':ga_status,'ga4_timezone':timezone,'legacy':legacy_status}}
+    referrals={}
+    for row in main+wiki:
+        label=referral(row['dimensions'].get('refererHost'))
+        referrals[label]=referrals.get(label,0)+int(row['count'])
+    metrics.append(dict(label='Reddit browser loads · main + wiki',value=referrals.get('reddit',0) if legacy_status=='connected' else None,status=legacy_status,note='Reddit app and web referrers. Counts loads, not people or confirmed posts.'))
+    return {'schema':'gah_reconciliation_v1','generated_at':iso(now),'since':iso(since),'until':iso(until),'metrics':metrics,'daily':list(days.values()),'health':health(config),'countries':group(main,'countryName'),'referrals':sorted([dict(label=k,requests=v) for k,v in referrals.items()],key=lambda x:-x['requests']),'reporting_timezone':reporting_timezone,'audience_note':'Calendar dates use '+reporting_timezone+'. '+str(non_us)+' of '+str(main_count)+' main-site browser views originated outside the US; country signal only. Known browser bots excluded; undetected bots may remain. CF groups and raw requests may be sampled. GA4 reporting can lag 24–48 hours. Daily comparisons below are main-site only. Wiki GA4 and Cloudflare browser views are reported separately above. Consent, blocking and different collection definitions prevent interpreting these counts as a required one-to-one match. No parity conclusion while GA4 is unavailable or date boundaries differ.','provider_status':{'raw':raw_status,'ga4':ga_status,'ga4_timezone':timezone,'legacy':legacy_status}}
 
 def traffic_classes(config):
     path=config.get('analytics_read_token_file')
@@ -167,7 +181,9 @@ def traffic_classes(config):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--config',required=True);parser.add_argument('--no-upload',action='store_true');args=parser.parse_args()
     config=json.loads(pathlib.Path(args.config).read_text())
-    token=tomllib.loads(pathlib.Path(config.get('wrangler_auth',str(pathlib.Path.home()/'.wrangler/config/default.toml'))).read_text())['oauth_token']
+    if os.getenv('WRANGLER'):
+        token=json.loads(subprocess.check_output([os.environ['WRANGLER'],'auth','token','--json'],stderr=subprocess.DEVNULL))['token']
+    else:token=tomllib.loads(pathlib.Path(config.get('wrangler_auth',str(pathlib.Path.home()/'.wrangler/config/default.toml'))).read_text())['oauth_token']
     result=collect(config,token)
     try:classes=traffic_classes(config)
     except Exception:classes=None

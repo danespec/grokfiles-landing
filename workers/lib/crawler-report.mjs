@@ -11,7 +11,19 @@ export async function crawlerReport(request,env,authorized) {
  const {hour,rows}=body||{};
  if(!Number.isSafeInteger(hour)||hour%3600||hour*1000>Date.now()-3600000||hour*1000<Date.now()-70*3600000||!Array.isArray(rows)||!rows.length||rows.length>25)return respond(400);
  const events=[];
+ const browser=body.kind==='browser';
+ if(browser && rows.length>12)return respond(400);
+ const seen=new Set();
  for(const row of rows){
+  if(browser){
+   if(!Array.isArray(row)||row.length!==3)return respond(400);
+   const [site,source,loads]=row;
+   const group='CF browser / '+site+' / '+source;
+   if(!['main','wiki'].includes(site)||!['reddit','x','search','internal','unknown','other'].includes(source)||!Number.isSafeInteger(loads)||loads<1||loads>10000000||seen.has(group))return respond(400);
+   seen.add(group);
+   events.push({name:'cf_browser_summary',params:{cf_site:site,cf_referral:source,cf_browser_loads:loads,content_group:group}});
+   continue;
+  }
   if(!Array.isArray(row)||row.length!==5)return respond(400);
   const [crawler,host,route,status,count]=row;
   if(!clients.has(crawler)||!['main','wiki'].includes(host)||!routes.has(route)||!Number.isInteger(status)||status<100||status>599||!Number.isSafeInteger(count)||count<1)return respond(400);
