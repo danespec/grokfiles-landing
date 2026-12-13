@@ -1395,6 +1395,10 @@ export const READER_EDITORIAL_METADATA = {
     "title": "House Oversight’s Epstein–Maxwell Report",
     "description": "Read the 137-page House Oversight majority staff report and distinguish findings, testimony and proposals from binding legal action."
   },
+  "https://grokarchivehub.com/news/phang-foreign-language-review-status-december-10-2026": {
+    "title": "DOJ Reports 5,724 Responsive Foreign-Language Epstein Records",
+    "description": "December 10 court filings report 5,724 responsive foreign-language records; DOJ has no publication timetable and seeks another status report on January 11."
+  },
   "https://grokarchivehub.com/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026": {
     "title": "Phang Appeals Consolidated: FBI Notes Stay",
     "description": "The December 1 D.C. Circuit order consolidates three Phang appeals and refers the FBI notes stay motion to the merits panel. No merits ruling."
