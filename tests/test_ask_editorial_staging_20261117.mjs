@@ -98,4 +98,4 @@ for(const [q,e,host,intent,expected] of [[known,{},'https://grokarchivehub.com',
 }
 if(process.env.GAH_ASK_VERIFY_OUTPUT)await fs.writeFile(process.env.GAH_ASK_VERIFY_OUTPUT,JSON.stringify({coverage:coverageRows,samples},null,2));
 assert.equal(MODEL.documents.length,115);assert.equal(INDEX.passages.length,6692);
-console.log(JSON.stringify({pass:true,publications:114,passages:6677,publications_with_cited_blocks:citedPublications,cited_blocks:supportedBlocks,title_query_answered:covered.length,title_query_identifier_bypass:exactQueries,title_query_abstained:115-covered.length-exactQueries,samples},null,2));
+console.log(JSON.stringify({pass:true,publications:MODEL.documents.length,passages:INDEX.passages.length,publications_with_cited_blocks:citedPublications,cited_blocks:supportedBlocks,title_query_answered:covered.length,title_query_identifier_bypass:exactQueries,title_query_abstained:MODEL.documents.length-covered.length-exactQueries,samples},null,2));
