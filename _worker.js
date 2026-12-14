@@ -117,6 +117,7 @@ const FRONTDOOR_PATHS = new Set([
   "/news/epstein-files-2026-campaigns-pre-election-oct29-2026",
   "/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026",
   "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026",
+  "/news/wyden-paul-morris-epstein-interview-records-december-9-2026",
   "/news/phang-foreign-language-review-status-december-10-2026",
   "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026",
   "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
@@ -383,6 +384,7 @@ const AD_EXCLUDED_EXACT_PATHS = new Map([
   ["/news/epstein-files-2026-campaigns-pre-election-oct29-2026", "election-campaign-records-sensitive-news-ad-free"],
   ["/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026", "sensitive-court-records-epstein-news-ad-free"],
   ["/news/police-scotland-balmoral-epstein-inquiries-october-30-2026", "sensitive-investigative-news-ad-free"],
+  ["/news/wyden-paul-morris-epstein-interview-records-december-9-2026", "sensitive-congressional-investigation-ad-free"],
   ["/news/phang-foreign-language-review-status-december-10-2026", "sensitive-court-record-ad-free"],
   ["/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "sensitive-court-record-ad-free"],
   ["/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "sensitive-congressional-investigation-ad-free"],
@@ -1277,6 +1279,7 @@ const FRONTDOOR_ROUTE_ASSETS = new Map([
   ["/news/epstein-files-2026-campaigns-pre-election-oct29-2026", "/news/epstein-files-2026-campaigns-pre-election-oct29-2026.html"],
   ["/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026", "/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026.html"],
   ["/news/police-scotland-balmoral-epstein-inquiries-october-30-2026", "/news/police-scotland-balmoral-epstein-inquiries-october-30-2026.html"],
+  ["/news/wyden-paul-morris-epstein-interview-records-december-9-2026", "/news/wyden-paul-morris-epstein-interview-records-december-9-2026.html"],
   ["/news/phang-foreign-language-review-status-december-10-2026", "/news/phang-foreign-language-review-status-december-10-2026.html"],
   ["/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026.html"],
   ["/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026.html"],
@@ -1483,6 +1486,7 @@ const CORE_SITEMAP_ENTRIES = [
   ["https://grokarchivehub.com/news/epstein-files-2026-campaigns-pre-election-oct29-2026", "2026-11-02"],
   ["https://grokarchivehub.com/news/trump-dow-jones-epstein-birthday-letter-dismissed-october-31-2026", "2026-11-02"],
   ["https://grokarchivehub.com/news/police-scotland-balmoral-epstein-inquiries-october-30-2026", "2026-10-30"],
+  ["https://grokarchivehub.com/news/wyden-paul-morris-epstein-interview-records-december-9-2026", "2026-12-14"],
   ["https://grokarchivehub.com/news/phang-foreign-language-review-status-december-10-2026", "2026-12-13"],
   ["https://grokarchivehub.com/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "2026-12-06"],
   ["https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "2026-12-01"],
@@ -8945,6 +8949,10 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
   "/news/norway-mette-marit-epstein-commission-november-23-2026": [
     "/investigations/norway-brende-epstein-hearing-2026",
     "B\u00f8rge Brende &amp; Epstein: Norway\u2019s 2017 Email Question"
+  ],
+  "/news/wyden-paul-morris-epstein-interview-records-december-9-2026": [
+    "/investigations/wyden-banker-302-deutsche-interviews",
+    "The Banker Interview Records and the Planned Morris Proffer"
   ],
   "/news/phang-foreign-language-review-status-december-10-2026": [
     "/news/phang-foreign-language-review-joint-notice-november-2-2026",

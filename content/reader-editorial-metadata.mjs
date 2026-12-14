@@ -1395,6 +1395,10 @@ export const READER_EDITORIAL_METADATA = {
     "title": "House Oversight’s Epstein–Maxwell Report",
     "description": "Read the 137-page House Oversight majority staff report and distinguish findings, testimony and proposals from binding legal action."
   },
+  "https://grokarchivehub.com/news/wyden-paul-morris-epstein-interview-records-december-9-2026": {
+    "title": "Wyden Seeks Paul Morris Interview Records",
+    "description": "Ron Wyden asks DOJ for records of an interview with Epstein banker Paul Morris. The letter and its deposition excerpt give different years for the interview."
+  },
   "https://grokarchivehub.com/news/phang-foreign-language-review-status-december-10-2026": {
     "title": "DOJ: 5,724 Responsive Foreign-Language Files",
     "description": "December 10 court filings report 5,724 responsive foreign-language records; DOJ has no publication timetable and seeks another status report on January 11."
