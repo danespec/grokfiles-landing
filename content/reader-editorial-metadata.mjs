@@ -1397,7 +1397,7 @@ export const READER_EDITORIAL_METADATA = {
   },
   "https://grokarchivehub.com/news/wyden-paul-morris-epstein-interview-records-december-9-2026": {
     "title": "Wyden Seeks Paul Morris Interview Records",
-    "description": "Ron Wyden asks DOJ for records of an interview with Epstein banker Paul Morris. The letter and its deposition excerpt give different years for the interview."
+    "description": "Wyden asks DOJ for Epstein banker Paul Morris’s interview records. His letter and the cited testimony give different years for the interview."
   },
   "https://grokarchivehub.com/news/phang-foreign-language-review-status-december-10-2026": {
     "title": "DOJ: 5,724 Responsive Foreign-Language Files",
