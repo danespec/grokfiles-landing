@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:13px 9px;
       const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
       const robots = (response.headers.get('X-Robots-Tag') || '') + ' ' + (doc.querySelector('meta[name="robots"]')?.content || '');
       if (controller.signal.aborted) return;
-      if (canonical !== 'https://grokarchivehub.com' + path || /noindex|\bnone\b/i.test(robots) ||
+      if (canonical !== 'https://grokarchivehub.com' + path || /(?:^|[\s,])(?:noindex|none)(?=$|[\s,])/i.test(robots) ||
           !doc.querySelector('h1')?.textContent.toUpperCase().includes(id)) {
         result.textContent = 'No exact GAH record confirmed for ' + id + '.';
         return;
