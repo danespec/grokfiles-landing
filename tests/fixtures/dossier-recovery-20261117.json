@@ -140,7 +140,9 @@
       "decision": "promote",
       "prior_decision_reason": "financial exhibit requires reconciliation with already published account analysis; source review contains differing levels of detail",
       "basis": "Owner-approved redaction-safe editorial comparison; unresolved primary-source questions explicitly retained",
-      "sha256": "482bca86e1b17691511c1c23a4d880c8e1bd651633d23745fbefb3685e94d45b"
+      "sha256": "41349e602a87e34b0bd4d62fe7a9f7d8bd62c1fa2d1871c8161b0e434fd95890",
+      "prior_sha256": "482bca86e1b17691511c1c23a4d880c8e1bd651633d23745fbefb3685e94d45b",
+      "revision": "2026-12-15 provisional transfer comparison. Original disposition unchanged."
     },
     {
       "id": "EFTA00088020",
