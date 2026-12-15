@@ -8506,6 +8506,35 @@ function enhanceEditorialAuthorship(html, canonical) {
   return body;
 }
 
+function enableTableNavigation() {
+  const targets = new Set();
+  for (const table of document.querySelectorAll('table')) {
+    for (let el = table; el && el !== document.body; el = el.parentElement) {
+      if (!el.hasAttribute('tabindex')) targets.add(el);
+    }
+  }
+  function update() {
+    for (const el of targets) {
+      if (el.scrollWidth > el.clientWidth && /^(auto|scroll)$/.test(getComputedStyle(el).overflowX)) {
+        if (!el.hasAttribute('tabindex')) {
+          el.tabIndex = 0;
+          el.dataset.gahKeyboardScroll = 'true';
+        }
+      } else if (el.dataset.gahKeyboardScroll) {
+        if (el.tabIndex === 0) el.removeAttribute('tabindex');
+        delete el.dataset.gahKeyboardScroll;
+      }
+    }
+  }
+  update();
+  if (targets.size && window.ResizeObserver) {
+    const observer = new ResizeObserver(update);
+    targets.forEach(el => observer.observe(el));
+  }
+  window.addEventListener('resize', update);
+  document.fonts?.ready.then(update);
+}
+
 function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
   let body = stripCloudflareHelperAssets(html);
   if (body.includes("source-timeline-visual")) {
@@ -9090,6 +9119,17 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
     }
   }
   body = enhanceEditorialAuthorship(body, canonical);
+  if (headingPath === '/book-of-black/methodology') {
+    body = body.replace(/<\/head>/i, `<style>
+      body.bob-page .subscribe input[type=email] { color:#fff8e8!important; background:#141210!important }
+      body.bob-page .subscribe .btn-fill { color:#10100e!important; background:#ebbb69!important }
+      body.bob-page .gah-consent-banner button[data-gah-consent-action],
+      body.bob-page .gah-consent-banner strong { color:#fff8e8!important }
+    </style></head>`);
+  }
+  if (/<table\b/i.test(body) && !body.includes('id="gah-keyboard-scroll"')) {
+    body = body.replace(/<\/body>/i, () => `<style>[data-gah-keyboard-scroll]:focus-visible{outline:3px solid currentColor;outline-offset:-3px}</style><script id="gah-keyboard-scroll">(${enableTableNavigation.toString()})();</script></body>`);
+  }
   return ensureConsentScript(applyAdsensePlacements(body, policy, env), env, policyPath);
 }
 

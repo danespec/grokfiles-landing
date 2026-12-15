@@ -145,3 +145,11 @@ assert.ok(cmpHome.indexOf('pauseAdRequests=1')<cmpHome.indexOf('data-gah-cmp-pub
 assert.equal((cmpHome.match(/data-gah-cmp-publisher-tag/g)||[]).length,1);
 assert.doesNotMatch(cmpHome,/pauseAdRequests=0|<ins[^>]+class="adsbygoogle"/);
 console.log('PASS CMP publisher tag loads with requests paused and approval off');
+
+{
+ const id=reg.entries.find(e=>e.indexable).id;
+ const input=`<html><head><title>Record</title></head><body><main><details><summary>${id}</summary><p>${id}</p></details></main></body></html>`;
+ const result=qualityHtml(input,'https://grokarchivehub.com/videos',reg.entries);
+ assert.ok(result.includes('<summary>'+id+'</summary>'));
+ assert.match(result,/<p><a class="identifier-link"/);
+}

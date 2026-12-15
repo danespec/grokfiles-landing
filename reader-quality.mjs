@@ -22,8 +22,8 @@ function linkIdentifiers(fragment,entries,omitId=""){
  return fragment.replace(/<!--[\s\S]*?-->|<(?:script|style|textarea)\b[^>]*>[\s\S]*?<\/(?:script|style|textarea)>|<[^>]+>|[^<]+/gi,token=>{
   if(token.startsWith('<')){
    if(/^<(script|style|textarea)\b/i.test(token)||token.startsWith('<!--'))return token;
-   if(/^<(a|pre|button|h1)\b/i.test(token)&&!token.endsWith('/>'))depth++;
-   if(/^<\/(a|pre|button|h1)\b/i.test(token))depth=Math.max(0,depth-1);
+   if(/^<(a|pre|button|h1|summary)\b/i.test(token)&&!token.endsWith('/>'))depth++;
+   if(/^<\/(a|pre|button|h1|summary)\b/i.test(token))depth=Math.max(0,depth-1);
    return token;
   }
   token=token.replace(/GAH-SEARCH-GUIDE/g,'Archive search guide').replace(/GAH-HO-079/g,'Financial records').replace(/GAH-COMMUNITY-001 · /g,'');
