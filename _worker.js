@@ -8506,7 +8506,8 @@ function enhanceEditorialAuthorship(html, canonical) {
   return body;
 }
 
-function enableTableNavigation() {
+// Keep the browser script independent of helper functions injected by the Worker bundler.
+const TABLE_NAVIGATION_SCRIPT = `(function enableTableNavigation() {
   const targets = new Set();
   for (const table of document.querySelectorAll('table')) {
     for (let el = table; el && el !== document.body; el = el.parentElement) {
@@ -8533,7 +8534,7 @@ function enableTableNavigation() {
   }
   window.addEventListener('resize', update);
   document.fonts?.ready.then(update);
-}
+})();`;
 
 function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
   let body = stripCloudflareHelperAssets(html);
@@ -9128,7 +9129,7 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
     </style></head>`);
   }
   if (/<table\b/i.test(body) && !body.includes('id="gah-keyboard-scroll"')) {
-    body = body.replace(/<\/body>/i, () => `<style>[data-gah-keyboard-scroll]:focus-visible{outline:3px solid currentColor;outline-offset:-3px}</style><script id="gah-keyboard-scroll">(${enableTableNavigation.toString()})();</script></body>`);
+    body = body.replace(/<\/body>/i, () => `<style>[data-gah-keyboard-scroll]:focus-visible{outline:3px solid currentColor;outline-offset:-3px}</style><script id="gah-keyboard-scroll">${TABLE_NAVIGATION_SCRIPT}</script></body>`);
   }
   return ensureConsentScript(applyAdsensePlacements(body, policy, env), env, policyPath);
 }

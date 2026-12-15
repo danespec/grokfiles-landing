@@ -153,3 +153,18 @@ console.log('PASS CMP publisher tag loads with requests paused and approval off'
  assert.ok(result.includes('<summary>'+id+'</summary>'));
  assert.match(result,/<p><a class="identifier-link"/);
 }
+
+// The delivered browser code must run without any Worker bundler helpers.
+{
+ const {runInNewContext}=await import('node:vm');
+ const page=await worker.fetch(new Request('https://grokarchivehub.com/news/epstein-death-forensic-record-review-november-19-2026'),env);
+ const js=(await page.text()).match(/<script id="gah-keyboard-scroll">([\s\S]*?)<\/script>/)?.[1];
+ assert.ok(js);
+ const table={dataset:{},scrollWidth:510,clientWidth:320,hasAttribute:()=>false,removeAttribute(){delete this.tabIndex}};
+ let resize;
+ runInNewContext(js,{document:{querySelectorAll:()=>[table]},getComputedStyle:()=>({overflowX:'auto'}),window:{addEventListener:(type,fn)=>{if(type==='resize')resize=fn}}});
+ assert.equal(table.tabIndex,0);
+ table.clientWidth=600;
+ resize();
+ assert.equal(table.tabIndex,undefined);
+}
