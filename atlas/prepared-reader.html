@@ -9317,4 +9317,31 @@ story" from "story not yet found" in its unsampled remainder.</p>
       <a href="https://substack.com/@grokarchivehub" target="_blank" rel="me noopener noreferrer">Substack @grokarchivehub</a>
     </div>
 </footer><p class="archive-navigation"><a  href="https://wiki.grokarchivehub.com/">Wiki receipt cards</a> · <a  href="https://grokarchivehub.com/archive/ids">Identifier dossiers</a></p></main><script src="/frontdoor/atlas-v386.js" defer></script>  <script data-cfasync="false" src="/assets/v3-source-links-063.js?v=GAH-PRACTICAL-RESEARCH-20261115"></script>
-</body></html>
+<style>[data-gah-keyboard-scroll]:focus-visible{outline:3px solid currentColor;outline-offset:-3px}</style><script id="gah-keyboard-scroll">(function enableTableNavigation() {
+  const targets = new Set();
+  for (const table of document.querySelectorAll('table')) {
+    for (let el = table; el && el !== document.body; el = el.parentElement) {
+      if (!el.hasAttribute('tabindex')) targets.add(el);
+    }
+  }
+  function update() {
+    for (const el of targets) {
+      if (el.scrollWidth > el.clientWidth && /^(auto|scroll)$/.test(getComputedStyle(el).overflowX)) {
+        if (!el.hasAttribute('tabindex')) {
+          el.tabIndex = 0;
+          el.dataset.gahKeyboardScroll = 'true';
+        }
+      } else if (el.dataset.gahKeyboardScroll) {
+        if (el.tabIndex === 0) el.removeAttribute('tabindex');
+        delete el.dataset.gahKeyboardScroll;
+      }
+    }
+  }
+  update();
+  if (targets.size && window.ResizeObserver) {
+    const observer = new ResizeObserver(update);
+    targets.forEach(el => observer.observe(el));
+  }
+  window.addEventListener('resize', update);
+  document.fonts?.ready.then(update);
+})();</script></body></html>
