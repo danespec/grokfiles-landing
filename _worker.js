@@ -1489,7 +1489,7 @@ const CORE_SITEMAP_ENTRIES = [
   ["https://grokarchivehub.com/news/wyden-paul-morris-epstein-interview-records-december-9-2026", "2026-12-14"],
   ["https://grokarchivehub.com/news/phang-foreign-language-review-status-december-10-2026", "2026-12-13"],
   ["https://grokarchivehub.com/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026", "2026-12-06"],
-  ["https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "2026-12-01"],
+  ["https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026", "2026-12-17"],
   ["https://grokarchivehub.com/news/doe-privacy-act-motion-denied-november-24-2026", "2026-11-25"],
   ["https://grokarchivehub.com/news/norway-mette-marit-epstein-commission-november-23-2026", "2026-11-25"],
   ["https://grokarchivehub.com/news/phang-appeals-expedited-briefing-november-20-2026", "2026-11-23"],
@@ -8830,7 +8830,7 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
   ],
   "/investigations/efta-compliance-tracker": [
     "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
-    "House Passes Epstein Files Transparency Act II, 419\u20134"
+    "Epstein Files Transparency Act II Becomes Law After Congress Overrides Veto"
   ],
   "/investigations/epstein-december-6-7-2007-decision-gap": [
     "/investigations/hold-the-letter",
@@ -8946,11 +8946,11 @@ function enhanceHtmlText(html, requestOrUrl, meta = {}, env = {}) {
   ],
   "/news/epstein-files-2026-campaigns-pre-election-oct29-2026": [
     "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
-    "House Passes Epstein Files Transparency Act II, 419\u20134"
+    "Epstein Files Transparency Act II Becomes Law After Congress Overrides Veto"
   ],
   "/news/epstein-files-transparency-act-ii-discharge-petition-218-november-11-2026": [
     "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026",
-    "House Passes Epstein Files Transparency Act II, 419\u20134"
+    "Epstein Files Transparency Act II Becomes Law After Congress Overrides Veto"
   ],
   "/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": [
     "/investigations/efta-compliance-tracker",

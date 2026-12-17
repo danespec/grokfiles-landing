@@ -1408,8 +1408,8 @@ export const READER_EDITORIAL_METADATA = {
     "description": "The December 1 D.C. Circuit order consolidates three Phang appeals and refers the FBI notes stay motion to the merits panel. No merits ruling."
   },
   "https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": {
-    "title": "House Passes Epstein Files Transparency Act II",
-    "description": "House Roll Call 333 confirms H.R. 185 passed 419–4 on December 1, 2026. Read its proposed enforcement provisions. The bill is not law."
+    "title": "Epstein Files Transparency Act II Becomes Law",
+    "description": "Congress overrode the H.R. 185 veto on December 17. The law expands records access and enforcement; the override itself released no files."
   },
   "https://grokarchivehub.com/news/doe-privacy-act-motion-denied-november-24-2026": {
     "title": "Epstein Victims’ Privacy Act Claim Survives",
