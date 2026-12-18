@@ -1409,7 +1409,7 @@ export const READER_EDITORIAL_METADATA = {
   },
   "https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": {
     "title": "Epstein Files Transparency Act II Becomes Law",
-    "description": "Congress overrode the H.R. 185 veto on December 17. The law expands records access and enforcement; the override itself released no files."
+    "description": "A federal complaint and Rep. Robert Garcia’s request invoke H.R. 185 after the veto override. Neither sets a public release date."
   },
   "https://grokarchivehub.com/news/doe-privacy-act-motion-denied-november-24-2026": {
     "title": "Epstein Victims’ Privacy Act Claim Survives",
