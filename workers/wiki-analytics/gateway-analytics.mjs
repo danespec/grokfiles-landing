@@ -15,7 +15,7 @@ export function attachWikiAnalytics(req,res){
   res.writeHead(200,{'Content-Type':files[name],'Cache-Control':'public,max-age=300','X-Content-Type-Options':'nosniff'});
   res.end(req.method==='HEAD'?'':fs.readFileSync(new URL('./'+name,import.meta.url)));return true;
  }
- if(!/^\/(?:$|catalog\/(?:media-)?finding-aids(?:\/|$)|archive(?:\/|$)|receipts(?:\/|$)|research-index$|research(?:\/|$)|topics(?:\/|$)|pdf-lite(?:\.html)?$)/.test(path))return false;
+ if(!/^\/(?:$|catalog(?:$|\/media$|\/(?:media-)?finding-aids(?:\/|$))|archive(?:\/|$)|receipts(?:\/|$)|research-index$|research(?:\/|$)|topics(?:\/|$)|pdf-lite(?:\.html)?$)/.test(path))return false;
  res.gahPublicAnalytics=body=>{res.setHeader('X-GAH-Analytics-Instrumentation','GAH-ANALYTICS-PARITY-001');if(!res.getHeader('Content-Security-Policy'))res.setHeader('Content-Security-Policy',WIKI_ANALYTICS_CSP);return normalizeAnalyticsHtml(researchPaths(String(body),'https://wiki.grokarchivehub.com'+path),scripts);};
  return false;
 }

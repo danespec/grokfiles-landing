@@ -1,7 +1,7 @@
 import {researchPaths} from '../workers/lib/research-paths.mjs';
 import assert from 'node:assert/strict';
 for(const host of ['grokarchivehub.com','wiki.grokarchivehub.com']){
- const paths=host.startsWith('wiki')?['/research/record','/topics/court','/archive/EFTA00039884','/catalog/finding-aids/group/1','/receipts/test']:['/investigations/bank-records','/news/custody','/dispatches/court','/archive/EFTA00012345','/entities/test','/topics/example','/reels/test','/timelines/test','/atlas/',...Array.from({length:12},(_,i)=>'/guides/epstein-files-data-set-'+(i+1))];
+ const paths=host.startsWith('wiki')?['/catalog','/catalog/media','/research/evidence/example','/research/record','/topics/court','/archive/EFTA00039884','/catalog/finding-aids/group/1','/receipts/test']:['/investigations/bank-records','/news/custody','/dispatches/court','/archive/EFTA00012345','/entities/test','/topics/example','/reels/test','/timelines/test','/atlas/',...Array.from({length:12},(_,i)=>'/guides/epstein-files-data-set-'+(i+1))];
  for(const p of paths){
   const url='https://'+host+p;
   const page='<html><head><title>Test &amp; check</title><link href="'+url+'" rel="canonical"/></head><body><main></main></body></html>';

@@ -15,6 +15,8 @@ for name in ['sendText','sendTextNoEdgeCache']:
 needle="function send(req,res,status,body,type='text/html; charset=utf-8',index='noindex,follow'){"
 policy=change(policy,needle,needle+"\n if(status===200&&type.startsWith('text/html')&&res.gahPublicAnalytics)body=res.gahPublicAnalytics(body);")
 (out/'server.js').write_text(server);(out/'identifier-host-policy.mjs').write_text(policy)
+import subprocess,sys
+subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name('finalize-discovery.py')),str(out/'identifier-host-policy.mjs')],check=True)
 repo=pathlib.Path(__file__).resolve().parents[2];assets=out/'gah-analytics';assets.mkdir(mode=0o700)
 for f in ['analytics.js','consent.js','consent.css']:shutil.copy2(repo/'frontdoor'/f,assets/f)
 shutil.copy2(repo/'workers/lib/analytics-html.mjs',assets/'analytics-html.mjs');shutil.copy2(pathlib.Path(__file__).with_name('gateway-analytics.mjs'),assets/'gateway-analytics.mjs')
