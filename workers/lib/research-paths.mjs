@@ -13,7 +13,7 @@ const topics = [
 ];
 function options(path,isWiki) {
  if(isWiki) {
-  if(!/^\/(?:$|archive(?:\/EFTA\d{8})?$|catalog(?:\/[a-z0-9-]+)*$|(?:topics|receipts|research)\/[a-zA-Z0-9_-]+$|research-index$)/.test(path))return;
+  if(!/^\/(?:$|archive(?:\/EFTA\d{8})?$|catalog(?:\/[a-z0-9-]+)*$|(?:topics|receipts|research)(?:\/[a-zA-Z0-9_-]+)+$|research-index$)/.test(path))return;
   const aids=['/catalog/finding-aids','Document finding aids'], media=['/catalog/media-finding-aids','Media finding aids'], shelf=['/research-index','Wiki research index'];
   return [shelf,...(path.startsWith('/catalog/media')?[media,aids]:[aids,media]),[main+search[0],search[1]]];
  }
