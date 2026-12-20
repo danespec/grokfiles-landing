@@ -18,6 +18,7 @@ policy=change(policy,needle,needle+"\n if(status===200&&type.startsWith('text/ht
 repo=pathlib.Path(__file__).resolve().parents[2];assets=out/'gah-analytics';assets.mkdir(mode=0o700)
 for f in ['analytics.js','consent.js','consent.css']:shutil.copy2(repo/'frontdoor'/f,assets/f)
 shutil.copy2(repo/'workers/lib/analytics-html.mjs',assets/'analytics-html.mjs');shutil.copy2(pathlib.Path(__file__).with_name('gateway-analytics.mjs'),assets/'gateway-analytics.mjs')
+shutil.copy2(repo/'workers/lib/research-paths.mjs',assets/'research-paths.mjs')
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 receipt={f:{'before':sha(source/f),'candidate':sha(out/f)} for f in ['server.js','identifier-host-policy.mjs']}
 (out/'receipt.json').write_text(json.dumps(receipt,indent=2));print(json.dumps(receipt))

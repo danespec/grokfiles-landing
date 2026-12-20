@@ -128,7 +128,7 @@ CONNECTED RECORDS
 
 ## Confirmed chains 30
 Read each entry’s endpoint, qualifications, and verification status. Open an entry to follow its cited records.
-1 Palm Beach investigation → 2008 NPA Confirmed Verification: V
+1 Palm Beach investigation → 2008 NPA Confirmed [ 1 Palm Beach investigation → 2008 NPA Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2011-08-24 ([EFTA00224943](https://grokarchivehub.com/search?q=EFTA00224943)); documented record to Aug 24, 2011 (SDFL office-wide recusal). Historical paragraphs below retain the dates of their original survey.
 
 Span: Mar 2005–Jun 2008; documented record to Aug 24, 2011.
@@ -305,7 +305,7 @@ EFTA00088139 — August 23, 2021 SDNY circulated an excerpt of a law-firm submis
 EFTA00089618 — March 1, 2007 MySpace transmitted subpoena response material to the FBI; subscriber and network identifiers omitted.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-3 SDNY federal case 2019 Confirmed Verification: V-C
+3 SDNY federal case 2019 Confirmed [ 3 SDNY federal case 2019 Confirmed ">Link to this story](# Verification: V-C
 **Current dated stopping point:** 2019-12-19 ([EFTA02731082](https://grokarchivehub.com/archive/EFTA02731082)); associate inquiry open. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2019.
@@ -953,7 +953,7 @@ The July 11, 2019 bank and card-record subpoenas are one investigative step. The
 **Citation-only locators:** EFTA00094834 , EFTA00094863 , EFTA00094867 , EFTA00094876 , EFTA00094883 , EFTA00094953 , EFTA00094959 , EFTA00095048 , EFTA00097167 , EFTA00097169 , EFTA00097178 , EFTA00097184 , EFTA00097211 , [EFTA00097221](https://grokarchivehub.com/search?q=EFTA00097221), [EFTA00097227](https://grokarchivehub.com/search?q=EFTA00097227), EFTA00097241 , EFTA00097253 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-4 MCC detention and death Confirmed Verification: V-C
+4 MCC detention and death Confirmed [ 4 MCC detention and death Confirmed ">Link to this story](# Verification: V-C
 **Current dated stopping point:** Investigation: OIG correspondence 2019-08-21/23 ([EFTA00027247](https://grokarchivehub.com/search?q=EFTA00027247)); latest dated DS1-8 doc 2019-09-24 ([EFTA00035735](https://grokarchivehub.com/search?q=EFTA00035735)). Historical paragraphs below retain the dates of their original survey.
 
 Span: Jul–Aug 2019.
@@ -1329,7 +1329,7 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078028](https://wiki.grokarc
 **Citation-only locators:** EFTA00094826 , EFTA00094878 , EFTA00094924 , EFTA00094927 , EFTA00094938 , EFTA00094957 , EFTA00094971 , EFTA00094984 , EFTA00094988 , EFTA00095050 , EFTA00097207 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-5 Maxwell case Confirmed Verification: V
+5 Maxwell case Confirmed [ 5 Maxwell case Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** Nov 2024 en banc denial (Apr 10, 2025 extension outcome not in slice). Historical paragraphs below retain the dates of their original survey.
 
 Span: grand jury → trial → sentence.
@@ -2142,7 +2142,7 @@ EFTA00091013 : A March 10, 2021 SDNY FOIA tracking snapshot records how several 
 **Citation-only locators:** EFTA00094756 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-6 Rothstein/Edwards Ponzi dispute Confirmed Verification: V
+6 Rothstein/Edwards Ponzi dispute Confirmed [ 6 Rothstein/Edwards Ponzi dispute Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2018-11-27. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2005–Nov 2009 scheme, documented to Jul 2010.
@@ -2203,7 +2203,7 @@ v3.6 (WS-D) extension — Nov 2018 dismissal/settlement close: Nov 26 ([EFTA0101
 [EFTA00084760](https://grokarchivehub.com/search?q=EFTA00084760) — On Dec 4, 2018 Epstein settled the malicious-prosecution suit the victims' attorney had filed against him in Palm Beach County Circuit Court, on the eve of the trial that was to have featured testimony from the women he represented — the trial the atlas carries as scheduled as of Nov 30, 2018 ([EFTA00078949](https://grokarchivehub.com/search?q=EFTA00078949)), not shown held. A press report only (Law360, Dec 5, 2018, headline and two sentences; the full article is not in the text read): settlement terms are not stated, and the identification of the suit rests on the date plus the description matching the carried Nov 30 record.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-7 Giuffre v. Maxwell defamation complaint Confirmed Verification: V
+7 Giuffre v. Maxwell defamation complaint Confirmed [ 7 Giuffre v. Maxwell defamation complaint Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** Complaint filed (open end in HO); DOJ phrase candidates [EFTA00015726](https://grokarchivehub.com/search?q=EFTA00015726)/[EFTA00594193](https://grokarchivehub.com/search?q=EFTA00594193)/[EFTA00594211](https://grokarchivehub.com/search?q=EFTA00594211) NOT sample-confirmed. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jan 2015 statements as alleged → complaint.
@@ -2301,7 +2301,7 @@ Additional source-crew material: [EFTA01017472](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00097394 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-8 Epstein–Bannon contact Confirmed Verification: AV
+8 Epstein–Bannon contact Confirmed [ 8 Epstein–Bannon contact Confirmed ">Link to this story](# Verification: AV
 **Current dated stopping point:** Earliest direct contact: 2017-12-21/22 ([EFTA02604794](https://grokarchivehub.com/search?q=EFTA02604794)); DS11 scheduling: 2018-03-14; HO: 2019-07-06 (HO 21656), open end. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 2017–Jul 2019, all post–White House exit
@@ -2336,7 +2336,7 @@ v3.6 (WS-D) extension — Jul–Aug 2018 mid-span legs: Aug 3, 2018 Epstein→Ba
 v3.6 (WS-E) note — the WS-D findings JSON dropped 8 WS4 appendix legs that its own Story 8 prose cites; all eight verify per-ID against corpus.db (FTS 1 row each, DS9, none already a v3.5 anchor) and are added as JSON anchors here: Jul–Aug 2018 mid-span legs ([EFTA01004178](https://grokarchivehub.com/search?q=EFTA01004178), [EFTA01001217](https://grokarchivehub.com/search?q=EFTA01001217), [EFTA01004184](https://grokarchivehub.com/search?q=EFTA01004184), [EFTA01004690](https://grokarchivehub.com/search?q=EFTA01004690), [EFTA01004691](https://grokarchivehub.com/search?q=EFTA01004691), [EFTA01004711](https://grokarchivehub.com/search?q=EFTA01004711), [EFTA01004713](https://grokarchivehub.com/search?q=EFTA01004713), [EFTA01003863](https://grokarchivehub.com/search?q=EFTA01003863) — see the WS-D extension paragraph above). [EFTA01001217](https://grokarchivehub.com/search?q=EFTA01001217) duplicate status vs the DS11 thread not established.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-9 Epstein–Wolff correspondence Confirmed Verification: V
+9 Epstein–Wolff correspondence Confirmed [ 9 Epstein–Wolff correspondence Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2019-06-13 (HO 16590). Historical paragraphs below retain the dates of their original survey.
 
 Span: May 2016–May 31, 2019.
@@ -2354,7 +2354,7 @@ v3.2 (WS5) extension (minor): [EFTA00625806](https://grokarchivehub.com/search?q
 v3.6 (WS-D) extension — Jan 31, 2019 Epstein→Wolff ([EFTA01028620](https://grokarchivehub.com/search?q=EFTA01028620), FULL — head is the full text): Epstein’s own Jan 2019 claims re Giuffre/Andrew/Trump/Mar-a-Lago — his words, unverified, attribution carried. HEAD scheduling items: [EFTA01007587](https://grokarchivehub.com/search?q=EFTA01007587), [EFTA01007588](https://grokarchivehub.com/search?q=EFTA01007588), [EFTA01007594](https://grokarchivehub.com/search?q=EFTA01007594), [EFTA01009713](https://grokarchivehub.com/search?q=EFTA01009713), [EFTA01014143](https://grokarchivehub.com/search?q=EFTA01014143), [EFTA01014152](https://grokarchivehub.com/search?q=EFTA01014152), [EFTA01040828](https://grokarchivehub.com/search?q=EFTA01040828), [EFTA01040966](https://grokarchivehub.com/search?q=EFTA01040966), [EFTA01041221](https://grokarchivehub.com/search?q=EFTA01041221), [EFTA01042817](https://grokarchivehub.com/search?q=EFTA01042817).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-10 Schwab spring-2019 accounts Confirmed Verification: V
+10 Schwab spring-2019 accounts Confirmed [ 10 Schwab spring-2019 accounts Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2019-10-11 (FinCEN BSAR; bank filing, not a finding). Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr–Oct 2019.
@@ -2388,7 +2388,7 @@ v3.2 (WS1) cross-link, not an anchor: the Jul 31, 2019 $1,000,000 incoming wire 
 v3.6 (WS-D) extension — Account-opening legs: Apr 9, 2019 Kahn — STC Schwab application, RK Treasurer, Epstein President/100% beneficial owner ([EFTA01035922](https://grokarchivehub.com/search?q=EFTA01035922), HEAD — head is the full text); Apr 23–24, 2019 outgoing transfer record ([EFTA01252210](https://grokarchivehub.com/search?q=EFTA01252210), HEAD); Jul 31, 2019 SFI email re SARs ([EFTA00151583](https://grokarchivehub.com/search?q=EFTA00151583), HEAD); Jul 13, 2019 FinCEN BSAR transcript — a SECOND SAR, distinct from the Oct 11, 2019 endpoint SAR ([EFTA00151545](https://wiki.grokarchivehub.com/archive/EFTA00151545), HEAD — filing institution/accounts not established from head). No endpoint move.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-11 FirstBank grand-jury subpoena → production Confirmed Verification: V
+11 FirstBank grand-jury subpoena → production Confirmed [ 11 FirstBank grand-jury subpoena → production Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-06-18 ([EFTA01655040](https://grokarchivehub.com/search?q=EFTA01655040)); afterlife to Jun 2021; prologue Mar 2012 ([EFTA00702348](https://grokarchivehub.com/search?q=EFTA00702348)); no per-account closed dates assertable (OCR-scrambled inventory table). Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 2019–Apr 2020 (prologue Mar 2012; afterlife to Jun 2021).
@@ -2427,7 +2427,7 @@ v3.6 (WS-D) extension — Feb 8, 2019 FirstBank six-additional-accounts request 
 v3.83 merge — Ren-line JSON anchors not cited literally in the v3.6 prose (12 IDs, now cited here): [EFTA01273079](https://grokarchivehub.com/search?q=EFTA01273079), [EFTA01273082](https://grokarchivehub.com/search?q=EFTA01273082), [EFTA01273089](https://grokarchivehub.com/search?q=EFTA01273089), [EFTA01273102](https://grokarchivehub.com/search?q=EFTA01273102), [EFTA01273118](https://grokarchivehub.com/search?q=EFTA01273118), [EFTA01273122](https://grokarchivehub.com/search?q=EFTA01273122), [EFTA01273131](https://grokarchivehub.com/search?q=EFTA01273131), [EFTA01273138](https://grokarchivehub.com/search?q=EFTA01273138), [EFTA01273139](https://grokarchivehub.com/search?q=EFTA01273139), [EFTA01273143](https://grokarchivehub.com/search?q=EFTA01273143), [EFTA01273149](https://grokarchivehub.com/search?q=EFTA01273149), [EFTA01273181](https://grokarchivehub.com/search?q=EFTA01273181) See changelog §15.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-12 Barak–Putin–Qatar/Carbyne Confirmed Verification: AV
+12 Barak–Putin–Qatar/Carbyne Confirmed [ 12 Barak–Putin–Qatar/Carbyne Confirmed ">Link to this story](# Verification: AV
 **Current dated stopping point:** In-slice: 2015-04-23 (10241); DOJ endpoint: 2019-02-19 ([EFTA01030291](https://grokarchivehub.com/search?q=EFTA01030291)/[EFTA01030113](https://grokarchivehub.com/search?q=EFTA01030113)/[EFTA01029469](https://grokarchivehub.com/search?q=EFTA01029469)). Historical paragraphs below retain the dates of their original survey.
 
 Span: May 2013–Feb 2019 (mailbox portion to Mar 2016;
@@ -2456,7 +2456,7 @@ v3.3 (WS3) extension — the "Barok" two-guards fact gains a dated flight-log co
 v3.6 (WS-D) extension — Carbyne warrants exchange, Feb 14–19, 2019: Feb 14 ([EFTA01029469](https://grokarchivehub.com/search?q=EFTA01029469)) Epstein to Junkermann on letting Barak handle the warrants; Feb 18 ([EFTA01030113](https://grokarchivehub.com/search?q=EFTA01030113)) and Feb 19 ([EFTA01030291](https://grokarchivehub.com/search?q=EFTA01030291)) on giving up warrants. Endpoint moves Feb 4 → Feb 19, 2019. Mid-span: Jun 11, 2018 Barak→Junkermann on the Carbyne B-round ([EFTA01013264](https://grokarchivehub.com/search?q=EFTA01013264)) and Jan 24, 2018 board-report forward ([EFTA01013926](https://grokarchivehub.com/search?q=EFTA01013926)). Further Feb 18–19 items at HEAD ([EFTA01030134](https://grokarchivehub.com/search?q=EFTA01030134), [EFTA01030281](https://grokarchivehub.com/search?q=EFTA01030281), [EFTA01030313](https://grokarchivehub.com/search?q=EFTA01030313)). No completed contract or delivered 2022 Games work documented. Also: Reporty/Carbyne investment text filed as [EFTA00261758](https://grokarchivehub.com/search?q=EFTA00261758) (SNIPPET; duplicates [EFTA00261828](https://grokarchivehub.com/search?q=EFTA00261828), [EFTA00261990](https://grokarchivehub.com/search?q=EFTA00261990) carry the same text).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-13 St. Thomas trip / "Ronen Cohen" Confirmed Verification: AV
+13 St. Thomas trip / "Ronen Cohen" Confirmed [ 13 St. Thomas trip / "Ronen Cohen" Confirmed ">Link to this story](# Verification: AV
 **Current dated stopping point:** In-slice: 2015-02-02 (14998); trip completion rests on DOJ [EFTA00356456](https://grokarchivehub.com/archive/EFTA00356456). Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 2014–Feb 2015.
@@ -2516,7 +2516,7 @@ v3.6 (WS-D) correction 10 — "Ronen Cohen" UNPROVEN stands, with nuance: "Ronen
 [EFTA00080458](https://wiki.grokarchivehub.com/archive/EFTA00080458) — Victim/witness-related investigative or litigation material. The public atlas retains this reference while omitting personal accounts, identities and identifying circumstances. Statements and allegations in the source are not findings; proposed interviews or testimony do not establish completed participation. Reading and evidentiary limits remain as reported by the source crew.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-14 Renova / Hungary + CIFC board Confirmed Verification: V
+14 Renova / Hungary + CIFC board Confirmed [ 14 Renova / Hungary + CIFC board Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2018-04-07 ([EFTA00841830](https://grokarchivehub.com/search?q=EFTA00841830)/[EFTA00842063](https://grokarchivehub.com/search?q=EFTA00842063)); no signed Hungary agreement in-slice. Historical paragraphs below retain the dates of their original survey.
 
 Span: Mar 2013–Mar 2016.
@@ -2532,7 +2532,7 @@ Links: 12, 15.
 v3.6 (WS-D) extension — Oct 23, 2014 Renova letter ([EFTA01139359](https://grokarchivehub.com/search?q=EFTA01139359), HEAD — head is the full text): Barak to Epstein on the letter sent to Viktor’s people. Apr 7, 2018 ([EFTA00841830](https://grokarchivehub.com/search?q=EFTA00841830), [EFTA00842063](https://grokarchivehub.com/search?q=EFTA00842063), HEAD): Epstein→Barak on Vekselberg’s designation for operating in the energy sector of the Russian Federation economy; Barak replies “Let’s discuss it when we meet next time.” Span extends Mar 2016 → Apr 7, 2018. The Apr 6, 2018 OFAC-designation context is to be verified from the document, not assumed. Thin Feb 5, 2018 item at HEAD ([EFTA00893776](https://grokarchivehub.com/search?q=EFTA00893776)).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-15 Kazakhstan / IIAC Confirmed Verification: V
+15 Kazakhstan / IIAC Confirmed [ 15 Kazakhstan / IIAC Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2016-03-18 (2485). Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 2014–Mar 2016.
@@ -2548,7 +2548,7 @@ Mar 18, 2016 (2485).
 Links: 14.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-16 Guardicore via TrueSec Confirmed Verification: V
+16 Guardicore via TrueSec Confirmed [ 16 Guardicore via TrueSec Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2016-04-27 in-body (2879). Historical paragraphs below retain the dates of their original survey.
 
 Span: Sep 2013–Apr 2016.
@@ -2564,7 +2564,7 @@ Links: 12 (same investment orbit).
 v3.6 (WS-D) extension — Sep 30, 2015 Barak→Epstein re Guardicore ([EFTA00844824](https://grokarchivehub.com/search?q=EFTA00844824), HEAD): “I’ve talked of two companies. It happened that he’d raised the third one Guardicore, he knows the company, the CEO and of my involvement. Let’s see.”
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-17 Temko book project Confirmed Verification: V
+17 Temko book project Confirmed [ 17 Temko book project Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2016-03-20/21 (30117/3196). Historical paragraphs below retain the dates of their original survey.
 
 Span: Oct 2014–Mar 2016.
@@ -2581,7 +2581,7 @@ Links: none.
 v3.6 (WS-D) extension — May 15, 2010 chapter deliveries ([EFTA00759245](https://grokarchivehub.com/search?q=EFTA00759245), [EFTA00759246](https://grokarchivehub.com/search?q=EFTA00759246), [EFTA00759247](https://grokarchivehub.com/search?q=EFTA00759247), [EFTA00759248](https://grokarchivehub.com/search?q=EFTA00759248), FULL): Wegg-Prosser forwards Temko’s files — “first three”, “next three”, “7-9”, “10-12” (pmintroA, pmch1A–pmch12A filenames). A 12-chapter draft existed in 2010; attachment contents NOT in the DS9 text layer. See correction 7 — endpoint now reads “Ch. 12 (2016 revision) awaited”.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-18 Epstein–Barak paid arrangement (negotiation/claim only) Confirmed Verification: V
+18 Epstein–Barak paid arrangement (negotiation/claim only) Confirmed [ 18 Epstein–Barak paid arrangement (negotiation/claim only) Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2013-12-20. Historical paragraphs below retain the dates of their original survey.
 
 Span: Nov–Dec 2013.
@@ -2595,7 +2595,7 @@ explicitly forbids quoting "$5M paid"; the
 Links: 12 (same relationship, distinct arc).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-19 Barak–Epstein–Chomsky Cambridge meeting Confirmed Verification: V
+19 Barak–Epstein–Chomsky Cambridge meeting Confirmed [ 19 Barak–Epstein–Chomsky Cambridge meeting Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2015-09-27 photo reply (9406) closing it; meeting content not speculated on. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jun–Sep 2015.
@@ -2612,7 +2612,7 @@ Links: none.
 v3.6 (WS-D) extension — Chomsky’s “To whom it may concern” letter ([EFTA00804504](https://grokarchivehub.com/search?q=EFTA00804504), FULL): met Epstein “half a dozen years ago”, “regular contact since”, “highly reliable source” on finance, “highly valued friend”; Barak/Taba Jan 2001 discussion; Epstein-arranged meetings with scientists. Undated in the text layer — no date asserted. Association only.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-20 Reporty investment arc Confirmed Verification: V
+20 Reporty investment arc Confirmed [ 20 Reporty investment arc Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2016-02-22 (28568). Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 2014–Feb 2016.
@@ -2643,7 +2643,7 @@ v3.3 (WS2) extension — minor leg: the Reporty Homeland Security Ltd Business P
 v3.6 (WS-D) extension — Dec 2014 legs (HEAD unless noted): Dec 3 Barak→Yoel/Indyke/Udi on an EB investment in Reporty ([EFTA01001753](https://grokarchivehub.com/search?q=EFTA01001753)); Dec 3 Barak↔Epstein “Let’s move before someone else clever enough will grab them” / “agreed” ([EFTA01001714](https://grokarchivehub.com/search?q=EFTA01001714), [EFTA01001722](https://grokarchivehub.com/search?q=EFTA01001722), [EFTA01001734](https://grokarchivehub.com/search?q=EFTA01001734)); Dec 4 Epstein forwards Reporty materials to Junkermann ([EFTA01002879](https://grokarchivehub.com/search?q=EFTA01002879)); Dec 10 Indyke ([EFTA01002368](https://grokarchivehub.com/search?q=EFTA01002368)); Dec 18 Epstein→Barak on the Reporty CEO meeting ([EFTA01003380](https://grokarchivehub.com/search?q=EFTA01003380), FULL); Dec 26 Barak↔Epstein on the 1st-year forecast ([EFTA01003212](https://grokarchivehub.com/search?q=EFTA01003212)). Extension past Feb 2016: “REPORTY MONTHLY REPORT 12/2016” ([EFTA00614842](https://grokarchivehub.com/search?q=EFTA00614842), HEAD) — operating into late 2016; convertible bridge financing up to $3.5M, closing by Oct 1, 2017, effective date/payer blank, Epstein participation NOT established ([EFTA00583693](https://grokarchivehub.com/search?q=EFTA00583693), HEAD).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-21 Birthday book Confirmed Verification: AV
+21 Birthday book Confirmed [ 21 Birthday book Confirmed ">Link to this story](# Verification: AV
 **Current dated stopping point:** 2016-01-21. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2002 → Jan 2016.
@@ -2666,7 +2666,7 @@ v3.6 (WS-D) extension — No new JSON anchors in this pass: the five DS9 legs ([
 v3.6 (WS-C) extension — Story 21 afterlife, 2025 (endpoint UNCHANGED: Jan 21, 2016; span extends to Sep 9, 2025). Aug 26, 2025 — FBI internal email, 'FOIAs 1678456, 1676982, and 1676958 — Epstein, Jeffrey — Birthday Book Requests' ([EFTA00172112](https://wiki.grokarchivehub.com/archive/EFTA00172112), DS9, 1 p., read in full): 'We have received several requests on the subject of Jeffrey Epstein's "birthday book" that was said to be compiled by Ghislaine Maxwell for his 50th birthday celebration. Upon reviewing the files on Epstein, 50D-NY-3027571 and 90A-NY-3151227, we were unable to locate the book or birthday letters. We need to confirm whether the FBI has a copy of the birthday book/cards and whether it's within the investigative file.' The attached request letters (Aaron Brager, Reliable Resources, NBC) are not in the text layer. The 'unable to locate' finding is scoped to the files reviewed — it is not a finding that the FBI has no copy. Aug 26, 2025 — FBI Daily News Briefing ([EFTA00163570](https://wiki.grokarchivehub.com/archive/EFTA00163570), DS9, read in full): press summary (USA Today, Aug 25) that the House Oversight Committee subpoenaed Epstein's estate for the birthday book (alleged Trump note), with a September 8 deadline; the subpoena itself is not in DS9 as read. Sep 9, 2025 — FBI Daily News Briefings ([EFTA00163786](https://wiki.grokarchivehub.com/archive/EFTA00163786), read in full; [EFTA00163802](https://grokarchivehub.com/search?q=EFTA00163802), targeted read of the birthday-book item): press summaries (Wall Street Journal, Sep 8) that lawyers for Epstein's estate turned over 'a professionally bound birthday book from Epstein's 50th birthday to the House Oversight Committee', including a letter bearing President Donald Trump's signature, which he denies, alongside messages from figures such as former President Bill Clinton and Leon Black, with Maxwell's prologue and closing note — and (Sep 9) that the White House would support a handwriting expert examining the signature. The turnover is press-reported, not documented by a turnover receipt in DS9 as read, and the authenticity dispute is carried as the parties' and press's statements only. Placement: Story 21 extension, not a distinct arc — the subject is the same object, and the 2025 material has no standalone arc of its own in the documents read (no subpoena text, no turnover receipt, no FOIA release).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-22 Barak May 2017 NY stay Confirmed Verification: V
+22 Barak May 2017 NY stay Confirmed [ 22 Barak May 2017 NY stay Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2017-06-12 ([EFTA02215022](https://grokarchivehub.com/search?q=EFTA02215022)). Historical paragraphs below retain the dates of their original survey.
 
 Span: May–Jun 2017 (v1's "May 2017" extended: slice span
@@ -2686,7 +2686,7 @@ Links: 13.
 v3.83 merge — Ren-line JSON anchors not cited literally in the entry prose above (2 IDs, now cited here): [EFTA02213688](https://wiki.grokarchivehub.com/archive/EFTA02213688), [EFTA02214791](https://wiki.grokarchivehub.com/archive/EFTA02214791) See changelog §15.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-23 LSJ island visit, Jan 16, 2018 Confirmed Verification: AV
+23 LSJ island visit, Jan 16, 2018 Confirmed [ 23 LSJ island visit, Jan 16, 2018 Confirmed ">Link to this story](# Verification: AV
 **Current dated stopping point:** 2018-01-16; Mar 2018 follow-on leg ([EFTA02239762](https://grokarchivehub.com/search?q=EFTA02239762)). Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 2017–Jan 2018.
@@ -2705,7 +2705,7 @@ Links: none.
 v3.83 merge — Ren-line JSON anchors not cited literally in the entry prose above (1 IDs, now cited here): [EFTA02234539](https://grokarchivehub.com/search?q=EFTA02234539) See changelog §15.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-24 U.S. v. Noel & Thomas — the MCC guards prosecution, 19 Cr. 830 Confirmed Verification: V
+24 U.S. v. Noel & Thomas — the MCC guards prosecution, 19 Cr. 830 Confirmed [ 24 U.S. v. Noel & Thomas — the MCC guards prosecution, 19 Cr. 830 Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2022-01-03 nolle prosequi. Historical paragraphs below retain the dates of their original survey.
 
 Span: Aug 14, 2019–Jan 3, 2022.
@@ -2864,7 +2864,7 @@ EFTA00094815 : The government’s December 31, 2019 discovery letter in the MCC 
 **Citation-only locators:** EFTA00094932 , EFTA00094944 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-25 DOJ Office of Professional Responsibility investigation of the 2008 NPA Confirmed Verification: V
+25 DOJ Office of Professional Responsibility investigation of the 2008 NPA Confirmed [ 25 DOJ Office of Professional Responsibility investigation of the 2008 NPA Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2020-11 Executive Summary. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 2010–Nov 2020.
@@ -2946,7 +2946,7 @@ Additional source-crew material: [EFTA00077309](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00091430 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-26 Hyperion Air sells the S-76C++ helicopter N722JE for $1.8M Confirmed Verification: V
+26 Hyperion Air sells the S-76C++ helicopter N722JE for $1.8M Confirmed [ 26 Hyperion Air sells the S-76C++ helicopter N722JE for $1.8M Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-10-11 production completed. Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr–Oct 2021.
@@ -3014,7 +3014,7 @@ v3.6 (WS-D) extension — Jan–Feb 2019 acquisition prologue: Jan 29 ([EFTA0102
 EFTA00097261 : An October 15, 2019 call memorandum records a prospective buyer’s concern about forfeiture in connection with a possible helicopter purchase. The acquisition timing stated by the buyer’s side remains attributed to that side. This call documents negotiations and records no completed transaction.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-27 The Interlochen subpoenas: tuition inquiry → student-records subpoena → trial prep Confirmed Verification: V
+27 The Interlochen subpoenas: tuition inquiry → student-records subpoena → trial prep Confirmed [ 27 The Interlochen subpoenas: tuition inquiry → student-records subpoena → trial prep Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-10-22 trial prep. Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 2020–Oct 2021.
@@ -3084,7 +3084,7 @@ EFTA00090261 — 1993–1997 Interlochen correspondence carried as a government 
 **Citation-only locators:** EFTA00092436 , EFTA00092440 , EFTA00092633 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-28 Radar Online / National Enquirer FOIA pursuit → case closed Confirmed Verification: V
+28 Radar Online / National Enquirer FOIA pursuit → case closed Confirmed [ 28 Radar Online / National Enquirer FOIA pursuit → case closed Confirmed ">Link to this story](# Verification: V
 **Current dated stopping point:** 2024-06-25 case closed. Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr 20, 2017–Jun 25, 2024.
@@ -3121,7 +3121,7 @@ v3.6 (WS-D) extension — May 27, 2017 filing notices ([EFTA01044871](https://gr
 **Restored in v3.84 (WS-A)** — live-line DS8 prose missing from the v3.83 merge, restored verbatim from the live v3.82 line:
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-29 Daily Mirror query re Epstein and Barak's written response Confirmed Verification: V-WS2
+29 Daily Mirror query re Epstein and Barak's written response Confirmed [ 29 Daily Mirror query re Epstein and Barak's written response Confirmed ">Link to this story](# Verification: V-WS2
 **Current dated stopping point:** 2015-01-05. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jan 4–5, 2015.
@@ -3164,7 +3164,7 @@ body-read in full. New to the atlas, anchored in already-indexed content
 (surfaced because this pass swept terms the v2.1 slice did not).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-30 Barak–SAIL (Shanghai Alliance Investment Ltd.) collaboration Confirmed Verification: V-WS2; v3.3 WS2: MOU versions parsed in full; v3.4 WS2: signed MOU recovered (main 9899) + remaining versions parsed
+30 Barak–SAIL (Shanghai Alliance Investment Ltd.) collaboration Confirmed [ 30 Barak–SAIL (Shanghai Alliance Investment Ltd.) collaboration Confirmed ">Link to this story](# Verification: V-WS2; v3.3 WS2: MOU versions parsed in full; v3.4 WS2: signed MOU recovered (main 9899) + remaining versions parsed
 **Current dated stopping point:** 2016-03-13 (main 2613); last SAIL row in main. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jan 23, 2015 – Mar 13, 2016.
@@ -3202,7 +3202,7 @@ v3.4 (WS2) extension — SAIL attachment parse completed; signature finding REVE
 v3.5 (WS2) extension — May–Jun 2015 MOU chain completed; Oct 15 tracked changes extracted; two recoveries closed as unrecoverable; countersignature re-checked (endpoint and tier unchanged — confirmed; the arc still ends Mar 13, 2016 in active dispute over the Side Letter and Advisory Services Agreement, not with a signed deal). **May–Jun 2015 chain:** main 12663 (May 25, 2015, Goldwasser→Barasch/Knaani): "I went over the MOU again and I have some short comments. Please review and call me afterwards. Ehud is meeting with the chairman of SAIL on Friday and I would like to finish this over the next couple of days." Main 13075 (May 27, 2015, Goldwasser→Barak cc Barasch/Knaani): attaches the v12 MOU ("Benad_Barak_Sail MOU (GKH clean 26_5_2015)(2)*GKH-LAW*#5997335v12.DOC"), "agreed upon with Eli Barasch from GKH and Udi Knaani", flagging "a number of issues including the $4M 'management fee' that may be a bit too steep. You may want to run it through Robert Kuhn as well." Main 12954 (May 29, 2015, Robert Lawrence Kuhn→Goldwasser cc Barak): Kuhn's advice — discuss principles first in this order: (1) strategic principles of how business will be done, (2) business model and compensation principles, (3) specific numbers in compensation (yearly and carried interests), (4) MOU; do not send an MOU that may not be aligned ("it would make it more awkward to change and craft to circumstances"); "I'd be surprised if there was complete agreement on 1,2,3"; Kuhn offers to facilitate in Shanghai around Jun 30 / Jul 1 with Dr. Jiang. Inside it, Goldwasser's May 28 email to Kuhn: "At SAIL's request we have prepared an MOU along the lines discussed. What we have not discussed with them are the exact numbers: 1. It was agreed that the management fee will be according to budget but we did not discuss a specific number 2. We discussed that we will receive an upside in future JV's and/or investments but did not discuss a specific number." — corroborating main 12855's statement that the numbers had not been discussed with SAIL; the attribution of the May 26–Jun 1 renegotiation (v12 → v17/v19: $300M dropped, annual fee = annual budget) to SAIL vs the Founders' side remains NOT established from these files alone. Main 12933 (Jun 1, 2015, Goldwasser→Barak): attaches the v17 MOU + Budget_EBG_v3.xlsx ahead of their meeting the next day. Main 12957 (Jun 3, 2015, Goldwasser→Barak): attaches the v19 MOU (clean) + Budget_EBG_v3.xlsx and asks Barak to send them to Jiang, offering a Goldwasser Shanghai visit to analyse companies and continue negotiations. Main 13010 (Jun 3, 2015, Barak→Jiang Mianheng cc Goldwasser): forwards the MOU draft and Budget proposal as promised, proposing the Goldwasser visit. Main 12922 (Jun 3–4, 2015, Jiang Mianheng→Barak): "We will revert to you when my colleagues complete the review of the MOU. We will also keep you informed the timing of Professor Goldwasser's next visit to us soon." — SAIL's receipt, review pending. **Dec 2015 target portfolios:** main 4844 (Dec 10, 2015, read in full this pass) adds to the term dispute already in the atlas: Jiang's Dec 10 reply asks for "the current status of the study and communication with these portfolios? Including SightDx, Rapid Medical and Biondvax… These may be the first collection of the target portfolios in the near future, according to our understanding…." — SAIL itself naming the three as the first target-portfolio collection; Jiang's Nov 30 letter (inside the same chain) says the draft Agreement's subject "will be the New Fund, which is expected to be set up in the next few months", that SAIL and its portfolio companies "may not to be limited to the Exclusivity Terms", and that Dr. Qu "has managed to figure out the method of sending the advancement" for EBG's initial operating expenses. **Oct 15 tracked changes (Task 7):** the revision docx (mou_20151015_revision.docx) carries 30 insertions and 14 deletions across 6 paragraphs, all by author '作者' (anonymous), timestamps Oct 15, 2015, 10:05–14:12 as stored (timezone not recorded in the file). Substantive changes: deletion of SAIL Group definition clause (v) — "any other company in which SAIL Group has a direct and or indirect interest and with respect to which SAIL Group asks EBG to assist" — replaced by "Other situation will be discussed further in the Definitive Agreement" (matching Jiang's Oct 15 email point 1); insertion of the foreign-shareholder fallback — "In case that foreign citizens are not allowed to be the individual shareholders in such Portfolio JV, due to the specific regulations or laws in China, then EBG will be entitled to receive the corresponding equity interests" (matching Jiang's point 2); the remainder is mechanical "SAIL" → "SAIL Group" substitution plus section-reference fixes. Verified: the revision docx with all tracked changes accepted is paragraph-identical to the clean docx (0 paragraph diffs, same character count) — the clean is the revision with changes accepted. **Recoveries closed (Tasks 4, 5):** the Sight Dx/Biondvax presentation files are not recoverable from the Gmail01–04 zips (main 6633's message, Gmail02/Inbox!4 1 (303).html, has no _files directory; the sibling Dec 24–27 thread messages carry only the Key Issues List docx; no sight/biond/parasight attachment filename exists in any Gmail01–04 listing; no Dec 14, 2015 Goldwasser row exists in the main DB). The Dec 14 email text survives in six filings (main 6633 + main 6237/6365/6494/6547/6596) and Goldwasser's summaries stand as read in v3.4. Main 7449's GKH-marked v21 file (#5997335v21) is absent from all 15 Gmail zip listings (Gmail05–15 listings fetched this pass). **Countersignature (Task 6):** still NOT established — see changelog §2 for the search record.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-31 Barak at SPIEF 2015 (St. Petersburg International Economic Forum) Confirmed Verification: V-WS2; v3.3 WS3: Apr 22 meeting + Beliakov record verified
+31 Barak at SPIEF 2015 (St. Petersburg International Economic Forum) Confirmed [ 31 Barak at SPIEF 2015 (St. Petersburg International Economic Forum) Confirmed ">Link to this story](# Verification: V-WS2; v3.3 WS3: Apr 22 meeting + Beliakov record verified
 **Current dated stopping point:** 2015-07-31 (main 8321, Barak forward of the Jun 25 thank-you). Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr 22 – Jul 31, 2015.
@@ -3248,7 +3248,7 @@ v3.6 (WS-D) extension — New leg: Jun 30, 2015 Thiel pitch ([EFTA00632147](http
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 ## Probable chains 55
-2 Declared NPA breach, June 12, 2009 Probable Verification: DG
+2 Declared NPA breach, June 12, 2009 Probable [ 2 Declared NPA breach, June 12, 2009 Probable ">Link to this story](# Verification: DG
 **Current dated stopping point:** 2009-06-12 ([EFTA00230786](https://grokarchivehub.com/search?q=EFTA00230786)); documented record to Dec 17, 2018 ([EFTA01013285](https://grokarchivehub.com/search?q=EFTA01013285)); the 2010–2011 investigation is now P46. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2009–2019.
@@ -3292,7 +3292,7 @@ v3.6 (WS-D) extension — Compiled breach-correspondence file ([EFTA01089193](ht
 v3.6 (WS-C) extension — Dec 2018 NPA-defense/PR thread (endpoint UNCHANGED: Jun 12, 2009; documented record extends Sep 26, 2011 → Dec 17, 2018). Dec 4, 2018 — Larry Summers to Epstein: 'Could you do yourself and friends a favor and instruct Dershowitz not to speak to press at all.' Epstein: 'ive done it, alas he is a dope' ([EFTA01014494](https://grokarchivehub.com/search?q=EFTA01014494)) / 'he says he responds when it directly about him. UGH' ([EFTA01014476](https://grokarchivehub.com/search?q=EFTA01014476); also a WS4-proposed P12 leg — shared). The thread's opening move: silencing Dershowitz's press comments while a defense op-ed was being prepared. Dec 13–15, 2018 — Epstein asks Ken Starr to 'take a stab at the article for the law journal'; Starr sends a draft op-ed ('Sweetheart deal!' — the critique of the NPA resolution 'is profoundly misplaced'), Cc Dershowitz ([EFTA01013496](https://grokarchivehub.com/search?q=EFTA01013496), DS9, read in full). Epstein circulates it to Joi Ito (Dec 15): 'op ed signed by either ken starr, or ken dershowitz and other defense lawyeres. . thoughts is it worth it?' Ito: 'Hmm. This is well written and I think would be positive for you. Was this written by one of them or something your team wrote? Would the really sign this?' / 'most likely be net positive.' ([EFTA01013458](https://grokarchivehub.com/search?q=EFTA01013458) / [EFTA01013500](https://grokarchivehub.com/search?q=EFTA01013500) — two filings of one exchange, head+tail depth; middles repeat the draft read in full in [EFTA01013496](https://grokarchivehub.com/search?q=EFTA01013496).) Dec 17, 2018 — Epstein sends a REVISED draft to Starr, Dershowitz, Weinberg, Hiltzik, Sanchez, then to Michael Wolff; Wolff: 'Strong.' / 'Where do you think this will be placed?' Epstein: 'wash post' ([EFTA01013285](https://grokarchivehub.com/search?q=EFTA01013285) / [EFTA01013303](https://grokarchivehub.com/search?q=EFTA01013303) — two filings of one circulation, read in full). The Dec 17 revision differs materially from the Dec 15 draft: 'some of the women he paid were under the age of 18' (Dec 15: 'some of the women had misrepresented themselves as over the age of 18'); adds 'and who has never acted as an informant' and that the declination 'was reviewed and approved at the highest levels of the U.S. Department of Justice, across multiple administrations.' The draft's claims are advocacy, not findings, and publication of the op-ed is NOT established in any document read. Cross-links: P1 (CVRA pressure is the context), Story 25 (OPR — no OPR mention in this thread, so no Story 25 placement).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P1 CVRA suit, Jane Doe 1 & 2 v. United States Probable Verification: V
+P1 CVRA suit, Jane Doe 1 & 2 v. United States Probable [ P1 CVRA suit, Jane Doe 1 & 2 v. United States Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-04-15 ([EFTA00074599](https://grokarchivehub.com/search?q=EFTA00074599), In re Wild en banc). Historical paragraphs below retain the dates of their original survey.
 
 Span: 2008–2021. Anchors: [EFTA00184224](https://grokarchivehub.com/search?q=EFTA00184224) (982 pp Feb 2016
@@ -3410,7 +3410,7 @@ Additional source-crew material: [EFTA00600054](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00091238 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P2 Florida supervision Probable Verification: V
+P2 Florida supervision Probable [ P2 Florida supervision Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** Open at 2010. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2008/09–2010. Anchors: [EFTA00181807](https://grokarchivehub.com/search?q=EFTA00181807) (537 pp FDOC
@@ -3443,7 +3443,7 @@ v3.11 extension (ordered DS8 continuation). [EFTA00014026](https://grokarchivehu
 v3.6 (WS-D) extension — SORA appeal brief, 43 pp. ([EFTA01074989](https://grokarchivehub.com/search?q=EFTA01074989), HEAD — date not established from head); sex-offender registration-form attachment ([EFTA01082119](https://grokarchivehub.com/search?q=EFTA01082119), HEAD — identifiers not reproduced).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P3 Civil litigation & settlements (multi-thread) Probable Verification: V-C
+P3 Civil litigation & settlements (multi-thread) Probable [ P3 Civil litigation & settlements (multi-thread) Probable ">Link to this story](# Verification: V-C
 **Current dated stopping point:** No single endpoint; HO motion dated 2010-06-28, NOT a proved settlement. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2008–2019. Anchors: [EFTA00230786](https://grokarchivehub.com/search?q=EFTA00230786),
@@ -3605,7 +3605,7 @@ EFTA00090476 — July 8, 2021 civil counsel renewed a request for government doc
 **Citation-only locators:** EFTA00091297 , EFTA00091656 , EFTA00091897 , EFTA00092308 , EFTA00092337 , EFTA00093641 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P4 Apollo / Leon Black: Dechert review → Senate Finance inquiry Probable Verification: V
+P4 Apollo / Leon Black: Dechert review → Senate Finance inquiry Probable [ P4 Apollo / Leon Black: Dechert review → Senate Finance inquiry Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2023-07-24 ([EFTA02731023](https://grokarchivehub.com/archive/EFTA02731023)); association only, no wrongdoing finding. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2022–2023. Anchors: [EFTA02730996](https://grokarchivehub.com/archive/EFTA02730996), [EFTA02731018](https://grokarchivehub.com/search?q=EFTA02731018),
@@ -3627,7 +3627,7 @@ v3.6 (WS-D) extension — Feb 24, 2021 prologue leg ([EFTA00077262](https://wiki
 [EFTA00079370](https://grokarchivehub.com/search?q=EFTA00079370) — Victim/witness-related investigative or litigation material. The public atlas retains this reference while omitting personal accounts, identities and identifying circumstances. Statements and allegations in the source are not findings; proposed interviews or testimony do not establish completed participation. Reading and evidentiary limits remain as reported by the source crew.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P5 Miami Division Australia/Sydney lead Probable Verification: AV
+P5 Miami Division Australia/Sydney lead Probable [ P5 Miami Division Australia/Sydney lead Probable ">Link to this story](# Verification: AV
 **Current dated stopping point:** 2018-12-04 ([EFTA01248914](https://grokarchivehub.com/search?q=EFTA01248914)); interview conducted 2011-03-17. Historical paragraphs below retain the dates of their original survey.
 
 Span: Mar 2011. Anchors: [EFTA00005707](https://grokarchivehub.com/search?q=EFTA00005707), [EFTA00005711](https://grokarchivehub.com/search?q=EFTA00005711),
@@ -3650,7 +3650,7 @@ Additional source-crew material: [EFTA00005714](https://grokarchivehub.com/searc
 Correction / clarification ([EFTA00086713](https://grokarchivehub.com/search?q=EFTA00086713), already cited): the interview was March 17, 2011. The March 18 residence visit was a property handover, not a second interview. Historical references to that visit as an interview are corrected by this note. The interviewee remains unnamed.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P6 2016 election watch (Khan/InsightsPod) Probable Verification: V
+P6 2016 election watch (Khan/InsightsPod) Probable [ P6 2016 election watch (Khan/InsightsPod) Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2016-11-07. Historical paragraphs below retain the dates of their original survey.
 
 Span: Oct–Nov 4, 2016. Anchors: HO 20598; plus HO 20597,
@@ -3667,7 +3667,7 @@ v3.2 (WS5) extension — DOJ-overlapping HO legs: HO 22566 (Sep 27, 2016): Khan 
 v3.6 (WS-D) extension — Two further filings of the InsightsPod thread: Nov 4, 2016 ([EFTA00812815](https://grokarchivehub.com/search?q=EFTA00812815) — 3M tweets processed that week) and Nov 7, 2016 ([EFTA01062618](https://grokarchivehub.com/search?q=EFTA01062618) — “Clinton has recovered”; 52% Electoral College chance for Trump per the Nov 4 data). Endpoint moves Nov 4 → Nov 7, 2016, the day before the election. Further thread filings at HEAD: [EFTA00638673](https://grokarchivehub.com/search?q=EFTA00638673), [EFTA00638684](https://grokarchivehub.com/search?q=EFTA00638684), [EFTA00812818](https://grokarchivehub.com/search?q=EFTA00812818), [EFTA00812824](https://grokarchivehub.com/search?q=EFTA00812824), [EFTA00815688](https://grokarchivehub.com/search?q=EFTA00815688).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P7 Flight logs → Palm Beach police → deposition use Probable Verification: V
+P7 Flight logs → Palm Beach police → deposition use Probable [ P7 Flight logs → Palm Beach police → deposition use Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** Logs Jan–Oct 2005; deposition undated in excerpt; open end is testimony about logs, not a finding about any flight. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jan–Oct 2005 logs, later deposition use. Anchors:
@@ -3706,7 +3706,7 @@ v3.124 extension (DS9 reading pass, cut 42). [EFTA00076034](https://wiki.grokarc
 [EFTA00089010](https://wiki.grokarchivehub.com/archive/EFTA00089010), [EFTA00089006](https://wiki.grokarchivehub.com/archive/EFTA00089006), [EFTA00089008](https://wiki.grokarchivehub.com/archive/EFTA00089008) — January 4, 2019 receipt of CBP travel records covering the period from October 2016; same travel-record family, not independent proofs. (One evidence family; additional copies are citation-only.)
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P8 Maxwell bank paper Probable Verification: V-C
+P8 Maxwell bank paper Probable [ P8 Maxwell bank paper Probable ">Link to this story](# Verification: V-C
 **Current dated stopping point:** 2019-10-03 ([EFTA01661868](https://grokarchivehub.com/search?q=EFTA01661868)); ~9 months before July 2020 arrest, not 'one month'. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2011–2019. Anchors (SUPPLIED — v1 deferred these):
@@ -3802,7 +3802,7 @@ Additional source-crew material: [EFTA00074147](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00091669 , EFTA00091671 , EFTA00091716 , EFTA00091807 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P9 LSJ Employees / LSJE island operating account Probable Verification: V-C; v3.3 WS5: Sep 5, 2019 date confirmed from the page image (p.12)
+P9 LSJ Employees / LSJE island operating account Probable [ P9 LSJ Employees / LSJE island operating account Probable ">Link to this story](# Verification: V-C; v3.3 WS5: Sep 5, 2019 date confirmed from the page image (p.12)
 **Current dated stopping point:** 2019-09-05 ([EFTA01273181](https://grokarchivehub.com/search?q=EFTA01273181) p.12, IMAD 20190905; printed Date field '05-Sep-2019' confirmed from the page image); no closure document. Historical paragraphs below retain the dates of their original survey.
 
 Span: renamed 2013, funded 2016–2019.
@@ -3847,7 +3847,7 @@ v3.3 (WS1) extension — payroll mechanism in action: May 16, 2018 12:34 — Kah
 v3.6 (WS-D) extension — 2012 operations prologue: Epstein affidavit in USVI Dept of Labor case WD-061-12-STT ([EFTA01084748](https://grokarchivehub.com/search?q=EFTA01084748), FULL — his sworn account, not established fact; affidavit date not established); 2012 bills of sale ([EFTA01087335](https://grokarchivehub.com/search?q=EFTA01087335), [EFTA01088009](https://grokarchivehub.com/search?q=EFTA01088009), FULL). HEAD: Sep 16, 2017 hurricane legs ([EFTA01023198](https://grokarchivehub.com/search?q=EFTA01023198), [EFTA01023244](https://grokarchivehub.com/search?q=EFTA01023244)) and USVI Dept of Labor docs ([EFTA01077806](https://grokarchivehub.com/search?q=EFTA01077806), [EFTA01077815](https://grokarchivehub.com/search?q=EFTA01077815), [EFTA01079138](https://grokarchivehub.com/search?q=EFTA01079138)).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P10 Butterfly trusts Probable Verification: V
+P10 Butterfly trusts Probable [ P10 Butterfly trusts Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2018-12-03 ([EFTA01265180](https://grokarchivehub.com/search?q=EFTA01265180)); 2006 vs 2013 trusts kept distinct; 2016/2018 wires unassigned. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2006 vs. 2013 trusts (kept distinct). Anchors
@@ -3899,7 +3899,7 @@ v3.6 (WS-D) extension — 2011 Butterfly Trust agreement ([EFTA01084029](https:/
 [EFTA00085682](https://wiki.grokarchivehub.com/archive/EFTA00085682) — On Aug 5, 2020 MLARS's draft 'Urgent Report' on Deutsche Bank ('2020.08.05_Deutsche_Bank_Urgent_Report.docx') was being sent up to ODAG; the sender expected it to go up that morning, and a follow-up clarified that MLARS was holding off pending the recipient being briefed on the investigative step. The attachment itself is not in the text read, so nothing is asserted about the report's contents — only the draft's existence, its ODAG routing, and the hold pending a briefing. Targeted at P10 because P10 carries the Deutsche Bank SAR numbers; merger should confirm placement, since the report concerns the Deutsche Bank investigation itself.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P11 J. Epstein Virgin Islands Foundation brokerage/banking Probable Verification: V
+P11 J. Epstein Virgin Islands Foundation brokerage/banking Probable [ P11 J. Epstein Virgin Islands Foundation brokerage/banking Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2019-05-07 ([EFTA01273059](https://grokarchivehub.com/search?q=EFTA01273059); v3.0, WS3 - was 2017-06-29). Historical paragraphs below retain the dates of their original survey.
 
 Span: Sep 2013–May 2019. Anchors (SUPPLIED — v1 deferred
@@ -3931,7 +3931,7 @@ v3.2 (WS1) extension — statement leg: [EFTA01669910](https://grokarchivehub.co
 v3.3 (WS1) extension — FirstBank outbound + outstanding check: Sep 2, 2016 — First Bank Transfer Application: $52,500.00, originator J. Epstein Virgin Islands Foundation (6100 Red Hook Qtr B3), beneficiary J. Epstein Virgin Islands Foundation Inc. at Deutsche Bank (345 Park Ave, NY) ([EFTA01434373](https://grokarchivehub.com/search?q=EFTA01434373), DS10, 3 pp.). A FirstBank → Deutsche Bank JEVIF transfer (the reverse of the usual DB → FirstBank flow). The form is an application; execution is not established from the form alone. Mar 21, 2016 — Jeanne → Bella: "Outstanding check on JEVIF - First Bank Account — Check No. 2618 $10,000 check cut on 11/23/2015, Independent Feature Project, Inc. — This check is still outstanding — I am getting ready to submit year end financials for 990 preparation. — Any ideas why it is still outstanding. Should I void?" ([EFTA02057159](https://grokarchivehub.com/search?q=EFTA02057159), DS10, 1 p.)
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P12 Summers introduction → direct contact Probable Verification: V-WS3; v3.4 WS3: identity fork resolved — correspondent is Larry Summers (in-thread proof)
+P12 Summers introduction → direct contact Probable [ P12 Summers introduction → direct contact Probable ">Link to this story](# Verification: V-WS3; v3.4 WS3: identity fork resolved — correspondent is Larry Summers (in-thread proof)
 **Current dated stopping point:** 2017-10-27 ([EFTA02396194](https://grokarchivehub.com/search?q=EFTA02396194), the Manafort exchange); do not upgrade. Historical paragraphs below retain the dates of their original survey.
 
 Span: Sep 2012–Oct 2017. Anchors (Barak IDs): 27747, 24339
@@ -3953,7 +3953,7 @@ v3.4 (WS3) correction — the 'Lawrence H. Summer(s)' identity fork is RESOLVED:
 v3.6 (WS-D) extension — Nov 14, 2014 Harvard-gift exchange ([EFTA01000294](https://grokarchivehub.com/search?q=EFTA01000294), FULL); Dec 4, 2018 Summers→Epstein — “instruct Dershowitz not to speak to press at all” ([EFTA01014476](https://grokarchivehub.com/search?q=EFTA01014476), FULL; companion [EFTA01014494](https://grokarchivehub.com/search?q=EFTA01014494), HEAD). HEAD: [EFTA01000296](https://grokarchivehub.com/search?q=EFTA01000296), [EFTA01000298](https://grokarchivehub.com/search?q=EFTA01000298), [EFTA01000301](https://grokarchivehub.com/search?q=EFTA01000301), [EFTA01000202](https://grokarchivehub.com/search?q=EFTA01000202), [EFTA01000183](https://grokarchivehub.com/search?q=EFTA01000183). Do not upgrade to confirmed. Note: [EFTA01014476](https://grokarchivehub.com/search?q=EFTA01014476)/94 also sit inside candidate (h)’s Dec 2018 thread cluster; WS-A/B/C evaluates the standalone-thread candidacy, WS-D records only the P12 leg.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P13 Andrew Nov 2010 NY visit arranged Probable Verification: V-C
+P13 Andrew Nov 2010 NY visit arranged Probable [ P13 Andrew Nov 2010 NY visit arranged Probable ">Link to this story](# Verification: V-C
 **Current dated stopping point:** Arranged 2010-11-26; Dec 2012 greeting is contact only. Historical paragraphs below retain the dates of their original survey.
 
 Span: Nov 2010 (+ Dec 2012 greeting). Anchors (DS11 leg verified in v1.2 against corpus documents): [EFTA02318342](https://grokarchivehub.com/search?q=EFTA02318342), [EFTA02318381](https://grokarchivehub.com/search?q=EFTA02318381), [EFTA02318436](https://grokarchivehub.com/search?q=EFTA02318436), [EFTA02318530](https://grokarchivehub.com/search?q=EFTA02318530), [EFTA02318546](https://grokarchivehub.com/search?q=EFTA02318546) (all DS11, Nov 26, 2010 — JFK pickup + 71st lodging arranged); plus [EFTA02318350](https://grokarchivehub.com/search?q=EFTA02318350) (Dec 2012 greeting, contact only). DS9 leg RESTORED in v1.4 (Check 1): [EFTA00559801](https://grokarchivehub.com/search?q=EFTA00559801)/803
@@ -4061,7 +4061,7 @@ Additional source-crew material: [EFTA00077370](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00092277 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P14 Ruemmler counsel arc Probable Verification: V
+P14 Ruemmler counsel arc Probable [ P14 Ruemmler counsel arc Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2015-07-06 ([EFTA02335898](https://grokarchivehub.com/search?q=EFTA02335898) CVRA opinion); DS11-distinct in probe. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2014–2015. Anchors: [EFTA02347019](https://grokarchivehub.com/search?q=EFTA02347019) (Epstein's own
@@ -4075,7 +4075,7 @@ Endpoint: OPEN. DS11-distinct in probe. Links: 1, P1, P3.
 v3.6 (WS-D) extension — Nov–Dec 2014 legs (HEAD): Nov 21 “you can talk Kathy Ruemmler. larry summer billgates…” ([EFTA01001903](https://grokarchivehub.com/search?q=EFTA01001903)); Nov 21 Ruemmler personal email ([EFTA01001950](https://grokarchivehub.com/search?q=EFTA01001950) — thin contact leg); Dec 2 Epstein asks Farkas if Ruemmler can attend a meeting, “she was white house counsel” ([EFTA01002184](https://grokarchivehub.com/search?q=EFTA01002184), [EFTA01002185](https://grokarchivehub.com/search?q=EFTA01002185)); Dec 10 “Kathy ruemmler will be in Seattle” ([EFTA01002319](https://grokarchivehub.com/search?q=EFTA01002319)). Also: Weinberg memo to Ruemmler, “CONFIDENTIAL: Jeffrey Epstein Case History” — defense-side narrative, not findings ([EFTA00625093](https://grokarchivehub.com/search?q=EFTA00625093), SNIPPET).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P15 Air Ghislaine / S-76 acquisition Probable Verification: V-C
+P15 Air Ghislaine / S-76 acquisition Probable [ P15 Air Ghislaine / S-76 acquisition Probable ">Link to this story](# Verification: V-C
 **Current dated stopping point:** 2013 maintenance tail ([EFTA02679035](https://grokarchivehub.com/search?q=EFTA02679035)); DS11-distinct in probe. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2007–2010. Anchors: [EFTA02727497](https://grokarchivehub.com/search?q=EFTA02727497) (2008 amendment),
@@ -4126,7 +4126,7 @@ Additional source-crew material: [EFTA00040848](https://wiki.grokarchivehub.com/
 [EFTA00084007](https://grokarchivehub.com/search?q=EFTA00084007) — IRS notices in the Air Ghislaine Inc. file accept the company's election to be treated as an S-corporation effective January 28, 2000, and assign an employer identification number by notice dated April 14, 2000 (Form 1120 due February 15, 2001). The file is Government Exhibit 506 in 20 Cr. 330. The corporate-resolutions pages in the same bundle are too garbled to use for officers or dates.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P16 S76D demo flight Probable Verification: AV
+P16 S76D demo flight Probable [ P16 S76D demo flight Probable ">Link to this story](# Verification: AV
 **Current dated stopping point:** 2019-06-12 day-of tail number ([EFTA02290095](https://grokarchivehub.com/search?q=EFTA02290095)). Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr–Jun 2019. Anchors (DS11 leg verified):
@@ -4148,7 +4148,7 @@ flight completion not separately proved. Links: P15.
 v3.83 merge — Ren-line JSON anchors not cited literally in the entry prose above (2 IDs, now cited here): [EFTA02284023](https://grokarchivehub.com/search?q=EFTA02284023), [EFTA02292055](https://grokarchivehub.com/search?q=EFTA02292055) See changelog §15.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P17 Zorro Ranch Moskowitz visit Probable Verification: V
+P17 Zorro Ranch Moskowitz visit Probable [ P17 Zorro Ranch Moskowitz visit Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2017-06-10 itinerary leg ([EFTA02214641](https://grokarchivehub.com/search?q=EFTA02214641)); DS11-distinct in probe. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jun 5–6, 2017. Anchors (SUPPLIED — v1 deferred
@@ -4164,7 +4164,7 @@ separately proved. DS11-distinct in probe. Auditable,
 not unauditable despite v1 citing no IDs. Links: none.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P18 New York Times v. Bureau of Prisons FOIA suit → ~2,700-page release Probable Verification: V
+P18 New York Times v. Bureau of Prisons FOIA suit → ~2,700-page release Probable [ P18 New York Times v. Bureau of Prisons FOIA suit → ~2,700-page release Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-08-23 follow-up on Jul 2 autopsy-report production. Historical paragraphs below retain the dates of their original survey.
 
 Span (extended v3.9): 2019 (FOIA Request No. 2019-05665) to Aug 23, 2021 follow-up.
@@ -4259,7 +4259,7 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078008](https://wiki.grokarc
 **Citation-only locators:** EFTA00091619 , EFTA00094116 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P19 Epstein's successive wills, 2001–2014 Probable Verification: V
+P19 Epstein's successive wills, 2001–2014 Probable [ P19 Epstein's successive wills, 2001–2014 Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2019-01-18 will. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 11, 2001–Nov 2014.
@@ -4371,7 +4371,7 @@ v3.124 extension (DS9 reading pass, cut 42). [EFTA00076006](https://wiki.grokarc
 [EFTA00086220](https://grokarchivehub.com/search?q=EFTA00086220) — On Jan 31, 2020 SDNY applied (19 Misc. 0586) for a second Rule 6(e) disclosure order covering eight prior wills and related trusts Epstein created between approximately 2001 and 2018 — Dec 11, 2001 (2001 Trust One and 2001 Trust Two); Jan 27, 2012; Oct 24, 2012 (2012 Trust); Sep 16, 2013 (2013 Trust); Nov 18, 2014 (2014 Trust); Jun 29, 2017 (2017 Trust); May 8, 2018 (2018 Trust); and Jan 18, 2019 (2019 Trust) — asking to disclose them to a retained trusts-and-estates expert and to Civil Division attorneys, to advise on the U.S. Virgin Islands probate proceedings, potential injunctive relief to preserve forfeiture interests, and voiding provisions as contrary to public policy. The application also records that on or about Nov 30, 2018 Epstein wired $100,000 from a trust account he controlled to an individual previously identified as a possible co-conspirator, and on or about Dec 3, 2018 wired $250,000 from the same account to another individual previously identified as a possible co-conspirator and identified as one of Epstein's employees in the indictment — timing the application says suggests he was attempting to further influence co-conspirators after the Miami Herald series began Nov 28, 2018. The application's Exhibit A is the Dec 19, 2019 application and a judge's Dec 20, 2019 order authorizing disclosure of the will, the 1953 Trust agreement, and earlier referenced trust agreements to the same expert and attorneys. An application, not the second order's text (the parent carries that the second order was signed Feb 4, 2020 via [EFTA00031102](https://grokarchivehub.com/search?q=EFTA00031102)); the wire recipients are not named and the influence reading is the Government's characterization; and the two applications date the will and the 1953 Trust to 'April 8, 2019' while the Dec 20, 2019 order dates them 'August 8, 2019' — the discrepancy is as printed, not reconciled.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P20 Civil forfeiture thread: Epstein properties Probable Verification: V
+P20 Civil forfeiture thread: Epstein properties Probable [ P20 Civil forfeiture thread: Epstein properties Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2020-07-08 Balderas letter. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jun 2019–Jul 8, 2020.
@@ -4437,7 +4437,7 @@ v3.6 (WS-D) extension — Forfeiture-subfile legs shared with Story 3: Jun 24, 2
 **Citation-only locators:** EFTA00097218 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P21 Government of the U.S. Virgin Islands v. Epstein estate Probable Verification: V
+P21 Government of the U.S. Virgin Islands v. Epstein estate Probable [ P21 Government of the U.S. Virgin Islands v. Epstein estate Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2020-02-05 amended complaint. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jan–Sep 2020.
@@ -4490,7 +4490,7 @@ Additional source-crew material: [EFTA00077998](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00091624 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P22 U.S.–France cooperation on the Brunel investigation Probable Verification: V-C
+P22 U.S.–France cooperation on the Brunel investigation Probable [ P22 U.S.–France cooperation on the Brunel investigation Probable ">Link to this story](# Verification: V-C
 **Current dated stopping point:** 2021-01-20 follow-up. Historical paragraphs below retain the dates of their original survey.
 
 Span: Nov 2019–Jan 2021.
@@ -4556,7 +4556,7 @@ Additional source-crew material: [EFTA00077200](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00092518 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P23 The Epstein Victims' Compensation Program — contested design, then an operating fund Probable Verification: V
+P23 The Epstein Victims' Compensation Program — contested design, then an operating fund Probable [ P23 The Epstein Victims' Compensation Program — contested design, then an operating fund Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-10-26. Historical paragraphs below retain the dates of their original survey.
 
 Span: Nov 25, 2019–Oct 26, 2021.
@@ -4655,7 +4655,7 @@ Additional source-crew material: [EFTA00040555](https://grokarchivehub.com/searc
 **Citation-only locators:** EFTA00094903 . These references do not add independent findings.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P24 The estate probate opens — will, petition, $577.7M inventory Probable Verification: V
+P24 The estate probate opens — will, petition, $577.7M inventory Probable [ P24 The estate probate opens — will, petition, $577.7M inventory Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2020-01-31 first quarterly accounting. Historical paragraphs below retain the dates of their original survey.
 
 Span: Aug 8, 2019–Dec 11, 2019.
@@ -4714,7 +4714,7 @@ v3.6 (WS-D) extension — Dec 23, 2011 LSJ→Nautilus title-transfer affidavit (
 [EFTA00087336](https://grokarchivehub.com/search?q=EFTA00087336) — On May 28, 2020 SDNY attorneys wrote that after meeting with U.S. Attorney Berman they would prepare a statement of interest/motion in the Virgin Islands case on two points: attaching the iterations of the trust agreement showing the addition of employees/beneficiaries over time, particularly since Epstein's arrest, and explaining concerns about the disloyalty clause and how it should be interpreted, putting those employees on notice that cooperating with the government should not interfere with any bequest made to them on grounds of 'disloyalty' — with background noting the trustees were making 'exorbitant and highly unusual sums,' which further rendered the document suspect and suggested the disloyalty provision might be used for nefarious purposes — and combining that with a motion seeking to enjoin any bequest to Maxwell 'assuming that a criminal action has been filed already against Maxwell.' They also planned to seek a 6(e) order allowing use of key trust agreements in the public filing. A plan, not a filing: no statement of interest or motion is in the text read, and the premise of a filed criminal action against Maxwell was not true on May 28, 2020 (she was arrested July 2, 2020); whether either filing was ever made is not shown.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P25 The Scotland Yard referral — Cassell to the Metropolitan Police, May–Aug 2015 Probable Verification: V
+P25 The Scotland Yard referral — Cassell to the Metropolitan Police, May–Aug 2015 Probable [ P25 The Scotland Yard referral — Cassell to the Metropolitan Police, May–Aug 2015 Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2015-08-10 Met reply. Historical paragraphs below retain the dates of their original survey.
 
 Span: May 4, 2015–Aug 10, 2015.
@@ -4739,7 +4739,7 @@ CVRA counsel).
 v3.2 (WS5) extension — the May 4, 2015 letter: [EFTA00098456](https://grokarchivehub.com/search?q=EFTA00098456) (DS9, May 4, 2015): Paul G. Cassell → Metropolitan Police Service, New Scotland Yard, "Re: International Sex Trafficking by Jeffrey Epstein and Ghislaine Maxwell": "I write on behalf of my client — [name redacted in text]. She is the victim of an international sex trafficking crime in London shortly before March 13, 2001." A DIFFERENT letter from the already-anchored [EFTA00029457](https://grokarchivehub.com/search?q=EFTA00029457) (Jul 31, 2015, Cassell → Assistant Commissioner, Specialist Crime and Operations) — the May 4 letter precedes it and opens P25's chain two months earlier, with the new specific detail of a London allegation shortly before March 13, 2001. No victim-identifying detail reproduced.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P26 The Boies Schiller subpoena fight — 2016 contacts, 2019 ex parte application, 2021 suppression motion Probable Verification: V
+P26 The Boies Schiller subpoena fight — 2016 contacts, 2019 ex parte application, 2021 suppression motion Probable [ P26 The Boies Schiller subpoena fight — 2016 contacts, 2019 ex parte application, 2021 suppression motion Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2021-06-25 (Nathan opinion denies the motions to suppress, Dkt. 133, 139). Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb–Mar 2016 contacts; Apr 2019 ex parte proceedings; 2021 motion practice.
@@ -4825,7 +4825,7 @@ Order-date qualification ([EFTA00084605](https://grokarchivehub.com/search?q=EFT
 [EFTA00090426](https://wiki.grokarchivehub.com/archive/EFTA00090426) — February 11, 2021 trial-team conference call recorded a former prosecutor's recollections of the February 29, 2016 meeting; recollection, not a contemporaneous transcript.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P27 Doe v. JPMorgan Chase / Deutsche Bank — class settlement, objections, and claims determinations Probable Verification: V
+P27 Doe v. JPMorgan Chase / Deutsche Bank — class settlement, objections, and claims determinations Probable [ P27 Doe v. JPMorgan Chase / Deutsche Bank — class settlement, objections, and claims determinations Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2024-01-16 determination notices. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jun 22, 2023 (JPM Stipulation)–Jan 16, 2024 (determination notices).
@@ -4863,7 +4863,7 @@ Compensation Program).
 v3.83 merge — Ren-line JSON anchors not cited literally in the entry prose above (3 IDs, now cited here): [EFTA00037135](https://grokarchivehub.com/search?q=EFTA00037135), [EFTA00037147](https://grokarchivehub.com/search?q=EFTA00037147), [EFTA00037149](https://grokarchivehub.com/search?q=EFTA00037149) See changelog §15.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P28 Estate video review under a court-approved protocol — halt, FBI referral, completed review Probable Verification: V
+P28 Estate video review under a court-approved protocol — halt, FBI referral, completed review Probable [ P28 Estate video review under a court-approved protocol — halt, FBI referral, completed review Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2023-05-18 review completed. Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr 19–May 18, 2023.
@@ -4890,7 +4890,7 @@ is asserted beyond the senders' own characterisations.
 Links: 3 (same SDNY docket family); P3 (estate litigation).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P29 Darknet threat against a person associated with the Epstein matter — FBI investigation opened, Australia follow-up Probable Verification: V
+P29 Darknet threat against a person associated with the Epstein matter — FBI investigation opened, Australia follow-up Probable [ P29 Darknet threat against a person associated with the Epstein matter — FBI investigation opened, Australia follow-up Probable ">Link to this story](# Verification: V
 **Current dated stopping point:** 2019-09-07 Legat follow-up. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jul 25–Sep 7, 2019.
@@ -4923,7 +4923,7 @@ v3.2 (WS2) extension: July 27–28, 2019 emails ([EFTA00037795](https://grokarch
 v3.6 (WS-D) extension — New leg is Serial 2 inside [EFTA00129366](https://grokarchivehub.com/search?q=EFTA00129366) (FULL): Aug 1, 2019 request for Online Covert Employee #10179 “in a limited undercover capacity, specifically online cameo appearances.” [EFTA00129366](https://grokarchivehub.com/search?q=EFTA00129366) (Serial 1) and [EFTA01245080](https://grokarchivehub.com/search?q=EFTA01245080) are duplicate filings of already-anchored [EFTA00038235](https://grokarchivehub.com/search?q=EFTA00038235) — not new legs (correction 5). Endpoint Sep 7, 2019 unchanged.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P30 The fight to unseal the NPA and the sealed plea records, 2008–2009 Probable Verification: V-WS1
+P30 The fight to unseal the NPA and the sealed plea records, 2008–2009 Probable [ P30 The fight to unseal the NPA and the sealed plea records, 2008–2009 Probable ">Link to this story](# Verification: V-WS1
 **Current dated stopping point:** 2009-07. Historical paragraphs below retain the dates of their original survey.
 
 Span: Sept 25, 2008 – July 2009.
@@ -4974,7 +4974,7 @@ v3.3 (WS1) extension — opposition + press discovery + filing dates: ~Sep 2008 
 v3.7 extension (Grok Bot, DS8 Bates-neighbor survey). 1 leg; endpoint unchanged. [EFTA00014124](https://grokarchivehub.com/search?q=EFTA00014124) (Aug 11 to 12, 2008): Roy Black writes that the defense team thanks the AUSA "for agreeing to oppose any disclosure of the 9/24/07 agreement" in the civil cases and asks that any court-ordered disclosure be under a strong protective order; the AUSA replies asking him to call ("We need to discuss something"). The "agreeing to oppose" wording is Black's characterization; the Government's position is not stated in the document.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P31 FBI Victim Services victim-briefing program, Sept 2019–Nov 2020 Probable Verification: V-WS1
+P31 FBI Victim Services victim-briefing program, Sept 2019–Nov 2020 Probable [ P31 FBI Victim Services victim-briefing program, Sept 2019–Nov 2020 Probable ">Link to this story](# Verification: V-WS1
 **Current dated stopping point:** 2020-11-12. Historical paragraphs below retain the dates of their original survey.
 
 Span: Sept 17, 2019 – Nov 12, 2020.
@@ -5047,7 +5047,7 @@ Additional source-crew material: [EFTA00076131](https://grokarchivehub.com/searc
 [EFTA00079277](https://grokarchivehub.com/search?q=EFTA00079277) — Victim/witness-related investigative or litigation material. The public atlas retains this reference while omitting personal accounts, identities and identifying circumstances. Statements and allegations in the source are not findings; proposed interviews or testimony do not establish completed participation. Reading and evidentiary limits remain as reported by the source crew.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P32 Edwards & Cassell v. Dershowitz defamation suit: depositions, 2015–2016 Probable Verification: V-WS1
+P32 Edwards & Cassell v. Dershowitz defamation suit: depositions, 2015–2016 Probable [ P32 Edwards & Cassell v. Dershowitz defamation suit: depositions, 2015–2016 Probable ">Link to this story](# Verification: V-WS1
 **Current dated stopping point:** 2016-01-13. Historical paragraphs below retain the dates of their original survey.
 
 Span: 2015 (filing, per case number) – Jan 13, 2016.
@@ -5086,7 +5086,7 @@ v3.2 (WS5) extension — the full Cassell deposition transcript: HO 11433 onward
 v3.6 (WS-D) extension — Apr 2015–Feb 2016 filings (HEAD; pleading titles not established from heads): [EFTA01078617](https://grokarchivehub.com/search?q=EFTA01078617), [EFTA01078765](https://grokarchivehub.com/search?q=EFTA01078765), [EFTA01078855](https://grokarchivehub.com/search?q=EFTA01078855) (two copies of one filing), [EFTA01079203](https://grokarchivehub.com/search?q=EFTA01079203), [EFTA01079263](https://grokarchivehub.com/search?q=EFTA01079263). Also: privilege log incl. “Brunel information” and Trump joint work-product entries — index-level context only, not a content leg ([EFTA00602835](https://grokarchivehub.com/search?q=EFTA00602835), SNIPPET).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P33 Boris Nikolic separation process, Dec 2012–Jul 2013 Probable Verification: V-WS1
+P33 Boris Nikolic separation process, Dec 2012–Jul 2013 Probable [ P33 Boris Nikolic separation process, Dec 2012–Jul 2013 Probable ">Link to this story](# Verification: V-WS1
 **Current dated stopping point:** 2013-07-29. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 16, 2012 – Jul 29, 2013.
@@ -5124,7 +5124,7 @@ proposed-agreement leg and the Jul 29, 2013 control/legal-liability leg.
 Verification (v3.0, WS1): document-level verified — anchors read in full.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P34 Leon Black → Southern Trust, 2013–2015: documented transfers and the Deutsche consolidation Probable Verification: V-WS3
+P34 Leon Black → Southern Trust, 2013–2015: documented transfers and the Deutsche consolidation Probable [ P34 Leon Black → Southern Trust, 2013–2015: documented transfers and the Deutsche consolidation Probable ">Link to this story](# Verification: V-WS3
 **Current dated stopping point:** 2018-10-02 latest recorded transfer; charts transmitted 2019-08-13 ([EFTA00080250](https://wiki.grokarchivehub.com/archive/EFTA00080250)). Historical paragraphs retain their earlier survey dates.
 
 Span: May 24 – Oct 31, 2013.
@@ -5172,7 +5172,7 @@ v3.6 (WS-D) extension — Deutsche Bank transaction charts ([EFTA00080250](https
 [EFTA00080250](https://wiki.grokarchivehub.com/archive/EFTA00080250) — On August 13, 2019 Deutsche Bank sent SDNY transaction charts (Exhibits A–E) with DB-SDNY Bates cites. Exhibit A records BV70 LLC legs not previously carried: March 31, 2017, $10,000,000 from BV70 LLC to Plan D, LLC; April 17, 2017, $8,000,000 from BV70 LLC to Plan D, LLC; and October 2, 2018, $10,000,000 from Plan D, LLC to BV70 LLC. Exhibit E records an October 14, 2015 $10,000,000 transfer from BV70 LLC to Gratitude America, Ltd., with Deutsche Bank noting the Gratitude America MMDA was primarily capitalized by that deposit and that Bloomberg had reported Leon Black controls BV70 LLC (reported, not a finding). The 2013 Black→Southern Trust transfers in the same exhibit are already carried.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P35 Southern Trust FirstBank account, 2016–2020: funding, a $13M outbound, and the latest advice in the set Probable Verification: V-WS3; v3.3 WS5: Feb 11, 2016 figures page-image verified; bundle extent corrected to Oct 31, 2019; v3.4 WS1: eight further pairs reconciled (text layer)
+P35 Southern Trust FirstBank account, 2016–2020: funding, a $13M outbound, and the latest advice in the set Probable [ P35 Southern Trust FirstBank account, 2016–2020: funding, a $13M outbound, and the latest advice in the set Probable ">Link to this story](# Verification: V-WS3; v3.3 WS5: Feb 11, 2016 figures page-image verified; bundle extent corrected to Oct 31, 2019; v3.4 WS1: eight further pairs reconciled (text layer)
 **Current dated stopping point:** 2020-01-13. Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 11, 2016 – Jan 13, 2020.
@@ -5214,7 +5214,7 @@ v3.6 (WS-D) extension — Entity-level legs, endpoint Jan 13, 2020 unchanged: De
 [EFTA00079632](https://grokarchivehub.com/search?q=EFTA00079632) — On September 4, 2019 SDNY wrote that it was scheduled to meet with Deutsche Bank's attorneys the next day, September 5, 2019, for a detailed presentation, scheduled a while earlier and tough to reschedule. A scheduled meeting; whether it was held is not shown in this document, and it may be the same engagement as the September 12, 2019 Deutsche Bank presentation already carried via [EFTA01681865](https://grokarchivehub.com/search?q=EFTA01681865).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P36 F T Real Estate FirstBank account, 2016–2019 Probable Verification: V-WS3
+P36 F T Real Estate FirstBank account, 2016–2019 Probable [ P36 F T Real Estate FirstBank account, 2016–2019 Probable ">Link to this story](# Verification: V-WS3
 **Current dated stopping point:** 2019-07-01. Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr 7, 2016 – Jul 1, 2019.
@@ -5237,7 +5237,7 @@ advice-by-advice.
 v3.2 (WS1) extension — second-stratum corroboration: [EFTA01270264](https://grokarchivehub.com/search?q=EFTA01270264), F T Real Estate Inc, FirstBank, 62 statements, Feb 29, 2012 – Aug 31, 2019. The Sep 28, 2016 $3,738,277.00 Butterfly Trust credit is CONFIRMED in the Sep 2016 statement: "09/28 3,738,277.00 CR INCOMING WIRE TRANS" (statement summary $3,815,916.34 ending). P10's anchor wire now has a second, independent stratum. The statement run also extends the F T Real Estate leg back to Feb 2012 (P36's advice leg starts Apr 2016) and forward to Aug 2019.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P37 The LSJE 9295 wire that came back, Mar–Apr 2019 Probable Verification: V-WS3
+P37 The LSJE 9295 wire that came back, Mar–Apr 2019 Probable [ P37 The LSJE 9295 wire that came back, Mar–Apr 2019 Probable ">Link to this story](# Verification: V-WS3
 **Current dated stopping point:** 2019-04-09. Historical paragraphs below retain the dates of their original survey.
 
 Span: Mar 21 – Apr 9, 2019.
@@ -5263,7 +5263,7 @@ forwarded copies; distinct events, not filings, are counted. Links: P9
 Verification (v3.0, WS3): document-level verified — anchors read in full.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P38 Gratitude America FirstBank account, 2016–2019 Probable Verification: V-WS3
+P38 Gratitude America FirstBank account, 2016–2019 Probable [ P38 Gratitude America FirstBank account, 2016–2019 Probable ">Link to this story](# Verification: V-WS3
 **Current dated stopping point:** 2019-07-25. Historical paragraphs below retain the dates of their original survey.
 
 Span: Apr 6, 2016 – Jul 25, 2019.
@@ -5296,7 +5296,7 @@ v3.3 (WS1) extension — wire instruction + audit confirmation: filename only �
 v3.6 (WS-D) extension — Nov 21, 2018 gift ([EFTA01016069](https://grokarchivehub.com/search?q=EFTA01016069), HEAD); Nov 20, 2018 Epstein→Bach ([EFTA01016163](https://grokarchivehub.com/search?q=EFTA01016163), HEAD); Aug 2, 2017 Kahn re O’Gorman donation ([EFTA01039040](https://grokarchivehub.com/search?q=EFTA01039040), HEAD); Apr 15, 2015 $10M Gratitude America payment — Epstein’s stated figure, not verified ([EFTA01037440](https://grokarchivehub.com/search?q=EFTA01037440), HEAD — shared with P45). Deutsche MMDA side via [EFTA00080250](https://wiki.grokarchivehub.com/archive/EFTA00080250) Ex E (see P34). Also: Gratitude America filing naming Indyke/Kahn as trustees of the 1953 Trust ([EFTA00075562](https://grokarchivehub.com/search?q=EFTA00075562), SNIPPET); Nov 1, 2017 Deutsche check — Gratitude America pays International Peace Institute $100,000 ([EFTA00802975](https://grokarchivehub.com/search?q=EFTA00802975), FULL; the $150k instruction in the attached thread is an instruction, not a shown payment).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P39 Cypress Inc funding, 2016–2019 Probable Verification: V-WS3
+P39 Cypress Inc funding, 2016–2019 Probable [ P39 Cypress Inc funding, 2016–2019 Probable ">Link to this story](# Verification: V-WS3
 **Current dated stopping point:** 2019-03-29. Historical paragraphs below retain the dates of their original survey.
 
 Span: Mar 17, 2016 – Mar 29, 2019.
@@ -5325,7 +5325,7 @@ advice-by-advice.
 v3.6 (WS-D) extension — NM water-rights application, Cypress Inc., 49 Zorro Ranch Road ([EFTA01083169](https://grokarchivehub.com/search?q=EFTA01083169), HEAD — filing date not established from head).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P40 LSJ LLC island funding, JPMorgan 2003–2011 Probable Verification: V-WS3; v3.3 WS4: count corrected to 329 lines / 218 docs; recheck missed 0 WS3 lines; v3.4 WS1: A/C-vs-NC dedup resolved (mixed) over the full 1,833-doc population
+P40 LSJ LLC island funding, JPMorgan 2003–2011 Probable [ P40 LSJ LLC island funding, JPMorgan 2003–2011 Probable ">Link to this story](# Verification: V-WS3; v3.3 WS4: count corrected to 329 lines / 218 docs; recheck missed 0 WS3 lines; v3.4 WS1: A/C-vs-NC dedup resolved (mixed) over the full 1,833-doc population
 **Current dated stopping point:** 2012-02-23. Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 2003 – Feb 23, 2012 (329 NC-bearing Fedwire lines, 218 docs).
@@ -5359,7 +5359,7 @@ v3.2 (WS5) extension: [EFTA01482834](https://grokarchivehub.com/search?q=EFTA014
 v3.6 (WS-D) extension — No new anchors in this pass: [EFTA00128809](https://grokarchivehub.com/search?q=EFTA00128809) (Mar 27, 2015 ruble wire instruction, 13.7M rubles → AO Raiffeisenbank Moscow) is already cited in v3.5 (v3.2 extension) — not new. Placement flag carried: the item is outside P40’s 2003–2012 span (a 2015 money-orbit item). The DS9 FEDWIRE 77 docs are presumed the v3.3 population — verify before asserting.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P41 Zorro Development Corporation funding, 2003–2011 Probable Verification: V-WS3
+P41 Zorro Development Corporation funding, 2003–2011 Probable [ P41 Zorro Development Corporation funding, 2003–2011 Probable ">Link to this story](# Verification: V-WS3
 **Current dated stopping point:** 2011-11-20. Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 26, 2003 – Nov 20, 2011 (97 lines, 93 docs).
@@ -5379,7 +5379,7 @@ Verification (v3.0, WS3): document-level verified — endpoints verified
 by full-doc or segment reads; line counts are parser counts.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P42 HBRK Associates Inc, TD Bank, Feb–Sep 2019: five accounts opened, funded, and the Jul 15, 2019 Southern Trust burst Probable Verification: V-WS1
+P42 HBRK Associates Inc, TD Bank, Feb–Sep 2019: five accounts opened, funded, and the Jul 15, 2019 Southern Trust burst Probable [ P42 HBRK Associates Inc, TD Bank, Feb–Sep 2019: five accounts opened, funded, and the Jul 15, 2019 Southern Trust burst Probable ">Link to this story](# Verification: V-WS1
 **Current dated stopping point:** 2019-09-30 (ZORRO, JEGE, main, NEPTUNE); 2019-08-31 (HYPERION). Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 5 – Sep 30, 2019.
@@ -5396,7 +5396,7 @@ v3.3 (WS1) extension — SAR chart + SAR email (shared with P10): chart as of Oc
 v3.6 (WS-D) extension — HBRK as accountant and signing authority: Jul 12, 2019 SDNY notes — Harry Beller, HBRK Associates, named as accountant in Epstein’s DB records ([EFTA00081426](https://grokarchivehub.com/search?q=EFTA00081426), FULL); undated signer-authorization sheet — “JE is ONLY authorized signer” for STC/Southern Financial/Jeepers/Haze/Butterfly checking; “HB and JB will be verbal authorization for Brokerage with POA”; “JB” unidentified ([EFTA00128822](https://wiki.grokarchivehub.com/archive/EFTA00128822), FULL — date NOT established); Jan 21, 2014 Kahn→Kirby wire coordination, CC Beller ([EFTA00128828](https://wiki.grokarchivehub.com/archive/EFTA00128828), FULL). Deutsche charts: Nov 17, 2014 “Jeffrey E Epstein c/o HBRK Associates (Non-DB Account)” $1,928,647 ([EFTA00080250](https://wiki.grokarchivehub.com/archive/EFTA00080250) Ex C, FULL — shared with P34). Grand-jury subpoena schedule naming TD Bank accounts for Butterfly Trust/HBRK ([EFTA00097221](https://grokarchivehub.com/search?q=EFTA00097221), SNIPPET); Oct 3, 2019 grand-jury subpoena to TD Bank, two DS9 copies ([EFTA00090620](https://wiki.grokarchivehub.com/archive/EFTA00090620), [EFTA00074402](https://grokarchivehub.com/search?q=EFTA00074402), SNIPPET); Apr 4, 2019 Kahn email, HBRK Associates letterhead ([EFTA01033682](https://grokarchivehub.com/search?q=EFTA01033682), SNIPPET).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P43 Barak–Epstein meeting arrangement, Sep 2012 Probable Verification: V-WS3; v3.3 WS2: DS11 Sep-2012 sweep body-read in full
+P43 Barak–Epstein meeting arrangement, Sep 2012 Probable [ P43 Barak–Epstein meeting arrangement, Sep 2012 Probable ">Link to this story](# Verification: V-WS3; v3.3 WS2: DS11 Sep-2012 sweep body-read in full
 **Current dated stopping point:** 2012-09-24 (arrangement arc); meeting window Sep 21–24, 2012; completion NOT established. Historical paragraphs below retain the dates of their original survey.
 
 Span: Sep 17–24, 2012.
@@ -5418,7 +5418,7 @@ v3.3 (WS2) extension — the DS11 Sep-2012 sweep: the DOJ-side follow-through is
 v3.6 (WS-D) extension — DS9 legs: Sep 24, 2012, 2:38 PM Groff — “Regency Hotel is at Park Ave & 61st… Room 1131 at 12:00” ([EFTA00404181](https://grokarchivehub.com/search?q=EFTA00404181), FULL); Sep 24, 3:15 PM thread — Marah “We are en route… 40 minutes until we arrive”, Groff “Jeffrey knows… he is on his way now” ([EFTA00404190](https://grokarchivehub.com/search?q=EFTA00404190), FULL); Sep 23, 8:17 PM ([EFTA00404501](https://grokarchivehub.com/search?q=EFTA00404501), FULL); Sep 2012 calendar ([EFTA00314254](https://grokarchivehub.com/search?q=EFTA00314254), FULL) — “11:45 Reid Weingarten to join the Barak meeting” (see correction 9). HEAD: [EFTA00404508](https://grokarchivehub.com/search?q=EFTA00404508), [EFTA00404510](https://grokarchivehub.com/search?q=EFTA00404510), [EFTA00404511](https://grokarchivehub.com/search?q=EFTA00404511), [EFTA00404513](https://grokarchivehub.com/search?q=EFTA00404513). Completion still NOT established.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P44 Jonathan Bendheim / Nowforce.com pitch and the Yatom introduction, May–Jul 2013 Probable Verification: V-WS3; v3.3 WS2: outside-mailbox search stated
+P44 Jonathan Bendheim / Nowforce.com pitch and the Yatom introduction, May–Jul 2013 Probable [ P44 Jonathan Bendheim / Nowforce.com pitch and the Yatom introduction, May–Jul 2013 Probable ">Link to this story](# Verification: V-WS3; v3.3 WS2: outside-mailbox search stated
 **Current dated stopping point:** 2013-07-17. Historical paragraphs below retain the dates of their original survey.
 
 Span: May 7 – Jul 17, 2013.
@@ -5430,7 +5430,7 @@ Verification (v3.2, WS3): document-level verified — anchors body-read in full.
 v3.3 (WS2) extension — outside-the-mailbox chase (clean negative on follow-through, with two incidental DOJ mentions and one identity candidate): **No Nowforce/Yatom/Barak follow-through was found outside the mailbox: no contract, no funding, no dated end.** Whether Barak ever engaged with Nowforce, and what Yatom's introductions produced, remain not established — now after a DOJ-wide and HO search, not just a mailbox search. What was searched (DOJ corpus, all sets; House Oversight): Nowforce → **2 docs** ([EFTA02370081](https://grokarchivehub.com/search?q=EFTA02370081) DS11; [EFTA01074376](https://grokarchivehub.com/search?q=EFTA01074376) DS9), HO **0**; Bendheim → **13 docs** (1 DS9, 12 DS10), HO **0**; Yatom → **1 doc** ([EFTA00973971](https://grokarchivehub.com/search?q=EFTA00973971) DS9), HO **40 pages** — all Barak's memoir (Danny Yatom as his Sayeret deputy/security aide), duplicated across Parts 1 and 9; no Nowforce content; Goldwasser → 10 docs, 0 in DS11, none Benad; "Shanghai Alliance" → **0**. This is a clean negative **stating what was searched**, not an absolute negative: absence in the searched material proves only absence in the searched material. The two DOJ "Nowforce" hits: [EFTA01074376](https://grokarchivehub.com/search?q=EFTA01074376) (DS9, 40 pp.) — Reporty Homeland Security Ltd, Business Plan 2014: the single "NowForce" mention sits in a market-products list (p. 26) — a comparable-company listing inside the Reporty plan, not a Nowforce follow-through (shared with Story 20, where the plan is the leg); [EFTA02370081](https://grokarchivehub.com/search?q=EFTA02370081) (DS11, 3 pp.) — AFHU E-Connections newsletter, sent Tue Jul 8, 2014: "Anshel Pfeffer, a Hebrew University alumnus, co-founded NowForce, which provides mobile solutions for emergency response organizations." Press/newsletter content only — no Barak, Bendheim, Yatom, contract, or funding. **The "Anshel" identity candidate (NOT confirmed):** P44's meeting attendee is "Anshel" (surname not in rows read). **"Anshel" occurs exactly once in the entire DOJ corpus: [EFTA02370081](https://grokarchivehub.com/search?q=EFTA02370081), as "Anshel Pfeffer".** That document also states Pfeffer co-founded NowForce — the company whose pitch meeting P44's "Anshel" attended with Jonathan Bendheim on Fri May 17, 2013. Proposed reading (candidate, not confirmed): P44's "Anshel" is Anshel Pfeffer. The evidence is circumstantial but specific: same first name, same company, and the only "Anshel" in 1.38M DOJ documents. Per Standard rule 6 this is **not** asserted as an identification — the documents do not state it, and the two items come from different source families (leak mailbox vs. DOJ newsletter). Carry both readings: "Anshel (surname not in rows read; 'Anshel Pfeffer', named as NowForce co-founder in a Jul 8, 2014 newsletter, [EFTA02370081](https://grokarchivehub.com/search?q=EFTA02370081), is a candidate identification, not established)." The other hits, all checked: the 13 Bendheim docs are unrelated Bendheims (Deutsche Bank statements with income distributions to "KATHY BENDHEIM" / "THOMAS L BENDHEIM" / "CATHERINE L BENDHEIM" — [EFTA01255960](https://grokarchivehub.com/search?q=EFTA01255960), [EFTA01299408](https://grokarchivehub.com/search?q=EFTA01299408), [EFTA01299483](https://grokarchivehub.com/search?q=EFTA01299483), [EFTA01299542](https://wiki.grokarchivehub.com/archive/EFTA01299542); client/trust lists naming "BENDHEIM, JOHN M", "Bendheim, Andrew", "Bendheim Jr., John M." — [EFTA01398754](https://grokarchivehub.com/search?q=EFTA01398754), [EFTA01398949](https://grokarchivehub.com/search?q=EFTA01398949), [EFTA01460973](https://grokarchivehub.com/search?q=EFTA01460973); four copies of one Deutsche Bank questionnaire about "Andrew J Bendheim" — [EFTA01456920](https://grokarchivehub.com/search?q=EFTA01456920), [EFTA01456922](https://grokarchivehub.com/search?q=EFTA01456922), [EFTA01456930](https://grokarchivehub.com/search?q=EFTA01456930), [EFTA01472504](https://grokarchivehub.com/search?q=EFTA01472504), [EFTA01472507](https://grokarchivehub.com/search?q=EFTA01472507), [EFTA01472510](https://grokarchivehub.com/search?q=EFTA01472510) — [EFTA01472510](https://grokarchivehub.com/search?q=EFTA01472510) clarifies "our client is Jeffrey Epstein per the subject line and not Andrew J Bendheim as you mentioned in question #2"). **No Jack Bendheim, no Jonathan Bendheim, no Nowforce, no Yatom in any of the 13.** [EFTA00973971](https://grokarchivehub.com/search?q=EFTA00973971) (DS9, 24 pp.) — a Daily Beast article quoting "Danny Yatom, a former chief of Israel's intelligence service, the Mossad, in an interview" about Turkish intelligence burning agents to Iran. Press quote; no Nowforce, Barak, or Bendheim link. (The Bendheim/Yatom noise IDs are recorded here as checked-and-not-added; they are not anchors and are not in the JSON.)
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P45 Epstein advising Leon Black's family office, Feb 2014–Oct 2018 Probable Verification: V-WS5; v3.3 WS4: DS11 core fuller read (330 openings; 14 in full); v3.4 WS2: remainder survey (181 openings + 49 full reads); endpoint moved to Sep 29, 2016
+P45 Epstein advising Leon Black's family office, Feb 2014–Oct 2018 Probable [ P45 Epstein advising Leon Black's family office, Feb 2014–Oct 2018 Probable ">Link to this story](# Verification: V-WS5; v3.3 WS4: DS11 core fuller read (330 openings; 14 in full); v3.4 WS2: remainder survey (181 openings + 49 full reads); endpoint moved to Sep 29, 2016
 **Current dated stopping point:** 2018-10-09. Historical paragraphs below retain the dates of their original survey.
 
 Span: Feb 17, 2014 – Oct 9, 2018.
@@ -5457,7 +5457,7 @@ v3.6 (WS-A) billing leg — a Jul 15, 2014 Southern Trust invoice bills Leon Bla
 **Restored in v3.84 (WS-A)** — live-line DS8 prose missing from the v3.83 merge, restored verbatim from the live v3.82 line:
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P46 The 2010–2011 new criminal investigation, Jul 2010–Sep 2011 Probable Verification: V-WS1; v3.3 WS1: document-level verified
+P46 The 2010–2011 new criminal investigation, Jul 2010–Sep 2011 Probable [ P46 The 2010–2011 new criminal investigation, Jul 2010–Sep 2011 Probable ">Link to this story](# Verification: V-WS1; v3.3 WS1: document-level verified
 **Current dated stopping point:** 2011-09-26. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jul 2010 – Sep 2011.
@@ -5467,7 +5467,7 @@ Tier: probable, not confirmed — the episode is documented across two source fa
 Verification (v3.3, WS1): document-level verified — anchors body-read in full.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P47 Barak's direct requests for Putin meetings via Ambassador Ushakov, May 2013–June 2015 Probable Verification: V-WS3; v3.3 WS3: document-level verified
+P47 Barak's direct requests for Putin meetings via Ambassador Ushakov, May 2013–June 2015 Probable [ P47 Barak's direct requests for Putin meetings via Ambassador Ushakov, May 2013–June 2015 Probable ">Link to this story](# Verification: V-WS3; v3.3 WS3: document-level verified
 **Current dated stopping point:** 2015-06-05. Historical paragraphs below retain the dates of their original survey.
 
 Span: May 26, 2013 – Jun 5, 2015.
@@ -5478,7 +5478,7 @@ Tier: probable, not confirmed — arrangements and requests documented in writin
 Verification (v3.3, WS3): document-level verified — anchors body-read in full.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P48 Leon Black's $115M Picasso purchase, 2015 Probable Verification: V-WS4; v3.3 WS4: document-level verified
+P48 Leon Black's $115M Picasso purchase, 2015 Probable [ P48 Leon Black's $115M Picasso purchase, 2015 Probable ">Link to this story](# Verification: V-WS4; v3.3 WS4: document-level verified
 **Current dated stopping point:** 2015-10-01. Historical paragraphs below retain the dates of their original survey.
 
 Span: May 12 – Oct 1, 2015.
@@ -5488,7 +5488,7 @@ Tier: probable, not confirmed — single-document anchor (two emails inside one 
 Verification (v3.3, WS4): document-level verified — anchor body-read in full. v3.3-corrected (Nov 6, 2026): endpoint moved Apr 15, 2016 → Oct 1, 2015 (the Apr 15, 2016 date was a payment deadline, not a documented event); title transfer restated as scheduled, not occurred — see changelog §11.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P49 Epstein–Jes Staley contact and the 2019 FCA inquiry Probable Verification: V-WS1; v3.5 WS1: document-level verified
+P49 Epstein–Jes Staley contact and the 2019 FCA inquiry Probable [ P49 Epstein–Jes Staley contact and the 2019 FCA inquiry Probable ">Link to this story](# Verification: V-WS1; v3.5 WS1: document-level verified
 **Current dated stopping point:** 2020-02-20. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 3, 2009 – Dec 14, 2019.
@@ -5513,7 +5513,7 @@ v3.6 (WS-D) extension — Feb 12–20, 2020: the Barclays-announcement / FCA-not
 EFTA00090718 — October 18, 2021 FBI closed a referral as information only. Relayed allegations are not findings; unnamed persons remain unnamed and no new identity link is asserted.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P50 Maxwell's correspondence with "The Invisible Man" (signs "A"; in-thread evidence points to Andrew), 2001–2002 Probable Verification: V-WS1; v3.5 WS1: document-level verified
+P50 Maxwell's correspondence with "The Invisible Man" (signs "A"; in-thread evidence points to Andrew), 2001–2002 Probable [ P50 Maxwell's correspondence with "The Invisible Man" (signs "A"; in-thread evidence points to Andrew), 2001–2002 Probable ">Link to this story](# Verification: V-WS1; v3.5 WS1: document-level verified
 **Current dated stopping point:** 2002-03-03. Historical paragraphs below retain the dates of their original survey.
 
 Span: Aug 16, 2001 – Mar 3, 2002.
@@ -5529,7 +5529,7 @@ Verification (v3.5, WS1): document-level verified — anchors body-read in full.
 [EFTA00087588](https://wiki.grokarchivehub.com/archive/EFTA00087588) — On Feb 7, 2004 a dance and pilates teacher who trained Epstein wrote to Maxwell that she was still dancing, pilates-ing and teaching, was 'very interested to keep training him as we work well together,' and understood 'he likes to work with a variety of beautiful, talented young women.' She wrote that if Maxwell wanted her to actively look for people to train or work with him, they would 'need to reach a financial arrangement as this will be my job,' or payment per referral, since she would otherwise be 'doing myself out of a job'; she said she had 'a couple of girls in mind' and asked what arrangement they would have, adding she could travel and be on call if paid accordingly. Maxwell forwarded the message asking 'want to do anything w/it /her.' The trainer is unnamed in the text layer; no ages are stated; her message is an offer to recruit for pay, not evidence anyone was recruited, and Maxwell's forwarding shows receipt, not action.
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P51 The 2001–2004 Palm Beach intelligence file on Epstein and Maxwell Probable Verification: V-WS1; v3.5 WS1: document-level verified
+P51 The 2001–2004 Palm Beach intelligence file on Epstein and Maxwell Probable [ P51 The 2001–2004 Palm Beach intelligence file on Epstein and Maxwell Probable ">Link to this story](# Verification: V-WS1; v3.5 WS1: document-level verified
 **Current dated stopping point:** 2004-11-29. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 6, 2001 – Nov 29, 2004.
@@ -5555,7 +5555,7 @@ Verification (v3.5, WS1): document-level verified — anchors body-read in full.
 v3.6 (WS-D) correction 14 — duplicate status UNRESOLVED: [EFTA00090685](https://grokarchivehub.com/search?q=EFTA00090685) (31 pp., DS9 OCVAN case report, disposition UNFOUNDED) is a DS9 filing of the same OCVAN case-file family as DS8 [EFTA00022654](https://grokarchivehub.com/search?q=EFTA00022654) (12 pp.); Dec 2001 entries match verbatim; duplicate vs longer printing NOT established (page counts differ; the DS9 copy's tail contains additional appended material not characterized here). Recorded as a DS9 filing of the same file family (corroboration, not a new anchor).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P52 Southern Trust invoicing Rothschild entities, Dec 2015 Probable Verification: V-WS-A; v3.6 WS-A: document-level verified
+P52 Southern Trust invoicing Rothschild entities, Dec 2015 Probable [ P52 Southern Trust invoicing Rothschild entities, Dec 2015 Probable ">Link to this story](# Verification: V-WS-A; v3.6 WS-A: document-level verified
 **Current dated stopping point:** 2015-12-17. Historical paragraphs below retain the dates of their original survey.
 
 Span: Dec 15–17, 2015.
@@ -5567,7 +5567,7 @@ Links: P34 (same entity, Southern Trust; chart [EFTA00080250](https://wiki.groka
 Verification (v3.6, WS-A): document-level verified — all anchors read in full and per-ID verified against corpus.db (all DS9).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P53 BBJ YG006 purchase: Epstein's $25.25M Boeing Business Jet negotiation, Sep 2014 – Jun 2015 Probable Verification: V-WS-B; v3.6 WS-B: document-level verified
+P53 BBJ YG006 purchase: Epstein's $25.25M Boeing Business Jet negotiation, Sep 2014 – Jun 2015 Probable [ P53 BBJ YG006 purchase: Epstein's $25.25M Boeing Business Jet negotiation, Sep 2014 – Jun 2015 Probable ">Link to this story](# Verification: V-WS-B; v3.6 WS-B: document-level verified
 **Current dated stopping point:** 2015-06-10. Historical paragraphs below retain the dates of their original survey.
 
 Span: Sep 3, 2014 – Jun 10, 2015.
@@ -5579,7 +5579,7 @@ Links: P15 (Air Ghislaine / aircraft acquisition — adjacent, NOT an extension)
 Verification (v3.6, WS-B): document-level verified — all anchors per-ID verified against corpus.db (DS9 ×13, DS10 ×5, DS11 ×5); [EFTA01119348](https://grokarchivehub.com/search?q=EFTA01119348) and [EFTA00585249](https://grokarchivehub.com/search?q=EFTA00585249) read at head depth only (27 pp. each).
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
-P54 Biosys fund raise — Epstein's conditional $10M LP commitment, Jun–Nov 2014 Probable Verification: V-WS-B; v3.6 WS-B: document-level verified
+P54 Biosys fund raise — Epstein's conditional $10M LP commitment, Jun–Nov 2014 Probable [ P54 Biosys fund raise — Epstein's conditional $10M LP commitment, Jun–Nov 2014 Probable ">Link to this story](# Verification: V-WS-B; v3.6 WS-B: document-level verified
 **Current dated stopping point:** 2014-11-16. Historical paragraphs below retain the dates of their original survey.
 
 Span: Jun 11 – Nov 16, 2014.

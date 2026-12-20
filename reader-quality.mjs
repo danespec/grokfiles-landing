@@ -1,3 +1,4 @@
+import { researchPaths } from './workers/lib/research-paths.mjs';
 import { PUBLICATION_POLICY } from './content/publication-policy.mjs';
 export function publicationRule(href){const u=new URL(href,'https://grokarchivehub.com');return PUBLICATION_POLICY[u.origin+(u.pathname.replace(/\/+$/,'')||'/')]||null;}
 import { READER_EDITORIAL_METADATA } from './content/reader-editorial-metadata.mjs';
@@ -143,6 +144,7 @@ export async function readerQualityResponse(response,request,entries=[],finalize
  if(request.method==='HEAD')return new Response(null,{status:response.status,headers});
  let html=qualityHtml(await response.text(),request.url,entries);
  const robots=headers.get('X-Robots-Tag');if(robots)html=meta(html,'robots',robots);
+ if(u.hostname==='grokarchivehub.com')html=researchPaths(html,request.url);
  if(typeof finalizeHtml==='function')html=finalizeHtml(html,headers);
  for(const n of ['Content-Length','Content-Encoding','ETag'])headers.delete(n);
  headers.set('X-GAH-Reader-Quality','20261027');
