@@ -62,10 +62,17 @@
       var path = location.pathname;
       if (location.hostname === 'wiki.grokarchivehub.com') {
         if (/^\/receipts\/[a-zA-Z0-9_-]+\/?$/.test(path)) event('wiki_receipt_view');
+        else if (/^\/archive\/EFTA\d{8}\/?$/.test(path)) event('wiki_record_view');
+        else if (/^\/catalog\//.test(path)) event('wiki_catalog_view');
+        else if (/^\/(?:topics|research)\//.test(path)) event('wiki_research_view');
       } else if (/^\/(news|investigations|dispatches|evidence-briefs|document-autopsies)\/[a-z0-9-]+\/?$/.test(path)) {
         event('editorial_article_view');
       } else if (/^\/guides\/[a-z0-9-]+\/?$/.test(path)) {
         event('research_guide_view');
+      } else if (/^\/atlas\/?$/.test(path)) {
+        event('story_atlas_view');
+      } else if (/^\/(?:entities|timelines|topics|reels|research)\//.test(path)) {
+        event('research_page_view');
       } else if (/^\/archive\/EFTA[0-9]{8}\/?$/.test(path)) {
         event('archive_dossier_view');
       }
@@ -178,6 +185,12 @@
         if (/^\/(investigations|news|dispatches|evidence-briefs|document-autopsies)\/[a-z0-9-]+\/?$/.test(target.pathname)) kind = 'article';
       }
       if (kind) event('guide_' + kind + '_click', {page_location:location.origin + location.pathname});
+    }
+    if (a && !debug && a.closest('nav[data-gah-paths]')) {
+      var next;
+      try { next = new URL(a.href,location.origin); } catch (_) { return; }
+      if (/^https:\/\/(?:wiki\.)?grokarchivehub\.com$/.test(next.origin) && !next.search && !next.hash)
+        event('research_tool_click',{page_location:location.origin+location.pathname,link_url:next.origin+next.pathname});
     }
     var card = a && a.closest('#gah-next-read, #gah-letter-next');
     if (!card || !/^(gah-next-read|gah-letter-next)$/.test(card.id)) return;
