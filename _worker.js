@@ -1530,7 +1530,7 @@ const CORE_SITEMAP_ENTRIES = [
   ["https://grokarchivehub.com/investigations/fbi-review-holdings-vault-parts-12-13", "2026-10-11"],
   ["https://grokarchivehub.com/guides/epstein-client-list-explained", "2026-10-11"],
   ["https://grokarchivehub.com/guides/epstein-files-transparency-act", "2026-10-11"],
-  ["https://grokarchivehub.com/guides/how-to-search-epstein-files", "2026-10-20"],
+  ["https://grokarchivehub.com/guides/how-to-search-epstein-files", "2026-12-20"],
   ["https://grokarchivehub.com/guides/epstein-files-data-set-1", "2026-11-17"],
   ["https://grokarchivehub.com/guides/epstein-files-data-set-2", "2026-11-17"],
   ["https://grokarchivehub.com/guides/epstein-files-data-set-3", "2026-11-17"],
@@ -1559,7 +1559,7 @@ const CORE_SITEMAP_ENTRIES = [
   ["https://grokarchivehub.com/entities/deutsche-bank-epstein-records", "2026-11-19"],
   ["https://grokarchivehub.com/entities/gratitude-america-financial-records", "2026-11-19"],
   ["https://grokarchivehub.com/research-data", "2026-11-19"],
-  ["https://grokarchivehub.com/guides/epstein-files-data-set-9", "2026-11-17"],
+  ["https://grokarchivehub.com/guides/epstein-files-data-set-9", "2026-12-20"],
   ["https://grokarchivehub.com/guides/doj-epstein-data-sets", "2026-11-17"],
   ["https://grokarchivehub.com/photos", "2026-10-23"],
   ["https://grokarchivehub.com/archive", "2026-10-23"],
@@ -7469,7 +7469,7 @@ function consentBootTag(env = {}, request = null) {
 }
 
 function consentScriptTag(env = {}, request = null) {
-  return `${consentBootTag(env, request)}\n  <link rel="stylesheet" href="/frontdoor/consent.css?v=GAH-ANALYTICS-GLOBAL-001">\n  <script data-cfasync="false" src="/frontdoor/analytics.js?v=GAH-ANALYTICS-UNIFIED-005"></script>\n  <script data-cfasync="false" defer src="/frontdoor/consent.js?v=GAH-ANALYTICS-GLOBAL-001"></script>`;
+  return `${consentBootTag(env, request)}\n  <link rel="stylesheet" href="/frontdoor/consent.css?v=GAH-ANALYTICS-GLOBAL-001">\n  <script data-cfasync="false" src="/frontdoor/analytics.js?v=GAH-ANALYTICS-UNIFIED-006"></script>\n  <script data-cfasync="false" defer src="/frontdoor/consent.js?v=GAH-ANALYTICS-GLOBAL-001"></script>`;
 }
 
 function ensureConsentScript(body, env = {}, policyPath = "") {

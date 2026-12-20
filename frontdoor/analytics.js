@@ -11,7 +11,9 @@
   var advanced = boot.advancedAnalytics === true && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1';
   var pendingMeasurement = false, automaticGrantedNavigation = -1, sentCookielessNavigation = -1;
   var previous = document.referrer || '', current = location.href;
-  var debug = new URL(location.href).searchParams.get('gah_debug') === '1';
+  var debug = new URL(location.href).searchParams.get('gah_debug') === '1' ||
+    /^https:\/\/tagassistant\.google\.com(?:\/|$)/i.test(previous) ||
+    new URL(location.href).searchParams.has('gtm_debug');
   var engagementTimer;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -62,6 +64,8 @@
         if (/^\/receipts\/[a-zA-Z0-9_-]+\/?$/.test(path)) event('wiki_receipt_view');
       } else if (/^\/(news|investigations|dispatches|evidence-briefs|document-autopsies)\/[a-z0-9-]+\/?$/.test(path)) {
         event('editorial_article_view');
+      } else if (/^\/guides\/[a-z0-9-]+\/?$/.test(path)) {
+        event('research_guide_view');
       } else if (/^\/archive\/EFTA[0-9]{8}\/?$/.test(path)) {
         event('archive_dossier_view');
       }
@@ -163,6 +167,18 @@
     if (!e.isTrusted || e.defaultPrevented || (e.type === 'auxclick' ? e.button !== 1 : e.button !== 0) ||
         navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && /^\/guides\/[a-z0-9-]+\/?$/.test(location.pathname) && !debug &&
+        a.closest('main') && location.hostname === 'grokarchivehub.com') {
+      var target;
+      try { target = new URL(a.href, location.origin); } catch (_) { return; }
+      var kind = '';
+      if (target.origin === 'https://www.justice.gov' && /^\/epstein(?:\/|$)/.test(target.pathname)) kind = 'doj';
+      if (target.origin === location.origin && target.pathname !== location.pathname) {
+        if (/^\/archive\/EFTA\d{8}\/?$/.test(target.pathname)) kind = 'record';
+        if (/^\/(investigations|news|dispatches|evidence-briefs|document-autopsies)\/[a-z0-9-]+\/?$/.test(target.pathname)) kind = 'article';
+      }
+      if (kind) event('guide_' + kind + '_click', {page_location:location.origin + location.pathname});
+    }
     var card = a && a.closest('#gah-next-read, #gah-letter-next');
     if (!card || !/^(gah-next-read|gah-letter-next)$/.test(card.id)) return;
     var u; try { u = new URL(a.href, location.origin); } catch (_) { return; }
