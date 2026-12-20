@@ -34,7 +34,7 @@ export function researchPaths(html,href) {
  if(/<meta\b[^>]*\b(?:noindex|none)\b[^>]*name=["'](?:robots|googlebot)["']|<meta\b[^>]*name=["'](?:robots|googlebot)["'][^>]*\b(?:noindex|none)\b/i.test(head))return html;
  const canonical=head.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']([^"']+)/i)?.[1];
  if(!canonical||canonical!==u.origin+u.pathname)return html;
- if(path==='/atlas')html=html.replace(/(<details class="story-entry" id="(story-[a-z0-9-]+)"[^>]*>[\s\S]*?<\/summary>)/gi,(all,id)=>all+'<p><a href="#'+id+'">Link to this story</a> · <a href="/archive/ids">Check EFTA references</a></p>');
+ if(path==='/atlas')html=html.replace(/(?:<details class="story-entry" id="(story-[a-z0-9-]+)"[^>]*>[\s\S]*?<\/summary>)/gi,(all,id)=>all+'<p><a href="#'+id+'">Link to this story</a> · <a href="/archive/ids">Check EFTA references</a></p>');
  const nav=links.filter(([to])=>new URL(to,u.origin).pathname.replace(/\/+$/,'')!==path).slice(0,3);
  const markup='<nav data-gah-paths aria-label="Research tools" style="display:flex;flex-wrap:wrap;gap:.6em 1.2em;align-items:baseline;margin:1.5em auto;padding:1em;max-width:68rem;border-block:1px solid currentColor;font-size:1rem;line-height:1.5"><strong>Research tools</strong>'+nav.map(([to,label])=>'<a style="color:inherit;text-decoration:underline;text-underline-offset:.2em" href="'+to+'">'+label+'</a>').join('')+'</nav>';
  const close=/<\/main>/i.test(html)?/<\/main>/i:/<\/body>/i;
