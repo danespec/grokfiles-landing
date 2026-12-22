@@ -39,6 +39,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:13px 9px;
   const form = document.getElementById('lookup');
   const field = document.getElementById('record-id');
   const result = document.getElementById('record-result');
+  const normalize = value => {
+    const match = value.replace(/\s/g, '').match(/^(?:EFTA)?(\d{1,8})(?:\.pdf)?$/i);
+    return match ? 'EFTA' + match[1].padStart(8, '0') : '';
+  };
   let active;
   field.addEventListener('input', () => {
     active?.abort();
@@ -47,13 +51,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:13px 9px;
   form.addEventListener('submit', async event => {
     event.preventDefault();
     active?.abort();
-    const match = field.value.replace(/\s/g, '').match(/^(?:EFTA)?(\d{1,8})(?:\.pdf)?$/i);
-    if (!match) {
+    const id = normalize(field.value);
+    if (!id) {
       result.textContent = 'Enter one EFTA number with 1 to 8 digits.';
       field.focus();
       return;
     }
-    const id = 'EFTA' + match[1].padStart(8, '0');
+    // Keep lookup fragments local. Never infer a parent PDF from a page stamp.
+    if (normalize(location.hash.slice(1)) !== id) history.replaceState(null, '', '#' + id);
+    const permalink = document.createElement('a');
+    permalink.href = '#' + id;
+    permalink.textContent = 'Link to this lookup';
+    const unresolved = reason => result.replaceChildren(
+      id + ' — Parent PDF and page unverified. ' + reason + ' ', permalink
+    );
+    // Citation only. The original contains private contact details.
+    if (id === 'EFTA00622303') {
+      result.replaceChildren(id + '.pdf — Page 1 of 6. Case 5:16-cv-00797-DMG-KS, Document 1, filed April 26, 2016. This complaint records allegations. It establishes no finding on the merits. ', permalink);
+      return;
+    }
     const path = '/archive/' + id;
     const controller = active = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
@@ -62,7 +78,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:13px 9px;
       const response = await fetch(path, {signal: controller.signal, redirect:'error'});
       if (controller.signal.aborted) return;
       if (response.status === 404 || response.status === 410) {
-        result.textContent = 'No GAH record found for ' + id + '.';
+        unresolved('No GAH record found.');
         return;
       }
       if (!response.ok) throw Error();
@@ -71,18 +87,27 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:13px 9px;
       const robots = (response.headers.get('X-Robots-Tag') || '') + ' ' + (doc.querySelector('meta[name="robots"]')?.content || '');
       if (controller.signal.aborted) return;
       if (canonical !== 'https://grokarchivehub.com' + path || /(?:^|[\s,])(?:noindex|none)(?=$|[\s,])/i.test(robots) ||
-          !doc.querySelector('h1')?.textContent.toUpperCase().includes(id)) {
-        result.textContent = 'No exact GAH record confirmed for ' + id + '.';
+          !new RegExp('\\b' + id + '\\b', 'i').test(doc.querySelector('h1')?.textContent || '')) {
+        unresolved('No exact GAH record confirmed.');
         return;
       }
       const link = document.createElement('a');
       link.href = path;
       link.textContent = 'Open ' + id + ' in the archive';
-      result.replaceChildren(link);
+      result.replaceChildren(link, ' · ', permalink);
     } catch {
-      if (active === controller && result.textContent) result.textContent = 'Could not verify ' + id + ' right now. Try again or use DOJ search.';
+      if (active === controller && result.textContent) unresolved('Try again or use DOJ search.');
     } finally { clearTimeout(timer); }
   });
+  function openLookup() {
+    const id = normalize(location.hash.slice(1));
+    if (!id) return;
+    field.value = id;
+    form.requestSubmit();
+    form.scrollIntoView({block:'center'});
+  }
+  window.addEventListener('hashchange', openLookup);
+  openLookup();
 })();
 </script>
 <p><strong>Worked example.</strong> <a href="/archive/EFTA00080260">Open Exhibit E</a> at pages 8–9 and <a href="/investigations/gratitude-america-money-trail-2015-2019#statement-check">compare the two March 8 entries with the bank statements</a>.</p>
