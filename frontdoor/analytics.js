@@ -186,6 +186,20 @@
       }
       if (kind) event('guide_' + kind + '_click', {page_location:location.origin + location.pathname});
     }
+    if (a && !debug && location.origin === 'https://grokarchivehub.com' && a.closest('main')) {
+      var cta = a.getAttribute('data-research-cta');
+      var destination = a.getAttribute('href');
+      // Fixed allowlist: record intent only, never a payment or email content.
+      var revenueIntent = {
+        bulk: ['/api/bulk/v1/purchase', 'bulk_api_click'],
+        docs: ['/api/bulk/v1/openapi.json', 'bulk_api_docs_click'],
+        feed: ['/contact#research-data', 'research_feed_click'],
+        inquiry: ['mailto:grokcloudflare@gmail.com?subject=GAH%20research%20data%20inquiry', 'research_data_inquiry_click']
+      };
+      var intent = Object.prototype.hasOwnProperty.call(revenueIntent, cta) && revenueIntent[cta];
+      if (intent && (destination === intent[0] || (cta === 'docs' && destination === '/api/bulk/v1/discovery')))
+        event(intent[1], {page_location:location.origin + location.pathname});
+    }
     if (a && !debug && a.closest('nav[data-gah-paths]')) {
       var next;
       try { next = new URL(a.href,location.origin); } catch (_) { return; }

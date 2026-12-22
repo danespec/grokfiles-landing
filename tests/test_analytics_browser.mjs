@@ -33,6 +33,30 @@ async function fixture(options={}) {
  return {context,page,commands,events,tags:()=>tagRequests};
 }
 try {
+ let revenue=await fixture({url:'https://grokarchivehub.com/?token=SECRET'});
+ await revenue.page.evaluate(()=>{
+  const main=document.createElement('main');
+  main.innerHTML='<a data-research-cta="bulk" href="/api/bulk/v1/purchase">API credits</a> <a data-research-cta="docs" href="/api/bulk/v1/discovery">API onboarding</a> <a data-research-cta="feed" href="/contact#research-data">Feed quote</a> <a data-research-cta="inquiry" href="mailto:grokcloudflare@gmail.com?subject=GAH%20research%20data%20inquiry">Email inquiry</a> <a data-research-cta="bulk" href="https://example.org/">Unapproved target</a>';
+  document.body.append(main);
+  document.addEventListener('click',e=>{if(e.target.closest('[data-research-cta]'))e.preventDefault();});
+ });
+ const clickRevenue=label=>revenue.page.getByRole('link',{name:label,exact:true}).click();
+ await clickRevenue('API credits');
+ assert.equal((await revenue.events('bulk_api_click')).length,0);
+ await revenue.page.getByRole('button',{name:'Allow analytics',exact:true}).click();
+ await revenue.page.waitForFunction(()=>document.documentElement.dataset.gahAnalytics==='pageview-queued');
+ for(const [label,event] of [['API credits','bulk_api_click'],['API onboarding','bulk_api_docs_click'],['Feed quote','research_feed_click'],['Email inquiry','research_data_inquiry_click']]){
+  await clickRevenue(label);
+  const rows=await revenue.events(event);
+  assert.equal(rows.length,1,event);
+  assert.equal(rows[0][2].page_location,'https://grokarchivehub.com/');
+  assert(!JSON.stringify(rows).includes('SECRET'));
+ }
+ await clickRevenue('Unapproved target');
+ assert.equal((await revenue.events('bulk_api_click')).length,1);
+ assert.equal((await revenue.events('purchase')).length,0);
+ check('Revenue CTAs measure consented intent only, exact destinations, no personal data or fabricated purchase',()=>{});
+ await revenue.context.close();
  let f=await fixture({gatewayInjected:true});
  check('gateway declaration never loads Google before consent',()=>assert.equal(f.tags(),0));
  await f.page.getByRole('button',{name:'Allow analytics',exact:true}).click();
