@@ -197,7 +197,14 @@
         inquiry: ['mailto:grokcloudflare@gmail.com?subject=GAH%20research%20data%20inquiry', 'research_data_inquiry_click']
       };
       var intent = Object.prototype.hasOwnProperty.call(revenueIntent, cta) && revenueIntent[cta];
-      if (intent && (destination === intent[0] || (cta === 'docs' && destination === '/api/bulk/v1/discovery')))
+      // The production HTML rewriter may emit absolute same-origin hrefs.
+      // Accept both literal forms, never an arbitrary host, query or mail body.
+      function matchesRevenueDestination(expected) {
+        return destination === expected ||
+          (expected.charAt(0) === '/' && destination === location.origin + expected);
+      }
+      if (intent && (matchesRevenueDestination(intent[0]) ||
+          (cta === 'docs' && matchesRevenueDestination('/api/bulk/v1/discovery'))))
         event(intent[1], {page_location:location.origin + location.pathname});
     }
     if (a && !debug && a.closest('nav[data-gah-paths]')) {
