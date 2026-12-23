@@ -36,7 +36,7 @@ try {
  let revenue=await fixture({url:'https://grokarchivehub.com/?token=SECRET'});
  await revenue.page.evaluate(()=>{
   const main=document.createElement('main');
-  main.innerHTML='<a data-research-cta="bulk" href="/api/bulk/v1/purchase">API credits</a> <a data-research-cta="docs" href="/api/bulk/v1/discovery">API onboarding</a> <a data-research-cta="feed" href="/contact#research-data">Feed quote</a> <a data-research-cta="inquiry" href="mailto:grokcloudflare@gmail.com?subject=GAH%20research%20data%20inquiry">Email inquiry</a> <a data-research-cta="bulk" href="https://example.org/">Unapproved target</a>';
+  main.innerHTML='<a data-research-cta="bulk" href="/api/bulk/v1/purchase">API credits</a> <a data-research-cta="docs" href="/api/bulk/v1/discovery">API onboarding</a> <a data-research-cta="feed" href="/contact#research-data">Feed quote</a> <a data-research-cta="inquiry" href="mailto:grokcloudflare@gmail.com?subject=GAH%20research%20data%20inquiry">Email inquiry</a> <a data-research-cta="bulk" href="https://grokarchivehub.com/api/bulk/v1/purchase">Absolute credits</a> <a data-research-cta="docs" href="https://grokarchivehub.com/api/bulk/v1/openapi.json">Absolute API docs</a> <a data-research-cta="docs" href="https://grokarchivehub.com/api/bulk/v1/discovery">Absolute onboarding</a> <a data-research-cta="feed" href="https://grokarchivehub.com/contact#research-data">Absolute quote</a> <a data-research-cta="bulk" href="https://example.org/">Unapproved target</a> <a data-research-cta="bulk" href="https://grokarchivehub.com.example.org/api/bulk/v1/purchase">Lookalike host</a> <a data-research-cta="bulk" href="https://grokarchivehub.com/api/bulk/v1/purchase?extra=1">Unexpected query</a>';
   document.body.append(main);
   document.addEventListener('click',e=>{if(e.target.closest('[data-research-cta]'))e.preventDefault();});
  });
@@ -52,8 +52,15 @@ try {
   assert.equal(rows[0][2].page_location,'https://grokarchivehub.com/');
   assert(!JSON.stringify(rows).includes('SECRET'));
  }
- await clickRevenue('Unapproved target');
- assert.equal((await revenue.events('bulk_api_click')).length,1);
+ for(const [label,event,count] of [['Absolute credits','bulk_api_click',2],['Absolute API docs','bulk_api_docs_click',2],['Absolute onboarding','bulk_api_docs_click',3],['Absolute quote','research_feed_click',2]]){
+  await clickRevenue(label);
+  const rows=await revenue.events(event);
+  assert.equal(rows.length,count,event);
+  assert.equal(rows.at(-1)[2].page_location,'https://grokarchivehub.com/');
+  assert(!JSON.stringify(rows).includes('SECRET'));
+ }
+ for(const label of ['Unapproved target','Lookalike host','Unexpected query']) await clickRevenue(label);
+ assert.equal((await revenue.events('bulk_api_click')).length,2);
  assert.equal((await revenue.events('purchase')).length,0);
  check('Revenue CTAs measure consented intent only, exact destinations, no personal data or fabricated purchase',()=>{});
  await revenue.context.close();
