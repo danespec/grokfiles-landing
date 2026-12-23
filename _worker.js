@@ -1,6 +1,6 @@
 import {crawlerReport} from "./workers/lib/crawler-report.mjs";
 import {discovery as bulkDiscovery} from "./workers/lib/bulk-discovery.mjs";
-import {bulkCredits} from "./workers/lib/bulk-credits.mjs";
+import {bulkCredits,crawlEligible} from "./workers/lib/bulk-credits.mjs";
 import { forensicMedia } from './content/forensic-media.mjs';
 import {askEditorialExtract,askSourceWithdrawn,askEditorialRestricted,askEditorialProduction,ASK_VERSION,ASK_PRODUCTION_VERSION} from "./content/ask-editorial-extraction.mjs";
 import { webBotDirectory } from "./workers/lib/web-bot-auth.mjs";
@@ -1773,6 +1773,14 @@ const AGENT_READY_ROBOTS_TXT = [
   "User-agent: Google-CloudVertexBot",
   "User-agent: Baiduspider",
   "User-agent: PetalBot",
+  "User-agent: OAI-SearchBot",
+  "User-agent: Claude-SearchBot",
+  "User-agent: PerplexityBot",
+  "User-agent: Epochal-Search",
+  "User-agent: YouBot",
+  "Allow: /api/bulk/v1/",
+  "Allow: /.well-known/gah-bulk-commerce.json",
+  "# Prepaid access https://grokarchivehub.com/api/bulk/v1/discovery",
   "Disallow: /",
   "",
   "# GAH-AGENT-READINESS-L1-001",
@@ -19520,6 +19528,19 @@ export default {
   },
 
   async fetch(request, env, ctx) {
+    const target = new URL(request.url);
+    const agent = request.headers.get("User-Agent") || "";
+    if (/^(?:www\.)?grokarchivehub\.com$/.test(target.hostname) &&
+        /\b(?:GPTBot|OAI-SearchBot|ClaudeBot|Claude-SearchBot|PerplexityBot|Epochal-Search|YouBot|CCBot|anthropic-ai|Claude-Web|Amazonbot|Bytespider|Diffbot|omgili|cohere-ai|MistralAI-Training|meta-externalagent|GoogleOther|Google-CloudVertexBot|PetalBot|Baiduspider)\b/i.test(agent) &&
+        !/^\/(?:robots\.txt$|sitemap[^/]*\.xml$|\.well-known\/(?:gah-bulk-commerce\.json|security\.txt|web-bot-auth)$|api\/bulk\/v1\/|contact$)/.test(target.pathname)) {
+      const root = "https://grokarchivehub.com/api/bulk/v1/";
+      const eligible = crawlEligible(target.pathname);
+      const info = {error:eligible?"prepaid_access_required":"automated_access_restricted",checkout:root+"purchase",discovery:root+"discovery",crawl:root+"crawl",usd_per_eligible_page:"0.001",terms:"Buyer-approved prepaid access for selected public HTML pages only. No training rights."};
+      return new Response(request.method==="HEAD"?null:JSON.stringify(info),{status:eligible?402:403,headers:{
+        "Content-Type":"application/json", "Cache-Control":"private, no-store", "Vary":"User-Agent",
+        "Link":'<'+root+'purchase>; rel="payment", <'+root+'openapi.json>; rel="service-desc"'
+      }});
+    }
     const forensicResponse = await forensicMedia(request, env);
     if (forensicResponse) return forensicResponse;
     // STAGING-HARDEN-001: all staging responses carry privacy headers.
@@ -19556,7 +19577,7 @@ export default {
       const auth=xAdminDirectAuthContext(request,env);
       return crawlerReport(request,env,auth.method==="bearer"&&auth.ok);
     }
-    if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok);
+    if(path.startsWith("/api/bulk/v1/")) return bulkCredits(request,env,(r,e)=>xAdminDirectAuthContext(r,e).method==="bearer"&&xAdminDirectAuthContext(r,e).ok, publicRequest=>this.handleStagingFetch(publicRequest,env));
     // GAH-SEO-EXPORT-001: serve only three reviewed public metadata snapshots.
     // Explicit allowlist prevents the legacy proof proxy from swallowing CSV/JSON requests.
     if ((request.method === "GET" || request.method === "HEAD") && url.hostname === APEX_HOST && path.startsWith("/research-data/")) {
