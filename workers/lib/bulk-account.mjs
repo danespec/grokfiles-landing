@@ -24,7 +24,7 @@ export async function dashboard(db){
   const since=new Date(Date.now()-days*86400000).toISOString();
   const one=(q,...a)=>db.prepare(q).bind(...a).first();
   const payments=await one(`SELECT count(*) successful,coalesce(sum(o.cents),0) gross_cents,CASE WHEN count(*)=count(r.net_cents) THEN coalesce(sum(r.net_cents),0) END capture_net_cents,coalesce(sum(o.units),0) credits_purchased FROM bulk_orders o LEFT JOIN bulk_receipts r ON r.order_id=o.id WHERE o.state='credited' AND coalesce(r.paid_at,o.created_at)>=?`,since);
-  const usage=await one('SELECT count(*) retrieval_requests,coalesce(sum(units),0) billable_records,count(distinct client_id) retrieving_customers FROM bulk_usage WHERE created_at>=?',since);
+  const usage=await one('SELECT count(*) retrieval_requests,coalesce(sum(case when page>0 then units else 0 end),0) billable_records,count(case when page=0 then 1 end) paid_pages,count(distinct client_id) retrieving_customers FROM bulk_usage WHERE created_at>=?',since);
   const customers=await one(`SELECT count(*) registrations,count(CASE WHEN EXISTS(SELECT 1 FROM bulk_orders o WHERE o.client_id=r.client_id AND o.state='credited') THEN 1 END) converted FROM bulk_registrations r JOIN bulk_clients c ON c.id=r.client_id WHERE c.created_at>=?`,since);
   const holds=await list(db,'SELECT event_type,count(distinct event_id) events FROM bulk_payment_holds WHERE created_at>=? GROUP BY event_type',since);
   const pending=await one("SELECT count(*) uncredited_orders FROM bulk_orders WHERE state='created' AND created_at>=?",since);

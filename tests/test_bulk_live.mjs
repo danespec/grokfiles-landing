@@ -104,3 +104,38 @@ const count=sql.prepare('SELECT count(*) AS n FROM bulk_clients').get().n;
 assert.equal((await reg())[0],429);
 assert.equal(sql.prepare('SELECT count(*) AS n FROM bulk_clients').get().n,count);
 assert.equal((await call('/operator/metrics',{key:'test-operator'}))[1].periods['1'].registrations,4);
+{
+ const isolated=database(true), config={...env,GAH_BULK_LIVE_DB:isolated.db};
+ const [,buyer]=await call('/operator/client',{method:'POST',key:'test-operator',config});
+ const input={path:'/',accept_credits:1,request_id:crypto.randomUUID()};
+ const post=(data,headers={})=>new Request(root+'/crawl',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+buyer.api_key,...headers},body:JSON.stringify(data)});
+ const read=async r=>{
+  assert.equal(r.headers.has('Authorization'),false);
+  assert.equal(r.headers.has('Cookie'),false);
+  return new Response('<html>Public page</html>',{headers:{'Content-Type':'text/html'}});
+ };
+ const run=(data,render=read)=>bulkCredits(post(data),config,admin,render);
+ assert.equal((await run(input)).status,402);
+ const balance=()=>isolated.sql.prepare('SELECT balance FROM bulk_clients').get().balance;
+ isolated.sql.exec('UPDATE bulk_clients SET balance=3');
+ for(const path of ['/admin','/api/bulk/v1/crawl','//example.org','/news/../private','/news/x?q=1','/members/','/news/%2f'])assert.equal((await run({...input,path})).status,400);
+ assert.equal((await run({...input,accept_credits:0})).status,400);
+ assert.equal((await run(input,()=>new Response('Gone',{status:410}))).status,404);
+ assert.equal(balance(),3);
+ for(const result of await Promise.all([run(input),run(input)]))assert.equal(result.status,200);
+ assert.equal(balance(),2);
+ assert.equal((await run({...input,path:'/news/other'})).status,409);
+ assert.equal((await run(input,()=>new Response('changed',{headers:{'Content-Type':'text/html'}}))).status,409);
+ assert.equal(balance(),2);
+ for(const agent of ['GPTBot/1.2','OAI-SearchBot','ClaudeBot','PerplexityBot','Amazonbot']){
+  const r=await worker.fetch(new Request('https://grokarchivehub.com/',{headers:{'User-Agent':agent}}),config,{});
+  assert.equal(r.status,402);
+  assert.equal((await r.json()).crawl,root+'/crawl');
+ }
+ config.ASSETS={fetch:async()=>new Response(readFileSync(new URL('../index.html',import.meta.url)),{headers:{'Content-Type':'text/html'}})};
+ const actual=await worker.handleStagingFetch(post({...input,request_id:crypto.randomUUID()}),config);
+ assert.equal(actual.status,200);
+ assert.match((await actual.json()).html,/Grok Archive Hub/i);
+ assert.equal(balance(),1);
+ console.log('Paid page gate, isolated ledger, replay and anonymous homepage passed');
+}

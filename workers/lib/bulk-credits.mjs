@@ -98,7 +98,11 @@ async function paymentWebhook(request,cfg){
  await cfg.db.batch(changes);
  return reply({received:true});
 }
-export async function bulkCredits(request,env,admin){
+export function crawlEligible(path){
+ return typeof path==='string' && path.length<=240 && !/[\r\n]/.test(path) &&
+  /^\/(?:(?:news|guides|investigations|evidence-briefs)\/[a-z0-9][a-z0-9-]*)?$/.test(path);
+}
+export async function bulkCredits(request,env,admin,readPublic){
  const u=new URL(request.url),path=u.pathname,method=request.method;
  if(u.hostname!=='grokarchivehub.com'&&!u.hostname.endsWith('.gah-staging-517b8499.pages.dev')&&!(u.hostname==='gah-bulk-sandbox.pages.dev'&&env.GAH_BULK_SANDBOX_HOST===u.hostname))return reply({error:'not_found'},404);
  const cfg=configuration(env,u.hostname),db=cfg.db;
@@ -106,7 +110,7 @@ export async function bulkCredits(request,env,admin){
  let liveLedger=false;
  if(cfg.live&&cfg.isolated&&cfg.ready){try{liveLedger=(await first(db,"SELECT mode FROM bulk_environment WHERE singleton=1"))?.mode==='live';}catch(_){}}
  const active=cfg.enabled&&(!cfg.live||liveLedger);
- if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:active?(cfg.live?'live':'sandbox'):'disabled',live_charges:!!(cfg.live&&active),payment_configured:cfg.ready,packages:PACKS,onboarding:ROOT+'/discovery',purchase:ROOT+'/purchase',unit:'one returned public metadata record',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; buyer approval for each purchase; no automatic charges'});
+ if(path===ROOT+'/catalog'&&method==='GET')return reply({schema:'gah.bulk-credits.v1',mode:active?(cfg.live?'live':'sandbox'):'disabled',live_charges:!!(cfg.live&&active),payment_configured:cfg.ready,packages:PACKS,onboarding:ROOT+'/discovery',purchase:ROOT+'/purchase',unit:'one returned public metadata record or one eligible HTML page via /crawl',crawl:ROOT+'/crawl',public_archive_free:true,service:'public document finding-aid export',billing:'prepaid; buyer approval for each purchase; no automatic charges'});
  try{
   // Keep signed payment holds available when new live purchases are paused.
   if(path===ROOT+'/webhook'&&(cfg.live?liveLedger:active))return await paymentWebhook(request,cfg);
@@ -194,6 +198,31 @@ export async function bulkCredits(request,env,admin){
    await db.batch([db.prepare("UPDATE bulk_orders SET capture_id=?,state='credited' WHERE id=? AND state='created'").bind(cap,o.id),db.prepare('INSERT OR IGNORE INTO bulk_receipts(order_id,fee_cents,net_cents,paid_at) VALUES(?,?,?,?)').bind(o.id,cents(breakdown?.paypal_fee),cents(breakdown?.net_amount),now())]);
    if(cfg.live)await notifyFirstPayment(db,env).catch(()=>{});
    return reply({state:'credited',units:o.units,sandbox:!cfg.live});
+  }
+  if(path===ROOT+'/crawl'&&method==='POST'&&readPublic){
+   const j=await body(request),id=j.request_id,route=j.path;
+   if(!uuid.test(id||'')||typeof id!=='string'||!crawlEligible(route)||j.accept_credits!==1)return reply({error:'eligible_path_uuid_and_one_credit_consent_required'},400);
+   // Page zero is outside /retrieve's 1..10000 range. Keep only a receipt so withdrawals take effect on retries.
+   const lookup=()=>first(db,'SELECT page,response_json,created_at FROM bulk_usage WHERE client_id=? AND request_id=?',client.id,id);
+   const existing=await lookup();
+   if(!existing&&client.balance<1)return reply({error:'credits_required',catalog:ROOT+'/catalog'},402);
+   const url='https://grokarchivehub.com'+route;
+   const response=await readPublic(new Request(url,{headers:{Accept:'text/html'},redirect:'manual'}));
+   if(response.status!==200||!/^text\/html\b/i.test(response.headers.get('Content-Type')||'')||
+      response.headers.has('Set-Cookie')||/private/i.test(response.headers.get('Cache-Control')||'')||
+      /noindex/i.test(response.headers.get('X-Robots-Tag')||''))return reply({error:'page_unavailable'},404);
+   const html=await response.text();
+   if(!html||html.length>1500000||/<meta[^>]+noindex/i.test(html))return reply({error:'page_unavailable'},404);
+   const receipt=JSON.stringify({url,sha256:await sha(html)});
+   if(!existing){
+    try{await run(db,'INSERT OR IGNORE INTO bulk_usage(client_id,request_id,page,units,response_json,created_at) VALUES(?,?,?,?,?,?)',client.id,id,0,1,receipt,now());}
+    catch(e){if(/insufficient_credits/.test(String(e)+String(e.cause)))return reply({error:'credits_required'},402);throw e;}
+   }
+   const saved=existing||await lookup();
+   if(!saved)throw Error('ledger_unavailable');
+   if(saved.page!==0||saved.response_json!==receipt)return reply({error:'request_id_conflict_or_changed_content'},409);
+   if(!(await first(db,'SELECT enabled FROM bulk_clients WHERE id=?',client.id))?.enabled)return reply({error:'invalid_client'},401);
+   return reply({url,request_id:id,units:1,html});
   }
   if(path===ROOT+'/retrieve'&&method==='POST'){
    const j=await body(request),id=j.request_id,page=j.page;
