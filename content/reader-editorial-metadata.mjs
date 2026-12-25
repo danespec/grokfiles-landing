@@ -1409,7 +1409,7 @@ export const READER_EDITORIAL_METADATA = {
   },
   "https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": {
     "title": "Epstein Files Transparency Act II Becomes Law",
-    "description": "Oklahoma filed an EFTA II enforcement lawsuit. California requested DOJ records in a separate letter. Neither establishes a public release date."
+    "description": "DOJ offered Rep. Garcia reading-room access in a December 24 letter and disputed delivery of unredacted copies to committee staff. No new release verified."
   },
   "https://grokarchivehub.com/news/doe-privacy-act-motion-denied-november-24-2026": {
     "title": "Epstein Victims’ Privacy Act Claim Survives",
