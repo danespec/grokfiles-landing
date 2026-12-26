@@ -21,7 +21,7 @@ if version=="v3.90":
 if version=="v3.91":
     ds9_note='v3.91 merges cut 52 into preserved v3.90. 136 added reference entries, 1 already cited and 2 held. 38 added entries are citation-only, not independent proofs. Crew-reported 33/33 primary, 24/25 independent. Near-duplicate threshold check FAILED; 92 classification calls remain for re-adjudication. Source packet and seen.pkl withheld under standing privacy protocol; original source-level validation not repeated. No new public identity mapping. The Touhy comparison EFTA00089731 / EFTA00023326 and warrant image check EFTA00089045 remain open. EFTA00090036 held as fragment candidate, not a P17 extension. DS9 4,395 listing entries processed; DS8 and DS9 incomplete. No current DS8 unopened total has been established.'
 assert data['internal_only'] is False
-if version == 'v3.92':
+if version in ('v3.92', 'v3.93'):
     ds9_note = data['coverage_headline']
 assert len(data['stories'])==85
 assert sum(s['tier']=='confirmed' for s in data['stories'])==30
@@ -54,7 +54,7 @@ for sid,title,body,story in blocks:
     content=render(body)
     # Link exact Bates IDs to the existing archive reader; never fabricate DOJ set URLs.
     dossiers={e['id'] for e in json.loads((root/'content/identifier-dossiers.json').read_text())['entries']}
-    protected = set(data.get('privacy_minimized_cut52_ids', [])) | set(data.get('privacy_minimized_cut53_54_ids', []))
+    protected = set(data.get('privacy_minimized_cut52_ids', [])) | set(data.get('privacy_minimized_cut53_54_ids', [])) | set(data.get('privacy_minimized_cut55_ids', []))
     content=re.sub(r'\bEFTA\d{8}\b',lambda m: f'<span class="bates" title="Privacy-minimized source reference">{m[0]}</span>' if m[0] in protected else f'<a class="bates" href="'+('/archive/'+m[0] if m[0] in dossiers else '/search?q='+m[0])+f'">{m[0]}</a>',content)
     entries.append(f'<details class="story-entry" id="{anchor}" data-tier="{tier}"><summary><span class="story-number">{esc(sid)}</span><span>{esc(title)}</span><span class="tier {tier}">{tier.title()}</span></summary><div class="entry-body"><p class="verification">Verification: {esc(story.get("verification","As stated below"))}</p>{content}<p><a href="#story-index">Back to story index ↑</a></p></div></details>')
 coverage=section('Coverage table')

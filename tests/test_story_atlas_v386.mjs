@@ -27,11 +27,11 @@ assert(html.includes('Florida supervision'));assert(html.includes('Declared NPA 
 for(const s of data.stories) assert(html.includes('id="story-'+s.id.toLowerCase()+'"'));
 console.log('PASS atlas routes, canonical, indexability, sitemap, exact JSON, HEAD, 85 unique story targets, P2 separation');
 
-assert.equal(data.version,'v3.92');
-assert.equal(data.stories.reduce((n,s)=>n+s.anchors.length,0),4054);
+assert.equal(data.version,'v3.93');
+assert.equal(data.stories.reduce((n,s)=>n+s.anchors.length,0),4074);
 assert.equal(data.counts.total_entries,235);
-assert.equal(data.counts.merged_delivery_references,3410);
-assert(html.includes('V3.92') && html.includes('5,393 listing entries processed'));
+assert.equal(data.counts.merged_delivery_references,3430);
+assert(html.includes('V3.93') && html.includes('5,393 listing entries processed'));
 const prior=JSON.parse(await fs.readFile(new URL('../content/story-atlas-v3122.json',import.meta.url),'utf8'));
 for(const before of prior.stories){
  const now=data.stories.find(s=>s.id===before.id);assert(now);
@@ -101,3 +101,21 @@ for (const id of data.privacy_minimized_cut53_54_ids) {
  assert(!html.includes(`href="/archive/${id}"`));
 }
 console.log('PASS cuts 53 and 54 preserve published stories, count only admitted references and distinguish retrieval from reading depth');
+
+const previous55 = JSON.parse(await fs.readFile(new URL('../content/story-atlas-v392.json', import.meta.url), 'utf8'));
+const approved55 = {"3": ["EFTA00097676", "EFTA00098169", "EFTA00098170", "EFTA00100380"], "5": ["EFTA00097585", "EFTA00097783", "EFTA00097829", "EFTA00097918", "EFTA00097940", "EFTA00098114", "EFTA00098164", "EFTA00098449", "EFTA00098762", "EFTA00098780", "EFTA00099089", "EFTA00099216", "EFTA00099526", "EFTA00099910"], "P18": ["EFTA00099645", "EFTA00099647"]};
+assert.deepEqual(data.privacy_minimized_cut55_ids, Object.values(approved55).flat().sort());
+for (const old of previous55.stories) {
+ const now = data.stories.find(s => s.id === old.id);
+ const added = approved55[old.id] || [];
+ assert.deepEqual(now.anchors, [...old.anchors, ...added.map(id => 'DS9: ' + id)]);
+ assert(now.entry_markdown.startsWith(old.entry_markdown));
+ assert.deepEqual({...now, anchors: old.anchors, entry_markdown: old.entry_markdown}, old);
+ for (const id of added) {
+  assert.equal(data.anchor_evidentiary_roles_v3137[old.id + ':' + id], 'citation_only');
+  assert(data.privacy_minimized_document_ids.includes(id));
+  assert(html.includes('>'+id+'</span>'));
+  assert(!html.includes('href="/search?q='+id+'"') && !html.includes('href="/archive/'+id+'"'));
+ }
+}
+console.log('PASS cut 55 exact docket additions and prior story preservation');

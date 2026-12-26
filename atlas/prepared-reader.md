@@ -16,7 +16,7 @@ Menu
 [Skip to content](https://grokarchivehub.com/atlas/#main)
 [GAH GROK ARCHIVE HUB ](https://grokarchivehub.com/)
 
-THE DOCUMENTS, CONNECTED · V3.92
+THE DOCUMENTS, CONNECTED · V3.93
 
 # Story Atlas
 A map of connected stories in the public Epstein document corpus, built from the documents. Follow the people, events, and money through cited records to an endpoint—or the dated point where the trail goes cold.
@@ -25,7 +25,7 @@ A map of connected stories in the public Epstein document corpus, built from the
 **55** probable chains
 **150** fragments
 
-235 entries · Corpus scope: 1,380,938 documents · 2026-12-08
+235 entries · Corpus scope: 1,380,938 documents · 2026-12-26
 [Explore the stories ↓](https://grokarchivehub.com/atlas/#story-index)[Download the data ↗](https://grokarchivehub.com/atlas/data.json)
 
 **A survey, not a census.** These are mapped stories from surveyed material, not the total number of stories in the files. A confirmed chain confirms only the claim described in that entry. Association does not establish wrongdoing; allegations remain allegations; a proposed meeting does not establish attendance. [See exactly what was examined.](https://grokarchivehub.com/atlas/#coverage)
@@ -953,6 +953,8 @@ EFTA00094832 : On May 13–14, 2019 SDNY followed up with the FBI about shipping
 The July 11, 2019 bank and card-record subpoenas are one investigative step. The requests identify the categories sought. They establish no production or underlying transaction.
 
 **Citation-only locators:** EFTA00094834 , EFTA00094863 , EFTA00094867 , EFTA00094876 , EFTA00094883 , EFTA00094953 , EFTA00094959 , EFTA00095048 , EFTA00097167 , EFTA00097169 , EFTA00097178 , EFTA00097184 , EFTA00097211 , [EFTA00097221](https://grokarchivehub.com/search?q=EFTA00097221), [EFTA00097227](https://grokarchivehub.com/search?q=EFTA00097227), EFTA00097241 , EFTA00097253 . These references do not add independent findings.
+
+**Cut 55 · Docket references only.** U.S. District Court for the Southern District of New York, case 19-cr-490, page 1 of each document. EFTA00097676 , EFTA00098169 , EFTA00098170 , EFTA00100380 .
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 4 MCC detention and death Confirmed [Link to this story](#story-4) · [Check EFTA references](/archive/ids)
@@ -2144,6 +2146,8 @@ EFTA00091013 : A March 10, 2021 SDNY FOIA tracking snapshot records how several 
 **Data Set 9 cut 54 update.**
 
 **Citation-only locators:** EFTA00094756 . These references do not add independent findings.
+
+**Cut 55 · Docket references only.** U.S. District Court for the Southern District of New York, case 20-cr-330, page 1 of each document. EFTA00097585 , EFTA00097783 , EFTA00097829 , EFTA00097918 , EFTA00097940 , EFTA00098114 , EFTA00098164 , EFTA00098449 , EFTA00098762 , EFTA00098780 , EFTA00099089 , EFTA00099216 , EFTA00099526 , EFTA00099910 .
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 6 Rothstein/Edwards Ponzi dispute Confirmed [Link to this story](#story-6) · [Check EFTA references](/archive/ids)
@@ -4306,6 +4310,8 @@ v3.129 extension (DS9 reading pass, cut 47). [EFTA00078008](https://wiki.grokarc
 **Data Set 9 cut 53 update.**
 
 **Citation-only locators:** EFTA00091619 , EFTA00094116 . These references do not add independent findings.
+
+**Cut 55 · Docket references only.** U.S. District Court for the Southern District of New York, case 20-cv-833, page 1 of each document. EFTA00099645 , EFTA00099647 .
 [Back to story index ↑](https://grokarchivehub.com/atlas/#story-index)
 
 P19 Epstein's successive wills, 2001–2014 Probable [Link to this story](#story-p19) · [Check EFTA references](/archive/ids)
@@ -6406,7 +6412,7 @@ F-40-1. Post-death fund holds: Honeycomb, Aug 2019 (WS3). EFTA00068100 (DS9, 1 p
 - F-39-1. Bruce Green's filed correction of a professional-role attribution. EFTA00011025 (1 p., filed Sep 4, 2019 in 19-cr-490, Doc. 55) responds to remarks at the Aug 27 hearing: Green says he had never been counsel to Epstein, his estate, or anyone in an Epstein-related case. He distinguishes an expert declaration supporting a motion to disqualify Boies and his firm in a related defamation case from serving as counsel or advocate, and says that expert work ended in June. This is Green's own correction, not an adjudicated finding; it prevents an unsupported counsel-role inference. Single filed letter, no resolution of the underlying litigation established here. Classification: fragment. Links: Story 3, P3.
 
 ## Verification and review scope
-Public v3.92 incorporates research cut v3.136 through Data Set 9 cuts 53 and 54. Adds 179 story-reference entries, including 174 citation-only entries; 1 references were already cited or repeated and 1 privacy-sensitive reference was held. Citations do not count as independent proofs. The source crew reported 5,393 listing entries processed. Cut 54 recorded 371 unavailable standalone URLs; 351 Bates IDs matched text in retrieved PDFs and the remaining 20 were located in three additional host PDFs. Those retrieval matches do not change reported reading depth. Cut 54 reports 33/33 primary and 24/25 independent checks. The near-duplicate threshold check FAILED. Cut 52 disclosed 92 classification calls requiring re-adjudication. Original full-corpus validation was not repeated. No current DS8 unopened total has been established. DS8 and DS9 remain incomplete.
+Public v3.93 adds 20 Data Set 9 docket references from cut 55. Each identifies a case on page 1. None adds independent evidence for a story. The 4,074 references include all 4,054 previous entries. Reading depth and story ratings are unchanged. Public v3.92 incorporates research cut v3.136 through Data Set 9 cuts 53 and 54. Adds 179 story-reference entries, including 174 citation-only entries; 1 references were already cited or repeated and 1 privacy-sensitive reference was held. Citations do not count as independent proofs. The source crew reported 5,393 listing entries processed. Cut 54 recorded 371 unavailable standalone URLs; 351 Bates IDs matched text in retrieved PDFs and the remaining 20 were located in three additional host PDFs. Those retrieval matches do not change reported reading depth. Cut 54 reports 33/33 primary and 24/25 independent checks. The near-duplicate threshold check FAILED. Cut 52 disclosed 92 classification calls requiring re-adjudication. Original full-corpus validation was not repeated. No current DS8 unopened total has been established. DS8 and DS9 remain incomplete.
 **Completed DS8 passes through v3.82:** the actionable first-open pass, non-protected substantive deepening pass, and 1,050-document protected pass are complete at their stated depths. The protected pass added 191 anchors. The v3.82 baseline contains 2,458 story-anchor references across all sets, 82 mapped stories and 139 fragments. These are surveyed counts, not a corpus census.
 The inherited 4,167-document partial queue now comprises 3,899 condensed text-layer reads, 82 opening-only reads, four structure scans, 55 near-duplicates with residual lines read, and 127 bulk items dropped after earlier screening. The image queue contains 223 lower-confidence OCR reads and 165 “No Images Produced” placeholders. The two queues overlap by 86 IDs and must not be added as distinct-document totals. The two earlier capped skips were characterized without an established story connection.
 **Reading method:** condensed reads inspect lines not already read in another document or packet, omitting repeated lines, selected address headers and confidentiality footers. This does not establish human review or a full page-image audit. Opening-only reads and scans are not full reads. A dropped bulk item is a screening decision, not proof it contains no story.
