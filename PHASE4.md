@@ -22,3 +22,7 @@ GAH had four search inputs and 223 links in the mobile DOM including hidden pane
 ### Rollback
 
 Before each release, record the active production deployment. Restore that deployment through Pages rollback if a gate fails. Restore the corresponding worker, publication bundle and assets as a unit. Verify the apex, canonical, search, Atlas JSON and graph, consent, Ask withdrawal and payment boundaries before resuming. Revert the matching Git changes by reviewed PR without discarding later research. Stop at the last known good stage if fresh material has superseded the rollback target.
+
+## 4B · Apex
+
+4A merged in #404 at dcba0df and released as 7dc49255-22a7-4c33-92ec-dda63cbd1926. Verified the public stylesheet hash. Revert to a854588a-90f6-4686-8486-c6e8f3da4a03 if required. The homepage uses the existing search form, publication links, rotating public dossiers, a shared-record preview and dated archive verification. The 50/85 progress value measures overlap, never percent reviewed.
