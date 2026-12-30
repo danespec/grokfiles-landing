@@ -58,6 +58,12 @@ def exercise(browser, width):
     expect(network.locator('.atlas-record')).to_have_count(len(data['document_nodes']))
     expect(network.locator('li')).to_have_count(len(data['edges']))
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    for record in ['EFTA00039025', 'EFTA00039660']:
+        network.get_by_text('Trace '+record).click()
+        expect(network.locator('.atlas-record')).to_have_count(1)
+        expect(network.locator('li')).to_have_count(1)
+        expect(network.locator('a[href="#story-4"]')).to_have_count(1)
+        page.locator('#atlas-reset').click()
     network.get_by_text('Trace EFTA00039416').click()
     expect(network.locator('li')).to_have_count(2)
     expect(network.get_by_text('Read investigation')).to_have_attribute('href',
@@ -67,6 +73,8 @@ def exercise(browser, width):
     search.fill("EFTA-00039416")
     expect(hits).to_have_count(2)
     view.select_option('graph')
+    expect(network.locator('.atlas-record')).to_have_count(1)
+    expect(network.locator('li')).to_have_count(2)
     network.locator('a[href="#story-24"]').click()
     expect(page.locator('#story-24')).to_have_attribute('open','')
     page.locator('#story-24 .atlas-related button').press('Enter')

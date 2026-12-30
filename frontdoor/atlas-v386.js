@@ -126,7 +126,9 @@
       if (!graph) return loadGraph();
       const groups = [];
       let count = 0;
+      const exact = /^EFTA[- ]*(\d{8})$/i.exec(search.value.trim());
       for (const doc of graph.document_nodes) {
+        if (exact && doc.id !== 'EFTA'+exact[1]) continue;
         const matches = graph.edges.filter(e=>e.to===doc.id && !stories.get(e.from).item.hidden);
         if (!matches.length) continue;
         count += matches.length;
