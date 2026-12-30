@@ -1,3 +1,4 @@
+import {discovery} from './content/discovery-v4.mjs';
 import {crawlerReport} from "./workers/lib/crawler-report.mjs";
 import {discovery as bulkDiscovery} from "./workers/lib/bulk-discovery.mjs";
 import {bulkCredits,crawlEligible} from "./workers/lib/bulk-credits.mjs";
@@ -6741,6 +6742,10 @@ async function handlePublicSearch(request, env) {
     data.editorial_intent=ranked.editorial_intent;
     rows=ranked.rows;
   }
+  if(!exact && upstream.ok && data.ok!==false && !data.degraded && !data.answer && payload.no_ai===true &&
+     payload.tag==='All' && query.length<=140 && !/efta|\d{6}/i.test(query) && !await askEditorialRestricted(query).catch(()=>true)) {
+    data.discovery=discovery(query,ATLAS_BUNDLED_PUBLICATION,(url,ids)=>askSourceWithdrawn(env,url,ids));
+  }
   data.hits = rows;
   data.results = rows;
   data.hit_count = actualHitCount(rows);
@@ -7481,7 +7486,8 @@ function readerAssets(request) {
   if(!["grokarchivehub.com","www.grokarchivehub.com"].includes(url.hostname) ||
     /^\/(?:api|account|login|admin|cdn-cgi|checkout|payment|auth)(?:\/|$)/.test(url.pathname)) return "";
   const foundation=url.pathname==="/"?"":'<link rel="stylesheet" href="/frontdoor/edition-v4.css?v=4a2">';
-  return foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
+  const search=["/","/search","/search/"].includes(url.pathname)?'<link rel="stylesheet" href="/frontdoor/discovery-v4.css"><script defer src="/frontdoor/discovery-v4.js"></script>':'';
+  return search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
@@ -8143,7 +8149,7 @@ function ensureV3DocumentShell(body) {
   html = html
     .replace(/(\bsrc=["'])\/assets\/v3-newsletter-062\.js(?:\?[^"']*)?(["'])/gi, '$1/assets/v3-source-links-063.js$2')
     .replace(/(\bsrc=["'])\/assets\/v3-barak-027\.js(?:\?[^"']*)?(["'])/gi, '$1/assets/v3-barak-source-links-063.js$2')
-    .replace(/(\bsrc=["'])\/assets\/v3-source-links-063\.js(?:\?[^"']*)?(["'])/gi, '$1/assets/v3-source-links-063.js?v=GAH-PRACTICAL-RESEARCH-20261115$2');
+    .replace(/(\bsrc=["'])\/assets\/v3-source-links-063\.js(?:\?[^"']*)?(["'])/gi, '$1/assets/v3-source-links-063.js?v=GAH-SEARCH-4D$2');
   return html;
 }
 
