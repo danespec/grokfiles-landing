@@ -49,7 +49,9 @@ for category in ['Confirmed chain','Probable']:
 assert len(blocks)==85
 # Only existing public citations with a checked source ID may be cross-linked.
 shared=json.loads((root/'content/atlas-shared-records.json').read_text())
-blocked=set(data['privacy_minimized_document_ids'])
+blocked={x for k,v in data.items() if k.startswith('privacy_minimized') for x in v}
+archived=shared.get('archive_ds9',[])
+assert len(archived)==len(set(archived)) and set(archived)<=shared['records'].keys()
 assert shared['edition']==version
 shared_ids={}
 for record,approved in shared['records'].items():
@@ -87,7 +89,7 @@ body=f'''<a class="skip" href="#main">Skip to content</a>
 <label>Year covered<select id="atlas-year"><option value="">All years</option></select></label>
 <button id="atlas-reset" type="button">Reset filters</button></div>
 <p id="atlas-guide">Choose a year to find stories spanning it. Choose Shared records to see where stories cite the same document, or Citation graph for reviewed links to reporting.</p>
-</div><p id="atlas-results" role="status" aria-live="polite">85 stories</p><div id="shared-records" hidden></div><section id="atlas-network" aria-label="Reviewed citations" hidden></section><ol class="story-index">{''.join(cards)}</ol><p id="atlas-empty" hidden>No matching stories. Try another name, date, or ID.</p></section>
+</div><p id="atlas-results" role="status" aria-live="polite">85 stories</p><div id="shared-records" data-archived="{" ".join(archived)}" hidden></div><section id="atlas-network" aria-label="Reviewed citations" hidden></section><ol class="story-index">{''.join(cards)}</ol><p id="atlas-empty" hidden>No matching stories. Try another name, date, or ID.</p></section>
 <section id="confirmed"><p class="eyebrow">CONNECTED RECORDS</p><h2>Confirmed chains <span class="count">30</span></h2><p>Read each entry’s endpoint, qualifications, and verification status. Open an entry to follow its cited records.</p>{''.join(e for e,b in zip(entries,blocks) if b[3]['tier']=='confirmed')}</section>
 <section id="probable"><h2>Probable chains <span class="count">55</span></h2>{''.join(e for e,b in zip(entries,blocks) if b[3]['tier']=='probable')}</section>
 <section id="fragments"><p class="eyebrow">TRAILS STILL TO CONNECT</p><h2>Fragments <span class="count">150</span></h2>{render(section('Fragments'))}</section>

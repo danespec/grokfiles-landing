@@ -134,6 +134,7 @@
     function drawShared() {
       const groups = [];
       const exact = /^EFTA[- ]*(\d{8})$/i.exec(search.value.trim());
+      const archive = new Set(shared.dataset.archived.split(' '));
       const sorted = [...records].sort(([a,x],[b,y])=>y.length-x.length || a.localeCompare(b));
       for (const [id,all] of sorted) {
         if (exact && id !== 'EFTA'+exact[1]) continue;
@@ -150,6 +151,7 @@
           search.focus();
         };
         origin.append(trace, node('small',visible.length+' of '+all.length+' stories shown'));
+        if (archive.has(id)) origin.append(node('small','DS9 archive copy · ID verified. No direct DOJ byte comparison.'));
         const branches = node('ul');
         for (const row of visible) {
           const li = node('li');
