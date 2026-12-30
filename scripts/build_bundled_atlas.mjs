@@ -14,7 +14,9 @@ for (const [id,members] of Object.entries(shared.records)) {
     s.entry_markdown.match(/\bEFTA\d{8}\b/g)?.includes(id)).map(s=>s.id);
   if (published.sort().join(',')!==[...members].sort().join(',')) throw Error('Citation membership drift');
 }
-const serialized='// Generated, reviewed public publication only. No runtime asset-service dependency.\nexport const ATLAS_BUNDLED_PUBLICATION = Object.freeze('+JSON.stringify({catalog,html,markdown,shared})+');\n';
+const tracks=atlas.stories.map(s=>({title:'Story '+s.id+' · '+s.title,type:'Atlas',tier:s.tier,date:s.span,
+ url:catalog.stories.find(row=>row.id===s.id).canonical_url}));
+const serialized='// Generated, reviewed public publication only. No runtime asset-service dependency.\nexport const ATLAS_BUNDLED_PUBLICATION = Object.freeze('+JSON.stringify({catalog,html,markdown,shared,tracks})+');\n';
 const file=new URL('content/atlas-bundled-publication.mjs',root);
 if(process.argv.includes('--check')){if(await fs.readFile(file,'utf8')!==serialized)throw Error('Bundled publication drift: regenerate after an approved source release');}else await fs.writeFile(file,serialized);
 console.log('PASS atomic bundled publication matches current minimized catalog and prepared reader');

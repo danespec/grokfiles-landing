@@ -30,3 +30,7 @@ Before each release, record the active production deployment. Restore that deplo
 ## 4C · Shared reader
 
 4B merged in #405 at 4d8be21 and released as e458168a-4d05-43b1-93de-432535631ea2. Production returned the new hero and rotating dossier on desktop and mobile. The reader adds an Explore directory, paper/night switch, navigation to standards and an inbound link to the birthday book evidence. The Worker fixture included the design assets on all 252 audited pages. Keyboard controls are native. Tested the home, archive, ledger, membership, article, dossier and search templates at 320, 360, 390, 430, 768 and 1440 pixels. Revert the reader independently to the 4B deployment. No changes to the separate wiki worker or PDF.js internals.
+
+## 4D · Discovery
+
+4C merged in #406 at 2472575, deployment 11fab991-b87c-49b5-a03c-1ce05eaf1ea0. Checked apex, archive, dossier, Atlas and search assets after propagation. Revert search to this deployment. Discovery adds a separate title, type and date match set to eligible full-archive responses. Original archive ordering stays intact. Exact ID, withdrawal, spelling and OCR isolation tests passed. Approximate matches are suggestions. Native autocomplete uses curated examples without sending keystrokes. Removed the synthetic exact-ID link on a miss.

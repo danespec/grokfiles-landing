@@ -1,0 +1,5 @@
+.edition-matches{grid-column:1/-1;width:100%;overflow-wrap:anywhere}
+.edition-matches label{display:inline-block;margin:6px 12px 6px 0;max-width:100%}
+.edition-matches select{font:16px system-ui;background:var(--desk-card);border:1px solid var(--desk-line);color:var(--desk-type);max-width:100%;padding:8px;min-height:44px}
+.edition-matches a{margin-right:14px}
+.edition-matches small{display:block;color:var(--desk-note);padding-bottom:12px;border-bottom:1px solid var(--desk-line)}

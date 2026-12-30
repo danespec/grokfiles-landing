@@ -659,6 +659,7 @@
       if (button) button.disabled = true;
       if (status) status.textContent = "Searching source records…";
       results.innerHTML = "<p class='loading'>Searching the archive…</p>";
+      document.dispatchEvent(new CustomEvent('gah-discovery',{detail:null}));
       saveRecent(query);
       renderRecents();
       forms.forEach(function (form) {
@@ -684,13 +685,11 @@
             var text = pick(row, ["snippet", "summary", "description", "text", "content", "combined_text", "body"]);
             var href = pick(row, ["read_url", "pdf_url", "url", "source_url"]);
             if (href && (href.indexOf("/volume") === 0 || href.indexOf("/homes") === 0)) href = "";
-            if (!href && /^EFTA[0-9]{8}$/i.test(id)) href = "/archive/" + id.toUpperCase();
+
             addResult(title, text, href, id);
           });
-          if (scope === "archive" && /^EFTA[0-9]{8}$/i.test(query)) {
-            var wanted = query.toUpperCase();
-            var found = rows.some(function (row) { return pick(row, ["efta_id", "id", "efta", "document_id"]).toUpperCase() === wanted; });
-            if (!found) addResult(wanted, "Exact archive identifier route. The search index did not return an OCR hit for this identifier.", "/archive/" + wanted, wanted);
+          if (scope === 'archive' && Array.isArray(data.discovery) && (data.discovery.length || !rows.length)) {
+            document.dispatchEvent(new CustomEvent('gah-discovery',{detail:data.discovery}));
           }
           if (!answer && !results.children.length) {
             results.innerHTML = "<div class='empty'>No readable results. Try a spelling variant, exact phrase, or EFTA identifier.</div>";

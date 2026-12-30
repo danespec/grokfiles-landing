@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {discovery} from '../content/discovery-v4.mjs';
+import {ATLAS_BUNDLED_PUBLICATION as atlas} from '../content/atlas-bundled-publication.mjs';
+const find=q=>discovery(q,atlas,()=>false);
+assert.equal(atlas.tracks.length,atlas.catalog.total_stories);
+assert(find('which custody timeline').some(x=>x.type==='timelines'));
+assert(find('custdy').some(x=>x.reason.includes('spelling')));
+assert(find('MCC').some(x=>x.type==='Atlas' && x.tier));
+assert.deepEqual(find('EFTA00039416'),[]);
+assert.deepEqual(find('EFTA 00039416'),[]);
+assert.deepEqual(discovery('MCC',atlas,()=>true),[]);
+assert(find('financial').every(x=>x.url.startsWith('https://grokarchivehub.com/')));
+console.log('PASS scoped title, spelling, question, withdrawal and exact-ID isolation');
