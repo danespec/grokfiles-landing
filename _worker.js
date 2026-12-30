@@ -19361,6 +19361,42 @@ function sanitizeAskGahPayload(value, depth = 0) {
 }
 
 // GAH_ASK_GAH_BRIDGE_V1
+// Resolve explicit Atlas citation questions inside the existing Ask policy boundary.
+// Accept complete questions only. A second premise cannot inherit a citation answer.
+function askAtlas(question,env) {
+  const q=question.trim().toUpperCase().replace(/[?.]$/,'').replace(/\s+/g,' ');
+  const pair=/^(?:WHICH|WHAT) (?:DOCUMENTS?|RECORDS?|CITATIONS?|SOURCES?) (?:DO|DID) (?:ATLAS )?STORIES (P?\d{1,2}) AND (P?\d{1,2}) (?:SHARE|BOTH CITE)$/.exec(q)
+    || /^(?:SHOW |FIND )?SHARED (?:DOCUMENTS|RECORDS|CITATIONS) (?:FOR|BETWEEN) (?:ATLAS )?STORIES (P?\d{1,2}) AND (P?\d{1,2})$/.exec(q);
+  const reverse=/^(?:WHICH|WHAT) (?:ATLAS )?STORIES (?:CITE|REFERENCE|SHARE) (EFTA\d{8})$/.exec(q);
+  const single=/^(?:WHICH|WHAT) (?:SHARED )?(?:DOCUMENTS|RECORDS|CITATIONS) DOES (?:ATLAS )?STORY (P?\d{1,2}) (?:CITE|SHARE)$/.exec(q);
+  if (!pair && !reverse && !single && !/\bATLAS STOR(?:Y|IES)\b/.test(q)) return null;
+  const base='https://grokarchivehub.com/atlas/';
+  const {catalog,shared}=ATLAS_BUNDLED_PUBLICATION;
+  const abstain={answer_abstained:true,answer_reason:'insufficient_atlas_evidence',
+    answer:'The reviewed Atlas citation index cannot establish that. Missing links do not establish absence.',
+    answer_claims:[],citations:[],hits:[]};
+  if ((!pair&&!reverse&&!single) || (pair&&pair[1]===pair[2]) || askSourceWithdrawn(env,base)) return abstain;
+  const claims=[], hits=new Map();
+  for (const [id,members] of Object.entries(shared.records)) {
+    if (reverse ? reverse[1]!==id : !(pair||single).slice(1).every(s=>members.includes(s))) continue;
+    const stories=members.map(s=>catalog.stories.find(row=>row.id===s));
+    if (stories.some(s=>!s||askSourceWithdrawn(env,s.canonical_url,[id])) ||
+        askSourceWithdrawn(env,'https://grokarchivehub.com/archive/'+id,[id])) continue;
+    const limitation=(shared.archive_ds9.includes(id)?'DS9 archive copy, no direct DOJ byte comparison. ':'')+
+      'Citation overlap only. Story confidence does not prove a claim or a personal relationship.';
+    const citations=stories.map(s=>({id,url:s.canonical_url,story:s.id,tier:s.tier}));
+    for (const s of stories) hits.set(s.id,{title:'Atlas story '+s.id+' · '+s.tier,url:s.canonical_url,description:limitation});
+    claims.push({text:id+' is cited by '+stories.map(s=>'story '+s.id+' ('+s.tier+')').join(', ')+'.',
+      publication_url:base,publication_sha256:catalog.published_data_sha256,citations,limitation});
+    if (claims.length===10) break;
+  }
+  if (!claims.length) return abstain;
+  return {answer_abstained:false,answer_reason:'atlas_citation_membership',
+    answer:claims.map(c=>c.text+' '+c.limitation).join('\n')+'\nPartial shared index. Up to ten records shown.',
+    answer_claims:claims,citations:claims.flatMap(c=>c.citations),hits:[...hits.values()],
+    review_status:'citation_only',generated_claims:0};
+}
+
 async function handleAskGahBridge(request, env = {}) {
   if (request.method !== "POST") {
     return new Response(JSON.stringify({
@@ -19436,6 +19472,8 @@ async function handleAskGahBridge(request, env = {}) {
     if (!rate || typeof rate.limited!=="boolean" || rate.limited) return jsonResponse({error:rate?.limited?"rate_limited":"limiter_unavailable"},rate?.limited?429:503,{"X-Robots-Tag":"noindex, nofollow, noarchive"});
     const stageHeaders={"X-GAH-Ask-Bridge":bridgeVersion,"X-Robots-Tag":"noindex, nofollow, noarchive","Cache-Control":"no-store"};
     if(await askEditorialRestricted(question))return jsonResponse({ok:true,mode:editorialMode,intent:"archive",answer:"The published evidence does not establish a sufficiently supported answer.",answer_abstained:true,answer_reason:"insufficient_or_restricted_evidence",answer_claims:[],citations:[],hits:[],generated_claims:0},200,stageHeaders);
+    const atlasAnswer=askAtlas(question,env);
+    if (atlasAnswer) return jsonResponse({ok:true,mode:editorialMode,intent:"archive",...atlasAnswer},200,stageHeaders);
     const ids=[...new Set((question.match(/\bEFTA\d{8}\b/gi)||[]).map(id=>id.toUpperCase()))];
     if(ids.length){
       const hits=ids.slice(0,5).flatMap(id=>{

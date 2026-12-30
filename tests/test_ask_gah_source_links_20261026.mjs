@@ -16,7 +16,7 @@ async function render(source,payload){
  const form=new Element('form'),question={value:'Which documents mention Leon Black?'},status=new Element(),response=new Element();
  const nodes={'[data-ask-gah-form]':form,'[data-ask-gah-question]':question,'[data-ask-gah-status]':status,'[data-ask-gah-response]':response};
  let request;
- const context={URL,window:{location:{origin:'https://grokarchivehub.com'}},document:{createElement:tag=>new Element(tag)},
+ const context={URL,window:{location:{href:'https://grokarchivehub.com/',origin:'https://grokarchivehub.com'}},document:{baseURI:'https://grokarchivehub.com/',createElement:tag=>new Element(tag)},
   $:key=>nodes[key]||null,$$:()=>[],fetch:async(url,options)=>{request={url,options};return {ok:true,text:async()=>JSON.stringify(payload)};}};
  const code=source.slice(source.indexOf('  function safeHref'),source.indexOf('  function lockScroll'))+
   source.slice(source.indexOf('  function initAskGah'),source.indexOf('  function initSearch'))+'\ninitAskGah();';
@@ -77,7 +77,7 @@ globalThis.fetch=async()=>{throw Error('Unexpected external fallback');};
 for(const route of ['/','/search','/videos/ask-gah-search-epstein-files','/barak/entities']){
  const response=await worker.fetch(new Request('https://grokarchivehub.com'+route),env);
  assert.equal(response.status,200,route);const html=await response.text();
- const names=[...html.matchAll(/src=["']([^"']*v3[^"']*\.js)["']/g)].map(m=>m[1]);
+ const names=[...html.matchAll(/src=["']([^"']*v3[^"']*\.js)(?:\?[^"']*)?["']/g)].map(m=>m[1]);
  assert.ok(names.some(name=>name.includes('source-links-063.js')),route);
  assert.ok(!names.some(name=>/v3-newsletter-062|v3-barak-027/.test(name)),route);
  assert.ok(response.headers.get('Content-Security-Policy').includes('/assets/v3-source-links-063.js'));

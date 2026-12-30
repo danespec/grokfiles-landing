@@ -97,6 +97,7 @@ jobs:
         run: python3 tests/test_research_review_guard_010.py
       - name: Ask GAH staging editorial answer and abstention gate
         run: |
+          node --experimental-loader ./scripts/private_passage_loader_012.mjs tests/test_ask_atlas.mjs
           ASK_CONTRACT_VECTORS="$RUNNER_TEMP/ask-vectors.mjs"
           python3 scripts/build_editorial_vectors_013.py --output "$ASK_CONTRACT_VECTORS" --contract-fixture
           GAH_PRIVATE_EDITORIAL_VECTORS="$ASK_CONTRACT_VECTORS" node --experimental-loader ./scripts/private_passage_loader_012.mjs tests/test_ask_editorial_staging_20261117.mjs
