@@ -74,7 +74,7 @@
 .gah-reader-search input{font-size:16px;padding:3px}.gah-reader-search button{padding:0 8px}
 }
 </style>
-</head>
+<link rel="preload" as="image" href="/frontdoor/hero-hold-the-letter.jpg"><link rel="stylesheet" href="/frontdoor/edition-v4.css?v=4a2"><link rel="stylesheet" href="/frontdoor/lead-v4.css"><script defer src="/frontdoor/lead-v4.js"></script></head>
 <body class="home-064">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -120,7 +120,7 @@
     </nav>
   </header>
 
-  <aside aria-label="Breaking News" class="reader-news">
+  <aside aria-label="Latest reporting" class="reader-news">
       <div class="wrap"><div class="reader-lead"><strong>Latest</strong><a href="/news/epstein-files-transparency-act-ii-house-passage-december-1-2026" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">Epstein Files Transparency Act II Becomes Law After Congress Overrides Veto</a></div>
       <details><summary>More headlines</summary><div><a href="/news/wyden-paul-morris-epstein-interview-records-december-9-2026" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">Wyden Asks DOJ for Records of Epstein Banker Paul Morris’s Interview</a><a href="/news/phang-foreign-language-review-status-december-10-2026" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">DOJ Identifies 5,724 Responsive Foreign-Language Epstein Records; No Release Date Established</a><a href="/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">D.C. Circuit Consolidates Phang Appeals; FBI Notes Stay Remains</a><a href="/news/fbi-vault-epstein-review-part-14-october-2026#update-20261125" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">FBI Agrees to Release Nine Epstein Review Training Videos, Gill Reports</a><a href="/news/doe-privacy-act-motion-denied-november-24-2026" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">Epstein Victims’ Privacy Act Claim Survives DOJ Motion to Dismiss</a><a href="/news/phang-fbi-notes-release-order-november-9-2026#update-20261125" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">Phang update: appellate stay motion confirmed; briefing deadlines set</a>
         <a href="/news/norway-mette-marit-epstein-commission-november-23-2026" style="display:block;margin-top:.55rem;color:#f4ce82;font-weight:700">Norway: Royal Court declines Epstein inquiry request · Read the evidence review</a>
@@ -131,20 +131,25 @@
       </div></details></div>
     </aside>
   <main id="main" tabindex="-1">
-    <section class="hero" aria-label="Featured investigation">
-      <picture class="hero-background" aria-hidden="true"><source srcset="/assets/home-hero-064.avif" type="image/avif"><img src="/assets/hero-desk.jpg" alt="" width="1536" height="672" fetchpriority="high" decoding="async"></picture>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Grok Archive Hub · Source-first research</p>
-          <h1>Epstein files: search documents &amp; investigations</h1>
-          <form role="search" class="gah-reader-search" action="/search" method="get" aria-label="Archive lookup">
-            <input name="q" type="search" aria-label="Search documents by name, topic or EFTA ID" placeholder="Name, topic or EFTA ID" required>
-            <button type="submit">Search</button>
-          </form>
-          <p class="site-intro">Explore the <a href="/atlas/">Epstein files Story Atlas</a>, <a href="/guides/doj-epstein-data-sets">DOJ Data Sets 1–12</a> and <a href="/archive/ids">EFTA identifier register</a>.</p>
-          <h2 class="featured-hook"><span class="line">Held notifications.</span> <em>Held justice.</em></h2>
-          <p class="dek">On December 7, 2007, a prosecutor asked to send prepared victim-notification letters. Two minutes 23 seconds later, Jeffrey Sloman replied “Hold the letter”; the public record still does not identify who he consulted.</p>
-          <div class="hero-actions">
+    <section class="hero" aria-label="Research the Epstein files">
+      <div class="wrap desk-mast">
+        <div><p class="desk-label">Independent reporting &amp; public records</p>
+        <h1>Explore the Epstein files</h1>
+        <p>Search the documents, follow the reporting and check what the evidence supports.</p></div>
+        <form action="/search" method="get" role="search" class="desk-search">
+          <label for="home-query">Search the archive</label>
+          <div><input id="home-query" type="search" name="q" placeholder="Name, phrase, date or EFTA ID" required><button type="submit">Search →</button></div>
+          <p>Start with <a href="/archive/EFTA00013764">a source document</a> or <a href="/guides/doj-epstein-data-sets">the DOJ guide</a>.</p>
+        </form>
+      </div>
+    </section>
+    <section class="wrap desk-feature" aria-labelledby="lead-title">
+      <figure><img src="/frontdoor/hero-hold-the-letter.jpg" width="1600" height="900" alt="An illustration of an office desk with a sealed letter under a lamp" fetchpriority="high" loading="lazy">
+      <figcaption>Editorial illustration &nbsp; / &nbsp; Victim notification records</figcaption></figure>
+      <div><p class="desk-label">Featured investigation</p>
+        <h2 id="lead-title"><a href="/investigations/hold-the-letter">“Hold the letter.”</a></h2>
+        <p>On December 7, 2007, a prosecutor asked to send letters to victims. Two minutes and 23 seconds later, Jeffrey Sloman replied “Hold the letter”. Who did he consult?</p>
+        <div class="hero-actions">
             <a class="btn btn-fill" href="/investigations/hold-the-letter">Read the investigation →</a>
             <a class="btn" href="/investigations/hold-the-letter#evidence">
               See the evidence
@@ -152,13 +157,31 @@
             </a>
             <a class="btn" href="https://files.grokarchivehub.com/">Browse source files →</a>
           </div>
-          <div class="trust-row">
-            <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 7h7l2 2h7v11H4z"/></svg><div><strong>Source first</strong>Primary documents first</div></div>
-            <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 8-8 11-4.5-3-8-6-8-11V7z"/></svg><div><strong>Verifiable</strong>Links, files, receipts</div></div>
-            <div class="trust-item"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><div><strong>Transparent</strong>See the full timeline</div></div>
-          </div>
-        </div>
-        <aside class="evidence-panel" aria-label="Key evidence">
+
+      </div>
+    </section>
+    <section class="wrap desk-atlas" aria-labelledby="trail-heading">
+      <div><p class="desk-label">Story Atlas &nbsp; / &nbsp; Research progress</p><h2 id="trail-heading">Follow a paper trail</h2>
+      <p><strong>50 of 85 stories</strong> share at least one reviewed document. The archive maps 181 citations to 87 shared records.</p>
+      <progress value="50" max="85" aria-label="Stories with shared records"></progress>
+      <p>30 confirmed and 55 probable stories · 150 fragments · 4,083 references</p>
+      <a href="/atlas/">Explore the Epstein files Story Atlas →</a></div>
+      <div class="desk-connection"><p class="desk-label">One record, two stories</p>
+      <a href="/archive/EFTA00039416"><strong>EFTA00039416</strong> · March 10, 2020 discovery letter</a>
+      <details open><summary>Trace both citations</summary>
+      <a href="/atlas/#story-4">04 &nbsp; MCC detention and death →</a>
+      <a href="/atlas/#story-24">24 &nbsp; The MCC guards prosecution →</a>
+      </details><small>A shared citation does not establish personal involvement.</small></div>
+    </section>
+    <section class="wrap desk-notes">
+      <div><p class="desk-label">Document of the day</p><h2><a id="desk-daily" href="/archive/EFTA00013764">The December 7 email</a></h2>
+      <p>Check the source, its date and the limits of the record. The selection rotates daily.</p><a href="/archive/ids">EFTA identifier register →</a></div>
+      <div><p class="desk-label">Newly verified · 30 December 2026</p><h2><a href="/atlas/#shared-records">23 recovered archive copies</a></h2>
+      <p>First-page identifiers and file fingerprints matched 47 published citations. These checks used archived copies. Direct DOJ comparison remains open.</p></div>
+      <div><p class="desk-label">Open question</p><h2><a href="/investigations/hold-the-letter#letter">Were the letters sent?</a></h2>
+      <p>A request to hold a notification does not tell us what happened next.</p><a href="/open-questions">More open questions →</a></div>
+    </section>
+    <details class="wrap desk-source"><summary>Source documents for “Hold the letter”</summary><aside class="evidence-panel" aria-label="Key evidence">
           <h2>Key evidence</h2>
           <a class="ev-row" href="https://www.justice.gov/epstein/files/DataSet%208/EFTA00013764.pdf">
             <img src="/assets/doc-1.jpg" alt="" width="160" height="200" decoding="async">
@@ -173,10 +196,7 @@
             <div><time>Draft artifact</time><strong>Notification letter itself</strong><span>OPR description of the draft forwarded to defense counsel</span></div>
           </a>
           <a class="btn" href="/investigations/hold-the-letter#evidence">Browse all documents →</a>
-        </aside>
-      </div>
-    </section>
-
+        </aside></details>
     <nav class="wrap home-paths" aria-label="Start exploring">
       <a href="/latest"><span class="eyebrow">Read</span><strong>Latest reporting</strong><span>Original investigations and source audits →</span></a>
       <a href="#search-archive"><span class="eyebrow">Search</span><strong>Search the archive</strong><span>Find names, dates, phrases and EFTA IDs →</span></a>
@@ -184,21 +204,11 @@
       <a href="/atlas/"><span class="eyebrow">Trace</span><strong>Epstein files Story Atlas</strong><span>Explore published evidence chains and limitations →</span></a>
     </nav>
 
-    <section class="section wrap" id="research-services" aria-labelledby="research-services-heading">
-      <div class="section-head"><h2 id="research-services-heading">Research data &amp; membership</h2></div>
-      <p class="home-intro">Public evidence and search stay free. For automated research, professional data workflows, or member briefings, choose the service that fits your work.</p>
-      <div class="home-news-grid">
-        <article class="home-news-card"><h3>Bulk research API</h3><p>Retrieve structured public metadata without scraping individual pages. Prepaid credits cost $0.001 per returned record: $10 for 10,000 or $100 for 100,000. Buyer-approved PayPal checkout; no automatic reload.</p><p><a class="btn btn-fill" data-research-cta="bulk" href="/api/bulk/v1/purchase">Buy API credits →</a></p><p><a data-research-cta="docs" href="/api/bulk/v1/openapi.json">OpenAPI specification</a> · <a data-research-cta="docs" href="/api/bulk/v1/discovery">Agent onboarding</a></p></article>
-        <article class="home-news-card"><h3>Research teams &amp; data feeds</h3><p>Journalists, researchers and AI teams can request a quote for structured public-metadata exports or recurring research updates. Scope, permitted use, cadence and price are agreed before any purchase.</p><p><a class="btn btn-fill" data-research-cta="feed" href="/contact#research-data">Request a data quote →</a></p></article>
-        <article class="home-news-card"><h3>GAH Research Desk</h3><p>Support independent, source-linked investigations and access member briefings, cleared source packets and downloadable evidence ledgers through Patreon.</p><p><a class="btn btn-fill" href="/membership">Explore membership →</a></p><p><a data-cta="patreon-home-research" href="https://www.patreon.com/grokarchivehub/membership?utm_source=grokarchivehub&amp;utm_medium=site&amp;utm_campaign=home_research" target="_blank" rel="noopener noreferrer">Join on Patreon</a></p></article>
-      </div>
-    </section>
-
     <section class="section wrap gah-research-first" aria-labelledby="gah-research-first-heading">
       <p class="eyebrow">Research desk · document-first discovery</p>
       <div class="section-head"><h2 id="gah-research-first-heading">Research the records, not just the headlines</h2><a class="view-all" href="https://wiki.grokarchivehub.com/research-index">Full wiki directory →</a></div>
       <p>Search exact EFTA identifiers, explore source-linked research topics, and follow evidence trails into the reviewed Story Atlas. Source presence is not proof of an allegation; check the underlying record and its limits.</p>
-      <div class="home-news-grid"><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-25">December 25, 2026</time> · Congressional oversight</p><h3><a href="/news/epstein-files-transparency-act-ii-house-passage-december-1-2026">Epstein Files Transparency Act II Becomes Law After Congress Overrides Veto</a></h3><p>DOJ offered Garcia a reading-room visit and disputed delivery of unredacted copies to committee staff. No actual access or new public release was verified.</p></article><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-14">December 14, 2026</time> · Senate oversight</p><h3><a href="/news/wyden-paul-morris-epstein-interview-records-december-9-2026">Wyden Asks DOJ for Records of Epstein Banker Paul Morris’s Interview</a></h3><p>A December 8 letter names Paul Morris and asks DOJ for interview notes by January 3. A date discrepancy in the letter complicates the search.</p></article><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-13">December 13, 2026</time> · Court update</p><h3><a href="/news/phang-foreign-language-review-status-december-10-2026">DOJ Identifies 5,724 Responsive Foreign-Language Epstein Records; No Release Date Established</a></h3><p>DOJ reports 5,724 foreign-language records marked responsive; publication timing remains unknown and another status report is requested.</p></article><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-06">December 6, 2026</time> · Court update</p><h3><a href="/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026">D.C. Circuit Consolidates Phang Appeals; FBI Notes Stay Remains</a></h3><p>Three appeals are consolidated; the FBI notes publication order remains temporarily stayed pending resolution of DOJ’s separate stay motion.</p></article><article class="home-news-card"><p class="eyebrow">November 25, 2026 · Court ruling</p><h3><a href="/news/doe-privacy-act-motion-denied-november-24-2026">Epstein Victims’ Privacy Act Claim Survives DOJ Motion to Dismiss</a></h3><p>A November 24 ruling allows the Privacy Act claim against the United States to proceed; the allegations of unauthorized victim-information disclosures remain unproven.</p></article>
+      <div class="home-news-grid"><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-25">December 25, 2026</time> · Congressional oversight</p><h3><a href="/news/epstein-files-transparency-act-ii-house-passage-december-1-2026">Epstein Files Transparency Act II Becomes Law After Congress Overrides Veto</a></h3><p>DOJ offered Garcia a reading-room visit and disputed delivery of unredacted copies to committee staff. No actual access or new public release was verified.</p></article><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-14">December 14, 2026</time> · Senate oversight</p><h3><a href="/news/wyden-paul-morris-epstein-interview-records-december-9-2026">Wyden Asks DOJ for Records of Epstein Banker Paul Morris’s Interview</a></h3><p>A December 8 letter names Paul Morris and asks DOJ for interview notes by January 3. A date discrepancy in the letter complicates the search.</p></article><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-13">December 13, 2026</time> · Court update</p><h3><a href="/news/phang-foreign-language-review-status-december-10-2026">DOJ Identifies 5,724 Responsive Foreign-Language Epstein Records; No Release Date Established</a></h3><p>DOJ reports 5,724 foreign-language records marked responsive; publication timing remains unknown and another status report is requested.</p></article></div><details class="home-more"><summary>More research paths</summary><div class="home-news-grid"><article class="home-news-card"><p class="eyebrow"><time datetime="2026-12-06">December 6, 2026</time> · Court update</p><h3><a href="/news/phang-appeals-consolidated-fbi-notes-stay-december-1-2026">D.C. Circuit Consolidates Phang Appeals; FBI Notes Stay Remains</a></h3><p>Three appeals are consolidated; the FBI notes publication order remains temporarily stayed pending resolution of DOJ’s separate stay motion.</p></article><article class="home-news-card"><p class="eyebrow">November 25, 2026 · Court ruling</p><h3><a href="/news/doe-privacy-act-motion-denied-november-24-2026">Epstein Victims’ Privacy Act Claim Survives DOJ Motion to Dismiss</a></h3><p>A November 24 ruling allows the Privacy Act claim against the United States to proceed; the allegations of unauthorized victim-information disclosures remain unproven.</p></article>
 <article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-25">November 25, 2026</time> · Norway</p><h3><a href="/news/norway-mette-marit-epstein-commission-november-23-2026">Norway’s Queen Declines Epstein Inquiry Request</a></h3><p>Norway’s Royal Court declined a conversation with the Epstein commission. A 17-record corpus review distinguishes documented statements, proposed contact and archival mentions from findings of wrongdoing.</p></article>
 
 <article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-23">November 23, 2026</time> · D.C. Circuit order filed November 20</p><h3><a href="/news/phang-appeals-expedited-briefing-november-20-2026">Appeals Court Accelerates Epstein Records Case; DOJ Files Record Submission</a></h3><p>New accelerated briefing calendar and March 2027 argument window in Phang v. Blanche; DOJ filed ECF 68 on November 17, but the public PDF has no itemized inventory. No new release ordered.</p></article>
@@ -206,8 +216,8 @@
         <article class="home-news-card"><h3><a href="/search">Search documents and EFTA IDs</a></h3><p>Look up an exact file identifier or search the public record.</p></article>
         <article class="home-news-card"><h3><a href="https://wiki.grokarchivehub.com/research-index">Explore the research wiki and full EFTA inventory</a></h3><p>Source topics and research guides. <a href="https://wiki.grokarchivehub.com/catalog">Look up all EFTA source identifiers</a> or <a href="https://wiki.grokarchivehub.com/catalog/search">search the OCR corpus by keyword</a> or <a href="https://wiki.grokarchivehub.com/catalog/media">explore source-media formats</a>.</p></article>
         <article class="home-news-card"><h3><a href="https://wiki.grokarchivehub.com/archive">Browse EFTA receipt cards</a></h3><p>Inspect the documentary claim, source citation, limits, and controlling canonical report.</p></article>
-        <article class="home-news-card"><h3><a href="/atlas/">Follow the Story Atlas</a></h3><p>Explore linked evidence chains, open questions, and documented endpoints.</p></article>
-      </div>
+        <article class="home-news-card"><h3><a href="/atlas/">Follow the Story Atlas</a></h3><p>Explore linked evidence chains, open questions, and documented endpoints.</p></article></div></details>
+
     </section>
     <section class="section wrap" aria-labelledby="home-news-heading">
       <div class="section-head"><h2 id="home-news-heading">Latest reporting</h2><a class="view-all" href="/news">All news →</a></div>
@@ -216,7 +226,7 @@
 
 <article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-19">November 19, 2026</time> · Forensic review</p><h3><a href="/news/epstein-death-forensic-record-review-november-19-2026">Epstein’s Death: What the Autopsy, EMS Records and Forensic Comparisons Establish</a></h3><p>GAH compares Epstein’s autopsy and sworn testimony, a recovered EMS working copy, custody evidence and peer-reviewed forensic research. Suicide remains the best-supported explanation; material documentation gaps remain.</p></article>
 <article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-18">November 18, 2026</time> · House Oversight · Minority letters</p><h3><a href="/news/garcia-epstein-records-preservation-november-18-2026">Garcia Seeks Epstein Records Preservation Ahead of the 120th Congress</a></h3><p>Four November 18 House Oversight minority letters seek White House meeting details, DOJ records and Maxwell transfer records; responses requested November 27 and December 2.</p></article>
-<article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-11">November 11, 2026</time> · House Clerk · Petition No. 27</p><h3><a href="/news/epstein-files-transparency-act-ii-discharge-petition-218-november-11-2026">Epstein Files Transparency Act II Petition Reaches 218 Signatures</a></h3><p>Garamendi’s signature crosses the procedural threshold. Read the official petition, H.Res. 1430 and what must still happen before any bill becomes law.</p></article>
+</div><details class="home-more"><summary>Browse earlier coverage</summary><div class="home-news-grid"><article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-11">November 11, 2026</time> · House Clerk · Petition No. 27</p><h3><a href="/news/epstein-files-transparency-act-ii-discharge-petition-218-november-11-2026">Epstein Files Transparency Act II Petition Reaches 218 Signatures</a></h3><p>Garamendi’s signature crosses the procedural threshold. Read the official petition, H.Res. 1430 and what must still happen before any bill becomes law.</p></article>
 
 <article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-10">November 10, 2026</time> · House Oversight · Majority staff report</p><h3><a href="/news/house-oversight-majority-epstein-maxwell-report-november-10-2026">House Oversight Majority Report on Epstein and Maxwell: Findings, Limits and Proposed Reforms</a></h3><p>Read the official 137-page report, its recommendations and the limits of congressional staff findings. No new charges or court orders follow from the publication itself.</p></article>
 <article class="home-news-card"><p class="eyebrow"><time datetime="2026-11-03">November 3, 2026</time> · Federal court filing · ECF 62–63</p><h3><a href="/news/phang-foreign-language-review-joint-notice-november-2-2026">DOJ Says Foreign-Language Epstein Review Began; Deadline Disputed</a></h3><p>The six-page filing records DOJ&#39;s claim that review started and Phang&#39;s requested deadlines. Proposed measures are not judicial orders. Original PDFs linked.</p></article>
@@ -241,8 +251,8 @@
           <p class="eyebrow"><time datetime="2026-10-21">October 21, 2026</time> · Federal records</p>
           <h3><a href="/dispatches/doj-oip-epstein-records-oct21-2026">DOJ Releases Additional Epstein-Related FOIA Records</a></h3>
           <p>A verified OIP posting covers May–December 2025 records. Individual email details remain under review.</p>
-        </article>
-      </div>
+        </article></div></details>
+
       <div class="home-series" aria-labelledby="trump-records-2015">
         <div><p class="eyebrow">Historical source series · October 22, 2026</p><h3 id="trump-records-2015"><a href="/investigations/trump-2015-campaign-records">Before the White House: Trump’s 2014–2017 Paper Trail</a></h3><p>Five linked articles distinguish records, denials, legal outcomes and missing evidence.</p></div>
         <ul class="home-link-list"><li><a href="/investigations/trump-moscow-deal-campaign-2015-2016">The Moscow deal</a></li><li><a href="/investigations/epstein-wolff-trump-cnn-emails-2015">The Epstein–Wolff emails</a></li><li><a href="/investigations/trump-israel-russia-un-vote-2016">Israel and the UN vote</a></li><li><a href="/investigations/trump-acosta-epstein-doj-timeline">Acosta and DOJ</a></li></ul>
@@ -259,7 +269,7 @@
     </section>
 
     <section class="section wrap" aria-labelledby="home-investigations-heading">
-      <div class="section-head"><h2 id="home-investigations-heading">More investigations</h2><a class="view-all" href="/investigations">All investigations →</a></div>
+      <div class="section-head"><h2 id="home-investigations-heading">Investigations</h2><a class="view-all" href="/investigations">All investigations →</a></div>
       <div class="home-story-grid">
 <a class="story" href="/investigations/andriesz-adfin-lutnick-paper-trail">
           <picture><source srcset="/assets/home-pinboard-064.avif" type="image/avif"><img src="/assets/card-pinboard.jpg" alt="" width="768" height="432" loading="lazy" decoding="async"></picture>
@@ -327,7 +337,7 @@
       <div class="home-research-grid">
         <section class="home-research-panel" id="search-archive" aria-labelledby="home-search-heading">
           <p class="eyebrow">Find a record</p><h3 id="home-search-heading">Search the archive</h3>
-          <form action="/search" method="get" class="home-search"><label for="home-query">Name, date, phrase or EFTA ID</label><input id="home-query" name="q" type="search" placeholder="EFTA00013764" required><button class="btn btn-fill" type="submit">Search records →</button></form>
+          <a href="#home-query">Go to archive search ↑</a>
           <p>A search hit is a route to review, not a conclusion.</p>
           <ul class="home-link-list"><li><a href="/api/bulk/v1/purchase">Bulk research API and prepaid credits</a></li><li><a href="/archive">Browse source dossiers</a></li><li><a href="/archive/EFTA00013764">EFTA00013764 original-email source dossier</a></li><li><a href="https://files.grokarchivehub.com/">Open Grok Archive Files Host →</a></li><li><a href="https://files.grokarchivehub.com/photos/">Photo Evidence Index</a> · <a href="https://files.grokarchivehub.com/media/">Media Index</a></li><li><a href="/photos">Photos &amp; screenshots</a> · <a href="/topics">Browse Topics</a> · <a href="/research-index">Research Index</a></li></ul>
         </section>
@@ -358,6 +368,16 @@
       <div><p class="eyebrow">Community desk</p><h2 id="home-community-heading">Help verify the record.</h2><p>Contribute a public source, correct a claim, or tackle an open document request. Community posts are public; GitHub and Reddit sign-in are required to participate.</p><p><a href="/community">Explore the GAH Community Desk →</a> · <a href="/forum">Browse 21 evidence discussions →</a> · <a href="https://www.reddit.com/r/GrokArchiveHub/" rel="noopener noreferrer">Join the research on Reddit →</a></p></div>
       <div><h3>What we’re still tracking</h3><p>Who did Sloman consult before the December 7 hold? Were the prepared victim letters later sent?</p><p><a href="/open-questions">Open questions →</a> · <a href="/projects">Active projects →</a> · <a href="https://grokarchivehub.com/investigations/efta-compliance-tracker">DOJ OPR records project →</a></p><p>Survivors first. We protect identities, context and dignity. <a href="/tips">Our commitment →</a></p></div>
     </section>
+    <section class="section wrap" id="research-services" aria-labelledby="research-services-heading">
+      <div class="section-head"><h2 id="research-services-heading">Research data &amp; membership</h2></div>
+      <p class="home-intro">Public evidence and search stay free. For automated research, professional data workflows, or member briefings, choose the service that fits your work.</p>
+      <div class="home-news-grid">
+        <article class="home-news-card"><h3>Bulk research API</h3><p>Retrieve structured public metadata without scraping individual pages. Prepaid credits cost $0.001 per returned record: $10 for 10,000 or $100 for 100,000. Buyer-approved PayPal checkout; no automatic reload.</p><p><a class="btn btn-fill" data-research-cta="bulk" href="/api/bulk/v1/purchase">Buy API credits →</a></p><p><a data-research-cta="docs" href="/api/bulk/v1/openapi.json">OpenAPI specification</a> · <a data-research-cta="docs" href="/api/bulk/v1/discovery">Agent onboarding</a></p></article>
+        <article class="home-news-card"><h3>Research teams &amp; data feeds</h3><p>Journalists, researchers and AI teams can request a quote for structured public-metadata exports or recurring research updates. Scope, permitted use, cadence and price are agreed before any purchase.</p><p><a class="btn btn-fill" data-research-cta="feed" href="/contact#research-data">Request a data quote →</a></p></article>
+        <article class="home-news-card"><h3>GAH Research Desk</h3><p>Support independent, source-linked investigations and access member briefings, cleared source packets and downloadable evidence ledgers through Patreon.</p><p><a class="btn btn-fill" href="/membership">Explore membership →</a></p><p><a data-cta="patreon-home-research" href="https://www.patreon.com/grokarchivehub/membership?utm_source=grokarchivehub&amp;utm_medium=site&amp;utm_campaign=home_research" target="_blank" rel="noopener noreferrer">Join on Patreon</a></p></article>
+      </div>
+    </section>
+
     <footer>
       <div class="wrap method">
         <div class="method-lead">
