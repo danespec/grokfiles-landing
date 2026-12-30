@@ -44,3 +44,16 @@ Screening all 85 stories found seven with eligible identifiers in the public dos
 The Atlas Shared records view links 64 document IDs to 48 stories through 134 existing citations. Open /atlas/#shared-records to browse. Two records also appear in the reviewed graph. The 62 additions match first-page identifiers on local PDFs and appear in both published story text and anchor lists. This verifies citation overlap only. It does not verify every claim within a document.
 
 The renderer checks content/atlas-shared-records.json against the current public edition, privacy exclusions and exact membership. Revalidate this list on edition changes. The separate graph API still requires reviewed dossiers and editorial destinations.
+
+## Phase 3 · 2026-12-30
+
+- #400 (256c284) extended shared citation navigation to 87 records, 181 memberships and 50 stories. The 23 additional DS9 records were matched to archive copies. Direct DOJ byte equivalence and substantive claims were not verified. The separate dossier graph still contains 11 links.
+- #401 (323d9a5) added track comparison, range controls and collapsible citation branches. Year overlap is a discovery suggestion only. A share link omits free text. The selected event examples in stories 4 and 24 need rechecking when their narratives change.
+- #402 (c58360a) extended Ask GAH with scoped questions such as “Which documents do Atlas stories 4 and 24 share?” It uses published memberships, caps results at ten records and preserves withdrawal and rate checks. No new inference about people is supported.
+- Verified the apex reader at 360 and 1280 pixels and the public Ask route after release. Revert stages via the previous matching Pages deployment and recheck both API and versioned reader assets.
+
+### Offline DS9 admission
+
+Use Python 3.8+ and pdftotext. Run `python3 scripts/admit_ds9.py INBOX APPROVALS STATE` with three disjoint private directories outside the checkout. The scanner reads completed batch folders containing crc.json and matching PDFs. An independent decision is required outside the batch, named by its SHA-256 plus .json. Bind atlas, shared and batch to the hashes of the exact publication JSON, shared manifest and batch manifest. The decision must approve archived citation membership only, privacy, redactions and corrections. See tests/test_ds9_admission.py for the contract.
+
+Only a successful run with no quarantine produces an eligible candidate in the private result.json. Compare the report fingerprints to the latest main before taking its candidate as the shared manifest. Regenerate via the existing renderer, test and release as usual. Keep packets, decisions and quarantine outside the public tree. New factual claims, changes in tier, changed sources and correction work require separate review. Never feed first-pass replies directly into publication.
