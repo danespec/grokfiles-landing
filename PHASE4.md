@@ -42,3 +42,7 @@ Before each release, record the active production deployment. Restore that deplo
 ## 4F · Reading Room
 
 4E merged in #408 at 14207dd, deployment 63ff3994-f2d3-4de3-8868-e8e6498b9dc4. Production ledger showed all seven comparisons on mobile and desktop with working deep links. Restore this version to roll back the workspace. Dossiers use original same-origin requests, no PDF proxy. A shared view encodes only eligible selections and filters in a fragment. Saving is explicit. Citation exports contain public comparisons and links, never the document bodies. Local tests covered restored state, filters, JSON export and six widths.
+
+## 4G · Ask GAH
+
+4F merged in #409 at 3d25d9d, deployment a83c8c56-84e4-4d3b-9f76-5cc2a623949e. Use it for Ask rollback. After edge propagation, mobile and desktop opened two source notes, narrowed to one comparison, restored the bookmark, reloaded the fragment, exported a JSON citation file and removed the bookmark. Ask uses the same approved text and claim-level publication citations, returning limitations on each result. Local tests cover missing attachments, conflicting amounts, timeline and version questions, ambiguous prompts and withdrawn records. Coverage is bounded to the seven comparisons and existing retrieval corpus.

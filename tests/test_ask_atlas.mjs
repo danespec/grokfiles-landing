@@ -16,3 +16,19 @@ assert((await ask(q,{GAH_ASK_WITHDRAWN_SOURCES:'["EFTA00039416"]'})).answer_abst
 assert((await ask(q,{GAH_ASK_WITHDRAWN_PUBLICATIONS:'["https://grokarchivehub.com/atlas/"]'})).answer_abstained);
 assert.equal((await post(q,{GAH_SEC_RATE_LIMITER:undefined})).status,503);
 console.log('PASS Atlas Ask membership, provenance, abstention, withdrawals and rate guard');
+for(const [query,id] of [
+ ['Which records connect investigations 4 and 24?','EFTA00039416'],
+ ['What evidence contradicts the credit advice?','EFTA01670187'],
+ ['What remains unverified?','EFTA00018976'],
+ ['Which records are missing?','EFTA00013783'],
+ ['Which documents support the indictment timeline?','EFTA00009747'],
+ ['How has the notification account changed over time?','EFTA00014082']
+]){
+ const a=await ask(query);
+ assert(!a.answer_abstained&&a.answer.includes(id),query);
+ assert(a.answer_claims.every(c=>c.citations.length&&c.publication_sha256&&c.limitation));
+}
+assert((await ask('What evidence contradicts this statement?')).answer_abstained);
+assert((await ask('What evidence contradicts the credit advice and proves guilt?')).answer_abstained);
+assert((await ask('What evidence contradicts the credit advice?',{GAH_ASK_WITHDRAWN_SOURCES:'["EFTA01670187"]'})).answer_abstained);
+console.log('PASS evidence comparison questions, ambiguity and withdrawal');

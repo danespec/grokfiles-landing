@@ -41,3 +41,43 @@ export function evidence(atlas,withdrawn) {
      url:track.url,provenance:'Published Atlas '+atlas.catalog.atlas_version,withdrawn:false}];
  });
 }
+
+// Resolve only publication-scoped subjects. Never complete a person's name or
+// accept an ungrounded premise from a question as part of a response.
+export function askComparison(question,cards) {
+ const q=question.toLowerCase().trim().replace(/[?.]$/,'').replace(/\s+/g,' ');
+ const generic=new Map([
+   ['what remains unverified',['Candidate for review','Open question']],
+   ['which records are missing',['Open question']],
+   ['what discrepancies need review',['Candidate for review']],
+   ['what has changed between versions',['Version comparison']]
+ ]);
+ const intent=generic.get(q);
+ const prefix=/^(?:what evidence contradicts|what remains unverified (?:about|in)|which (?:records|documents) (?:support|discuss|conflict with)|what changed (?:about|in)|how has|what explains|compare|explain) (?:the )?(.+?)(?: changed over time| timeline)?$/;
+ const subject=prefix.exec(q)?.[1];
+ const terms=new Map([
+   ['plea hearing','plea-date'],['plea date','plea-date'],['notification draft','notification-draft'],
+   ['notification account','notification-draft'],['may 15 letter','missing-letter'],
+   ['cellmate requirement','cell-assignment'],['cell assignment','cell-assignment'],
+   ['indictment','charging-steps'],['filing dates','charging-steps'],
+   ['credit advice','credit-amount'],['credit amount','credit-amount'],['february credit','credit-amount'],
+   ['video discovery','video-limits'],['discovery letter','video-limits']
+ ]);
+ const exact=cards.find(c=>c.question.toLowerCase().replace(/\?$/,'')===q);
+ const id=exact?.id||terms.get(subject);
+ const ambiguous=/^(?:what evidence contradicts|how has this account|which (?:records|documents) (?:connect|support this)|what remains unverified|which records are missing)/.test(q);
+ if(!id&&!intent&&!ambiguous)return null;
+ const selected=cards.filter(c=>intent?intent.includes(c.review)&&(q!=='which records are missing'||c.kind==='Missing attachment'):id===c.id);
+ if(!selected.length)return {answer_abstained:true,answer_reason:'insufficient_comparison_evidence',
+   answer:'Specify a published subject such as the plea hearing or credit advice, or give two Atlas story numbers. The comparisons cannot establish personal involvement.',
+   answer_claims:[],citations:[],hits:[],generated_claims:0};
+ const claims=selected.map(c=>({
+   text:c.review+' · '+c.question+' '+[c.support,c.comparison].map(([doc,line])=>(doc?doc+' — ':'')+line).join(' '),
+   publication_url:c.url,publication_sha256:edition,claim_id:c.id,
+   citations:[c.support,c.comparison].filter(([doc])=>doc).map(([id])=>({id,url:c.url,story:c.story,tier:c.confidence})),
+   limitation:c.limit+' Story classification is '+c.confidence+'. This comparison does not establish a contradiction.'
+ }));
+ return {answer_abstained:false,answer_reason:'published_comparison',generated_claims:0,review_status:'comparison_only',
+   answer:claims.map(c=>c.text+' '+c.limitation).join('\n'),answer_claims:claims,citations:claims.flatMap(c=>c.citations),
+   hits:selected.map(c=>({title:c.question,url:c.url,description:c.limit}))};
+}
