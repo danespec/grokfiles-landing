@@ -38,3 +38,7 @@ Before each release, record the active production deployment. Restore that deplo
 ## 4E · Evidence comparisons
 
 4D merged in #407 at f7d365b, deployment 7e808ca1-c50a-4de5-8f5a-7132d8e2192b. This is the rollback point for comparisons. Live Chromium received search assets and HTTP 402 for automated archive queries. No payment bypass or live human result claim. Seven comparisons on five stories require the published corpus fingerprint and active sources. Checked every ID against story anchors, passage membership, minimization and simulated withdrawal. Tested the expanded ledger at six widths. No automated finding is labeled an established contradiction.
+
+## 4F · Reading Room
+
+4E merged in #408 at 14207dd, deployment 63ff3994-f2d3-4de3-8868-e8e6498b9dc4. Production ledger showed all seven comparisons on mobile and desktop with working deep links. Restore this version to roll back the workspace. Dossiers use original same-origin requests, no PDF proxy. A shared view encodes only eligible selections and filters in a fragment. Saving is explicit. Citation exports contain public comparisons and links, never the document bodies. Local tests covered restored state, filters, JSON export and six widths.

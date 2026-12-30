@@ -1,0 +1,6 @@
+main .research-room .desk-panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+main .research-room label{display:inline-block;max-width:100%;margin-right:8px}
+main .research-room input{display:block;padding:8px;background:var(--desk-page);color:var(--desk-type);border:1px solid var(--desk-note);font-size:16px}
+main .research-room ol{padding-left:18px;border-left:2px solid var(--desk-line);list-style:disc}
+main .research-room li{margin-bottom:10px;color:var(--desk-type)}
+main .research-room button{cursor:pointer}
