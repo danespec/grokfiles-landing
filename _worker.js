@@ -4529,7 +4529,7 @@ async function gahServePreparedAtlas(request,env) {
   headers.set("X-GAH-Analytics-Instrumentation","GAH-ANALYTICS-PARITY-001");
   const response=new Response(request.method==="HEAD"?null:asset.body,{headers});
   if(request.method==="HEAD")return response;
-  return new HTMLRewriter().on("head",{element(element){element.append(consentScriptTag(env),{html:true});}}).transform(response);
+  return new HTMLRewriter().on("head",{element(element){element.append(consentScriptTag(env)+readerAssets(request),{html:true});}}).transform(response);
 }
 
 async function serveFrontdoorEnhanced(request, env, assetPath = "", meta = {}) {
@@ -7474,6 +7474,14 @@ function consentBootTag(env = {}, request = null) {
     adsDataRedaction: true
   };
   return `<script data-cfasync="false">window.GAH_CONSENT_BOOT=${JSON.stringify(config)};window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});window.gtag("set","ads_data_redaction",true);</script>`;
+}
+
+function readerAssets(request) {
+  const url=new URL(request.url);
+  if(!["grokarchivehub.com","www.grokarchivehub.com"].includes(url.hostname) ||
+    /^\/(?:api|account|login|admin|cdn-cgi|checkout|payment|auth)(?:\/|$)/.test(url.pathname)) return "";
+  const foundation=url.pathname==="/"?"":'<link rel="stylesheet" href="/frontdoor/edition-v4.css?v=4a2">';
+  return foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
@@ -19589,7 +19597,7 @@ export default {
       if (ga4Client && ctx?.waitUntil && original.ok) {
         ctx.waitUntil(ga4SearchObservation(request, original.clone(), env, ga4Client).catch(() => {}));
       }
-      const scripts = consentScriptTag(env, request);
+      const scripts = consentScriptTag(env, request)+readerAssets(request);
       const eligible = canInstrumentHtmlResponse(original, request);
       let normalized = false;
       const quality = await readerQualityResponse(original, request, [...GAH_IDENTIFIER_DOSSIERS.values()], eligible ? (html, headers) => {
