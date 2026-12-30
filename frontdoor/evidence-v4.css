@@ -1,0 +1,12 @@
+main .evidence-desk{box-sizing:border-box;padding:clamp(14px,3vw,32px);margin:22px auto;width:100%;max-width:1040px;text-align:left;border-block:2px solid var(--desk-signal);overflow-wrap:anywhere}
+main .evidence-desk :is(summary,h2,p,strong,small,label,a){color:var(--desk-type);font:inherit;letter-spacing:normal;text-transform:none}
+main .evidence-desk h2{font:600 1.75rem var(--desk-serif);margin:0}
+main .evidence-desk details{padding:0;background:var(--desk-page);border:0;border-top:1px solid var(--desk-line);scroll-margin-top:100px}
+main .evidence-desk summary{cursor:pointer;padding:14px 0;font:600 1.2rem/1.4 var(--desk-serif);display:list-item}
+main .evidence-desk small{display:block;font:500 .9rem/1.6 var(--desk-ui);color:var(--desk-note)}
+main .evidence-desk details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+main .evidence-desk section{background:var(--desk-card);padding:16px;border-left:3px solid var(--desk-signal)}
+main .evidence-desk section+section{border-color:var(--desk-mark)}
+main .evidence-desk strong{font-weight:700}
+main .evidence-desk a{display:inline-block;padding:10px 12px 10px 0;color:var(--desk-signal);text-decoration:underline}
+main .evidence-desk :is(select,button){color:var(--desk-type);background:var(--desk-card);padding:9px;max-width:100%;white-space:normal;border:1px solid var(--desk-note);margin:4px 4px 12px 0;min-height:44px}

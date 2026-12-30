@@ -1,3 +1,4 @@
+import {evidence} from './content/evidence-v4.mjs';
 import {discovery} from './content/discovery-v4.mjs';
 import {crawlerReport} from "./workers/lib/crawler-report.mjs";
 import {discovery as bulkDiscovery} from "./workers/lib/bulk-discovery.mjs";
@@ -4530,7 +4531,7 @@ async function gahServePreparedAtlas(request,env) {
   headers.set("X-GAH-Analytics-Instrumentation","GAH-ANALYTICS-PARITY-001");
   const response=new Response(request.method==="HEAD"?null:asset.body,{headers});
   if(request.method==="HEAD")return response;
-  return new HTMLRewriter().on("head",{element(element){element.append(consentScriptTag(env)+readerAssets(request),{html:true});}}).transform(response);
+  return new HTMLRewriter().on("head",{element(element){element.append(consentScriptTag(env)+readerAssets(request,env),{html:true});}}).transform(response);
 }
 
 async function serveFrontdoorEnhanced(request, env, assetPath = "", meta = {}) {
@@ -6744,7 +6745,9 @@ async function handlePublicSearch(request, env) {
   }
   if(!exact && upstream.ok && data.ok!==false && !data.degraded && !data.answer && payload.no_ai===true &&
      payload.tag==='All' && query.length<=140 && !/efta|\d{6}/i.test(query) && !await askEditorialRestricted(query).catch(()=>true)) {
-    data.discovery=discovery(query,ATLAS_BUNDLED_PUBLICATION,(url,ids)=>askSourceWithdrawn(env,url,ids));
+    data.discovery=discovery(query,ATLAS_BUNDLED_PUBLICATION,(url,ids)=>askSourceWithdrawn(env,url,ids),
+      availableEvidence(env).map(c=>({title:c.question,type:c.review+' · '+c.kind,tier:c.confidence,date:c.date,
+        url:'https://grokarchivehub.com/contradiction-ledger#claim-'+c.id})));
   }
   data.hits = rows;
   data.results = rows;
@@ -7481,13 +7484,19 @@ function consentBootTag(env = {}, request = null) {
   return `<script data-cfasync="false">window.GAH_CONSENT_BOOT=${JSON.stringify(config)};window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});window.gtag("set","ads_data_redaction",true);</script>`;
 }
 
-function readerAssets(request) {
+function availableEvidence(env) {
+  return evidence(ATLAS_BUNDLED_PUBLICATION,(url,ids)=>askSourceWithdrawn(env,url,ids));
+}
+
+function readerAssets(request,env) {
   const url=new URL(request.url);
   if(!["grokarchivehub.com","www.grokarchivehub.com"].includes(url.hostname) ||
     /^\/(?:api|account|login|admin|cdn-cgi|checkout|payment|auth)(?:\/|$)/.test(url.pathname)) return "";
   const foundation=url.pathname==="/"?"":'<link rel="stylesheet" href="/frontdoor/edition-v4.css?v=4a2">';
   const search=["/","/search","/search/"].includes(url.pathname)?'<link rel="stylesheet" href="/frontdoor/discovery-v4.css"><script defer src="/frontdoor/discovery-v4.js"></script>':'';
-  return search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
+  const cards=['/contradiction-ledger','/open-questions','/reading-room'].includes(url.pathname.replace(/\/$/,'')) ?
+    '<link rel="stylesheet" href="/frontdoor/evidence-v4.css"><script defer src="/frontdoor/evidence-v4.js" data-claims="'+escapeHtml(JSON.stringify(availableEvidence(env)))+'"></script>' : '';
+  return cards+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
@@ -19603,7 +19612,7 @@ export default {
       if (ga4Client && ctx?.waitUntil && original.ok) {
         ctx.waitUntil(ga4SearchObservation(request, original.clone(), env, ga4Client).catch(() => {}));
       }
-      const scripts = consentScriptTag(env, request)+readerAssets(request);
+      const scripts = consentScriptTag(env, request)+readerAssets(request,env);
       const eligible = canInstrumentHtmlResponse(original, request);
       let normalized = false;
       const quality = await readerQualityResponse(original, request, [...GAH_IDENTIFIER_DOSSIERS.values()], eligible ? (html, headers) => {

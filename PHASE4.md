@@ -34,3 +34,7 @@ Before each release, record the active production deployment. Restore that deplo
 ## 4D · Discovery
 
 4C merged in #406 at 2472575, deployment 11fab991-b87c-49b5-a03c-1ce05eaf1ea0. Checked apex, archive, dossier, Atlas and search assets after propagation. Revert search to this deployment. Discovery adds a separate title, type and date match set to eligible full-archive responses. Original archive ordering stays intact. Exact ID, withdrawal, spelling and OCR isolation tests passed. Approximate matches are suggestions. Native autocomplete uses curated examples without sending keystrokes. Removed the synthetic exact-ID link on a miss.
+
+## 4E · Evidence comparisons
+
+4D merged in #407 at f7d365b, deployment 7e808ca1-c50a-4de5-8f5a-7132d8e2192b. This is the rollback point for comparisons. Live Chromium received search assets and HTTP 402 for automated archive queries. No payment bypass or live human result claim. Seven comparisons on five stories require the published corpus fingerprint and active sources. Checked every ID against story anchors, passage membership, minimization and simulated withdrawal. Tested the expanded ledger at six widths. No automated finding is labeled an established contradiction.
