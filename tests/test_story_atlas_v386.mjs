@@ -138,3 +138,38 @@ for (const old of previous56.stories) {
  }
 }
 console.log('PASS cut 56 exact additions and prior story preservation');
+
+// Exercise the shipped filter script with the rendered index and restored controls.
+{
+ const {runInNewContext} = await import('node:vm');
+ const items = Array.from(html.matchAll(/<li data-tier="([^"]+)" data-search="([^"]*)"/g),
+   ([,tier,search]) => ({dataset:{tier,search}}));
+ assert.equal(items.length, data.stories.length);
+ const controls = {
+   'atlas-search': {value:'', addEventListener(type, fn){ this[type] = fn; }},
+   'atlas-tier': {value:'confirmed', addEventListener(type, fn){ this[type] = fn; }},
+   'atlas-filters': {}, 'atlas-results': {}, 'atlas-empty': {}
+ };
+ runInNewContext(await fs.readFile(new URL('../frontdoor/atlas-v386.js',import.meta.url),'utf8'), {
+   document:{querySelectorAll:()=>items, getElementById:id=>controls[id]},
+   window:{addEventListener(){}}, location:{hash:''}
+ });
+ const check = count => {
+   assert.equal(items.filter(item=>!item.hidden).length,count);
+   assert.equal(controls['atlas-empty'].hidden,count!==0);
+   const suffix = count===items.length ? '' : ' of '+items.length;
+   assert.equal(controls['atlas-results'].textContent,count+' stories'+suffix);
+ };
+ check(data.stories.filter(s=>s.tier==='confirmed').length);
+ const tier = controls['atlas-tier'], search = controls['atlas-search'];
+ tier.value='probable';
+ tier.change();
+ check(data.stories.filter(s=>s.tier==='probable').length);
+ search.value='no-such-story-xyz';
+ search.input();
+ check(0);
+ tier.value='all';
+ search.value='';
+ search.input();
+ check(items.length);
+}
