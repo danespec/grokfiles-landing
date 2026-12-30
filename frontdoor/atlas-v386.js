@@ -11,12 +11,13 @@
       item.hidden = !show;
       if (show) count++;
     });
-    document.getElementById('atlas-results').textContent = count + (count === 1 ? ' story' : ' stories') + (count === 72 ? '' : ' of 72');
+    document.getElementById('atlas-results').textContent = count + (count === 1 ? ' story' : ' stories') + (count === list.length ? '' : ' of ' + list.length);
     document.getElementById('atlas-empty').hidden = count !== 0;
   };
   document.getElementById('atlas-filters').hidden = false;
   search.addEventListener('input', update);
   tier.addEventListener('change', update);
+  update();
   const openTarget = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const target = document.getElementById(id);
