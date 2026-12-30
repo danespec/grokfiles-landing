@@ -12,7 +12,7 @@ export const ATLAS_GRAPH_REVIEW = Object.freeze({
   published_registry_sha256:"eb6c72e5a1660d0233a6a5a637e3b3d4517f829e2356c637ff464752accda638",
   stories:Object.freeze([
     Object.freeze({id:"3",document_ids:Object.freeze(["EFTA00022062","EFTA02731082"])}),
-    Object.freeze({id:"4",document_ids:Object.freeze(["EFTA00039416"])}),
+    Object.freeze({id:"4",document_ids:Object.freeze(["EFTA00039416","EFTA00039025","EFTA00039660"])}),
     Object.freeze({id:"24",document_ids:Object.freeze(["EFTA00039416"])}),
     Object.freeze({id:"13",document_ids:Object.freeze(["EFTA00356456"])}),
     Object.freeze({id:"P4",document_ids:Object.freeze(["EFTA02730996","EFTA02731023"])}),
@@ -20,6 +20,8 @@ export const ATLAS_GRAPH_REVIEW = Object.freeze({
     Object.freeze({id:"P15",document_ids:Object.freeze(["EFTA00016622"])})
   ]),
   editorial_paths:Object.freeze({
+    EFTA00039025:"/investigations/doj-oig-report-as-backbone",
+    EFTA00039660:"/investigations/late-july-watch-status-records",
     EFTA00039416:"/investigations/ch0080-video-file-windows",
     EFTA00016622:"/reels/indyke-kahn-civil-complaint-flight-records",
     EFTA00022062:"/reels/andrew-doj-judicial-review-efta00088020",
