@@ -1598,7 +1598,7 @@ const CORE_SITEMAP_ENTRIES = [
   ["https://grokarchivehub.com/investigations/andrew-search-warrants-quashed-2026-doj-judicial-review", "2026-10-08"],
   ["https://grokarchivehub.com/investigations/black-family-partners-source-of-funds-gap", "2026-10-08"],
   ["https://grokarchivehub.com/investigations/black-family-partners-financial-trust-esww-sale", "2026-09-30"],
-  ["https://grokarchivehub.com/", "2026-11-17"],
+  ["https://grokarchivehub.com/", "2026-12-30"],
   ["https://grokarchivehub.com/investigations/hold-the-letter", "2026-10-06"],
   ["https://grokarchivehub.com/research/epstein-final-48-hours-mcc", "2026-10-02"],
   ["https://grokarchivehub.com/research/evidence/birthday-book", "2026-10-02"],
@@ -7484,6 +7484,18 @@ function consentBootTag(env = {}, request = null) {
   return `<script data-cfasync="false">window.GAH_CONSENT_BOOT=${JSON.stringify(config)};window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",wait_for_update:500});window.gtag("set","ads_data_redaction",true);</script>`;
 }
 
+function homeResearchProgress(html,env) {
+  if(!html.includes('class="desk-mast"')&&!html.includes('class="wrap desk-mast"'))return html;
+  const {shared,tracks,catalog}=ATLAS_BUNDLED_PUBLICATION;
+  const records=Object.entries(shared.records).filter(([id])=>!askSourceWithdrawn(env,'https://grokarchivehub.com/archive/'+id,[id]));
+  const links=records.flatMap(([,stories])=>stories);
+  const total=tracks.length, connected=new Set(links).size;
+  return html.replace(/\d+ confirmed and \d+ probable stories/,catalog.counts.confirmed+' confirmed and '+catalog.counts.probable+' probable stories').replace(/<p><strong>\d+ of \d+ stories<\/strong> share at least one reviewed document\.[^<]+<\/p>/,
+    '<p><strong>'+connected+' of '+total+' stories</strong> share at least one reviewed document. The archive maps '+links.length+' citations to '+records.length+' shared records.</p>')
+    .replace(/<progress value="\d+" max="\d+" aria-label="Stories with shared records"/,
+      '<progress value="'+connected+'" max="'+total+'" aria-label="Stories with shared records"');
+}
+
 function availableEvidence(env) {
   return evidence(ATLAS_BUNDLED_PUBLICATION,(url,ids)=>askSourceWithdrawn(env,url,ids));
 }
@@ -7504,7 +7516,7 @@ function readerAssets(request,env) {
     }).map(d=>d.id);
     room='<link rel="stylesheet" href="/frontdoor/workspace-v4.css"><script defer src="/frontdoor/workspace-v4.js" data-sources="'+escapeHtml(JSON.stringify(sources))+'"></script>';
   }
-  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
+  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4i1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
@@ -19627,7 +19639,7 @@ export default {
       const quality = await readerQualityResponse(original, request, [...GAH_IDENTIFIER_DOSSIERS.values()], eligible ? (html, headers) => {
         normalized = true;
         headers.set('X-GAH-Analytics-Instrumentation', 'GAH-ANALYTICS-PARITY-001');
-        return normalizeAnalyticsHtml(html, scripts);
+        return normalizeAnalyticsHtml(new URL(request.url).pathname==='/'?homeResearchProgress(html,env):html, scripts);
       } : undefined);
       let response = applyStagingPrivacyHeaders(normalized ? quality : await instrumentHtmlResponse(quality, request, scripts), env);
       if (eligible && ["grokarchivehub.com","www.grokarchivehub.com"].includes(new URL(request.url).hostname) && /^\/(?:$|news\/?$|latest\/?$|archive\/?$|archive\/ids\/?$|archive\/EFTA\d{8}\/?$|start\/?$|guides\/?$|investigations\/?$)/.test(new URL(request.url).pathname)) response = withHeader(response, "Cache-Control", "private, no-store");
