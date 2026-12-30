@@ -37,6 +37,7 @@
    add(row,'p',c.limit);
    add(row,'small',c.provenance+' · '+c.confidence+' story · '+c.kind);
    add(row,'a','Link to comparison','#'+row.id);
+   if(!document.querySelector('script[data-sources]'))add(row,'a','Open in Reading Room','/reading-room#desk?comparison='+c.id);
  }
  filter.onchange=()=>{for(const row of list.children)row.hidden=!!filter.value&&filter.value!==row.dataset.status};
  function focusClaim(){

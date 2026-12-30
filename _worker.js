@@ -7496,7 +7496,15 @@ function readerAssets(request,env) {
   const search=["/","/search","/search/"].includes(url.pathname)?'<link rel="stylesheet" href="/frontdoor/discovery-v4.css"><script defer src="/frontdoor/discovery-v4.js"></script>':'';
   const cards=['/contradiction-ledger','/open-questions','/reading-room'].includes(url.pathname.replace(/\/$/,'')) ?
     '<link rel="stylesheet" href="/frontdoor/evidence-v4.css"><script defer src="/frontdoor/evidence-v4.js" data-claims="'+escapeHtml(JSON.stringify(availableEvidence(env)))+'"></script>' : '';
-  return cards+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
+  let room='';
+  if(cards && /^\/reading-room\/?$/.test(url.pathname)){
+    const sources=[...GAH_IDENTIFIER_DOSSIERS.values()].filter(d=>{
+      const page='https://grokarchivehub.com/archive/'+d.id;
+      return d.indexable && !publicationRule(page)?.noindex && !askSourceWithdrawn(env,page,[d.id]);
+    }).map(d=>d.id);
+    room='<link rel="stylesheet" href="/frontdoor/workspace-v4.css"><script defer src="/frontdoor/workspace-v4.js" data-sources="'+escapeHtml(JSON.stringify(sources))+'"></script>';
+  }
+  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4c1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
