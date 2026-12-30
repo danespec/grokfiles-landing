@@ -85,8 +85,9 @@ def exercise(browser, width):
     page.locator('#atlas-reset').click()
     shared = page.locator('#shared-records')
     view.select_option('shared')
-    expect(shared.locator('.atlas-record')).to_have_count(64)
-    expect(shared.locator('li')).to_have_count(134)
+    expect(shared.locator('.atlas-record')).to_have_count(87)
+    expect(shared.locator('li')).to_have_count(181)
+    expect(shared.get_by_text("DS9 archive copy",exact=False)).to_have_count(23)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     shared.get_by_text('Trace EFTA00080250').click()
     expect(shared.locator('.atlas-record')).to_have_count(1)
@@ -96,7 +97,7 @@ def exercise(browser, width):
     shared.locator('a[href="#story-24"]').click()
     expect(page.locator('#story-24')).to_have_attribute('open','')
     page.locator('#atlas-reset').click()
-    expect(shared.locator('.atlas-record')).to_have_count(64)
+    expect(shared.locator('.atlas-record')).to_have_count(87)
     assert not errors, errors
     page.close()
 
