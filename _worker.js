@@ -1,4 +1,4 @@
-import {evidence} from './content/evidence-v4.mjs';
+import {evidence,askComparison} from './content/evidence-v4.mjs';
 import {discovery} from './content/discovery-v4.mjs';
 import {crawlerReport} from "./workers/lib/crawler-report.mjs";
 import {discovery as bulkDiscovery} from "./workers/lib/bulk-discovery.mjs";
@@ -19396,7 +19396,8 @@ function sanitizeAskGahPayload(value, depth = 0) {
 // Accept complete questions only. A second premise cannot inherit a citation answer.
 function askAtlas(question,env) {
   const q=question.trim().toUpperCase().replace(/[?.]$/,'').replace(/\s+/g,' ');
-  const pair=/^(?:WHICH|WHAT) (?:DOCUMENTS?|RECORDS?|CITATIONS?|SOURCES?) (?:DO|DID) (?:ATLAS )?STORIES (P?\d{1,2}) AND (P?\d{1,2}) (?:SHARE|BOTH CITE)$/.exec(q)
+  const pair=/^(?:WHICH|WHAT) (?:DOCUMENTS?|RECORDS?|CITATIONS?|SOURCES?) (?:CONNECT|LINK) (?:ATLAS )?(?:STORIES|INVESTIGATIONS) (P?\d{1,2}) AND (P?\d{1,2})$/.exec(q)
+    || /^(?:WHICH|WHAT) (?:DOCUMENTS?|RECORDS?|CITATIONS?|SOURCES?) (?:DO|DID) (?:ATLAS )?STORIES (P?\d{1,2}) AND (P?\d{1,2}) (?:SHARE|BOTH CITE)$/.exec(q)
     || /^(?:SHOW |FIND )?SHARED (?:DOCUMENTS|RECORDS|CITATIONS) (?:FOR|BETWEEN) (?:ATLAS )?STORIES (P?\d{1,2}) AND (P?\d{1,2})$/.exec(q);
   const reverse=/^(?:WHICH|WHAT) (?:ATLAS )?STORIES (?:CITE|REFERENCE|SHARE) (EFTA\d{8})$/.exec(q);
   const single=/^(?:WHICH|WHAT) (?:SHARED )?(?:DOCUMENTS|RECORDS|CITATIONS) DOES (?:ATLAS )?STORY (P?\d{1,2}) (?:CITE|SHARE)$/.exec(q);
@@ -19488,7 +19489,7 @@ async function handleAskGahBridge(request, env = {}) {
   const intent =
     requestedIntent === "help" || requestedIntent === "archive"
       ? requestedIntent
-      : helpPattern.test(question)
+      : helpPattern.test(question) && !/^which (documents|records) support /i.test(question)
         ? "help"
         : "archive";
 
@@ -19503,7 +19504,7 @@ async function handleAskGahBridge(request, env = {}) {
     if (!rate || typeof rate.limited!=="boolean" || rate.limited) return jsonResponse({error:rate?.limited?"rate_limited":"limiter_unavailable"},rate?.limited?429:503,{"X-Robots-Tag":"noindex, nofollow, noarchive"});
     const stageHeaders={"X-GAH-Ask-Bridge":bridgeVersion,"X-Robots-Tag":"noindex, nofollow, noarchive","Cache-Control":"no-store"};
     if(await askEditorialRestricted(question))return jsonResponse({ok:true,mode:editorialMode,intent:"archive",answer:"The published evidence does not establish a sufficiently supported answer.",answer_abstained:true,answer_reason:"insufficient_or_restricted_evidence",answer_claims:[],citations:[],hits:[],generated_claims:0},200,stageHeaders);
-    const atlasAnswer=askAtlas(question,env);
+    const atlasAnswer=askAtlas(question,env)||askComparison(question,availableEvidence(env));
     if (atlasAnswer) return jsonResponse({ok:true,mode:editorialMode,intent:"archive",...atlasAnswer},200,stageHeaders);
     const ids=[...new Set((question.match(/\bEFTA\d{8}\b/gi)||[]).map(id=>id.toUpperCase()))];
     if(ids.length){
