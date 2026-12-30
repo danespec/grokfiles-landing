@@ -32,3 +32,9 @@ DS9 review remains in progress at this snapshot. Check [coordination](BOT_COORDI
 Phase 2 builds on PR #396. The reader uses published story spans for year overlap, retaining qualified text. The year bars describe coverage, not dated events. The graph reads the existing same-origin API on demand and rejects mismatched publication hashes. Stories 4 and 24 both cite the March 10, 2020 discovery letter EFTA00039416. Its public canonical is /investigations/ch0080-video-file-windows. This addition is citation membership only. The candidate has 7 reviewed stories, 9 links and 7 records.
 
 Before release run the identifier gate and `python tests/test_atlas_explorer.py` with Python Playwright and Chromium. Release the worker, generated reader and frontdoor assets together under owner authorization. Revalidate cached reader, graph, JS and CSS. Check /atlas/ and /api/v1/atlas/graph for matching edition, trace EFTA00039416 to both stories and the investigation, and confirm search, timeline, consent and deep links. If needed restore the previous worker and matching assets together. This checkpoint does not assert deployment.
+
+## Graph review · 2026-12-30
+
+Phase 2 shipped in PRs 396 and 397. Both live viewport checks passed. The follow-up adds two Story 4 records already in the Atlas, DOJ OIG Report 23-085 and the late-July observation records. The revised graph has 7 reviewed stories, 11 citations and 9 document nodes. The 85-story publication and its 4,083 references are unchanged.
+
+Screening all 85 stories found seven with eligible identifiers in the public dossier registry. Expansion requires reviewing additional dossiers and their editorial destinations first. Exclude privacy-minimized records. A shared document establishes citation overlap only.

@@ -16,6 +16,13 @@ const current=hash===review.published_data_sha256&&registryHash===review.publish
 const expected=review.stories.flatMap(s=>s.document_ids.map(id=>({from:s.id,to:id,relation:'cites_public_record'})));
 assert(expected.length<=100);
 if (current) {
+ for (const [id,slug] of [['EFTA00039025','doj-oig-report-as-backbone'],['EFTA00039660','late-july-watch-status-records']]) {
+  assert(expected.some(e=>e.from==='4' && e.to===id));
+  assert.equal(review.editorial_paths[id],'/investigations/'+slug);
+  const page=await fs.readFile(new URL('../investigations/'+slug+'.html',import.meta.url),'utf8');
+  assert(page.includes(id));
+  assert(page.includes('href="https://grokarchivehub.com/investigations/'+slug+'"'));
+ }
  const shared = expected.filter(e=>e.to==='EFTA00039416').map(e=>e.from);
  assert(shared.includes('4') && shared.includes('24'));
  const path = review.editorial_paths.EFTA00039416;
