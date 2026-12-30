@@ -33,8 +33,15 @@ A map of connected stories in the public Epstein document corpus, built from the
 FIND A THREAD
 
 ## Story index
-Search titles, dates, people, places, or document IDs. Every entry below remains available without JavaScript.
+Search titles, dates, people, places, or document IDs. Explore the timeline and reviewed citation graph with JavaScript enabled. Every entry below remains available without JavaScript.
 Search stories Confidence tier All 85 stories Confirmed chains (30) Probable chains (55)
+
+View Story index Timeline Citation graph
+Year covered All years
+Reset filters
+
+Choose a year to find stories spanning it. Use the citation graph to open records and related reporting.
+
 85 stories
 
 - [ 1 Palm Beach investigation → 2008 NPA Confirmed ](https://grokarchivehub.com/atlas/#story-1)

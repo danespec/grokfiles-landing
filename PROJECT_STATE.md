@@ -26,3 +26,9 @@ node -e 'const a=require("./atlas/data.json"); console.log(a.version,a.stories.l
 ```
 
 DS9 review remains in progress at this snapshot. Check [coordination](BOT_COORDINATION.md) for current ownership and outstanding work.
+
+## Interactive reader release checkpoint
+
+Phase 2 builds on PR #396. The reader uses published story spans for year overlap, retaining qualified text. The year bars describe coverage, not dated events. The graph reads the existing same-origin API on demand and rejects mismatched publication hashes. Stories 4 and 24 both cite the March 10, 2020 discovery letter EFTA00039416. Its public canonical is /investigations/ch0080-video-file-windows. This addition is citation membership only. The candidate has 7 reviewed stories, 9 links and 7 records.
+
+Before release run the identifier gate and `python tests/test_atlas_explorer.py` with Python Playwright and Chromium. Release the worker, generated reader and frontdoor assets together under owner authorization. Revalidate cached reader, graph, JS and CSS. Check /atlas/ and /api/v1/atlas/graph for matching edition, trace EFTA00039416 to both stories and the investigation, and confirm search, timeline, consent and deep links. If needed restore the previous worker and matching assets together. This checkpoint does not assert deployment.

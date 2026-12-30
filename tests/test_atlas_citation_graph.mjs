@@ -15,6 +15,14 @@ assert.equal(catalog.published_registry_sha256,registryHash);
 const current=hash===review.published_data_sha256&&registryHash===review.published_registry_sha256;
 const expected=review.stories.flatMap(s=>s.document_ids.map(id=>({from:s.id,to:id,relation:'cites_public_record'})));
 assert(expected.length<=100);
+if (current) {
+ const shared = expected.filter(e=>e.to==='EFTA00039416').map(e=>e.from);
+ assert(shared.includes('4') && shared.includes('24'));
+ const path = review.editorial_paths.EFTA00039416;
+ assert.equal(path,'/investigations/ch0080-video-file-windows');
+ const article = await fs.readFile(new URL('..'+path+'.html',import.meta.url),'utf8');
+ assert(article.includes('EFTA00039416'));
+}
 assert.equal(new Set(expected.map(e=>e.from+':'+e.to)).size,expected.length);
 assert.equal(new Set(review.stories.map(s=>s.id)).size,review.stories.length);
 for(const e of expected){
