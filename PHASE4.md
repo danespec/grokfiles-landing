@@ -26,3 +26,7 @@ Before each release, record the active production deployment. Restore that deplo
 ## 4B · Apex
 
 4A merged in #404 at dcba0df and released as 7dc49255-22a7-4c33-92ec-dda63cbd1926. Verified the public stylesheet hash. Revert to a854588a-90f6-4686-8486-c6e8f3da4a03 if required. The homepage uses the existing search form, publication links, rotating public dossiers, a shared-record preview and dated archive verification. The 50/85 progress value measures overlap, never percent reviewed.
+
+## 4C · Shared reader
+
+4B merged in #405 at 4d8be21 and released as e458168a-4d05-43b1-93de-432535631ea2. Production returned the new hero and rotating dossier on desktop and mobile. The reader adds an Explore directory, paper/night switch, navigation to standards and an inbound link to the birthday book evidence. The Worker fixture included the design assets on all 252 audited pages. Keyboard controls are native. Tested the home, archive, ledger, membership, article, dossier and search templates at 320, 360, 390, 430, 768 and 1440 pixels. Revert the reader independently to the 4B deployment. No changes to the separate wiki worker or PDF.js internals.
