@@ -20,7 +20,8 @@ const ids=[...home.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size,'Unique IDs');
 for(const m of home.matchAll(/<img\b([^>]*)>/g)){
   assert.match(m[1],/\balt=/);assert.match(m[1],/\bwidth=/);assert.match(m[1],/\bheight=/);
-  if(!m[1].includes('hero-desk')&&!m[1].includes('doc-'))assert.match(m[1],/loading="lazy"/);
+  if(m[1].includes('hero-hold-the-letter.jpg'))assert.match(m[1],/fetchpriority="high" loading="eager"/);
+  else if(!m[1].includes('hero-desk')&&!m[1].includes('doc-'))assert.match(m[1],/loading="lazy"/);
 }
 const assets=['assets/home-hero-064.avif','assets/home-pinboard-064.avif','assets/images/barak-archive-card-064.avif'];
 for(const file of assets){const bytes=await readFile(new URL(file,root));assert(bytes.subarray(4,32).includes(Buffer.from('avif')));assert((await stat(new URL(file,root))).size<100000);}

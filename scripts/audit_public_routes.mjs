@@ -33,4 +33,14 @@ for(const path of paths){
  } catch {results.push({path,status:0})}
 }
 for(const row of results) row.incoming=incoming.has(row.path);
-console.log(JSON.stringify({sitemap,dossiers:dossiers.length,results}));
+// Follow only HTML reader destinations, offline, one hop beyond the inventory.
+const linked=[];
+for(const path of [...incoming].sort()){
+ if(paths.has(path)||!/^\/[a-zA-Z0-9/_-]+$/.test(path)||/^\/(?:cdn-cgi|api|admin|account|auth|payment|checkout|login|unsubscribe|logout)(\/|$)/.test(path))continue;
+ try {
+   const r=await get(path);
+   linked.push({path,status:r.status,location:r.headers.get('location')});
+   await r.body?.cancel();
+ } catch {linked.push({path,status:0})}
+}
+console.log(JSON.stringify({sitemap,dossiers:dossiers.length,results,linked}));

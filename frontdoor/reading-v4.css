@@ -70,3 +70,12 @@ html[data-edition=night] body :is(.identifier-nav,.identifier-dossier,.archive-n
 html[data-edition] .edition-bar details[open]{z-index:220}
 html[data-edition] .site-header .nav-main a{align-content:center}
 html[data-edition] main :is(.article-hero,.page-hero,.search-hero) :is(.lede,.caption){color:var(--desk-note)}
+/* Preserve explicit foreground/background pairs on older editorial templates. */
+html[data-edition] body :is(.button.primary,.ledger-action-primary,.search-form button,.btn.btn-fill){background:#174739!important;color:white!important}
+html[data-edition] body :is(.gah-discovery-label,.gah-social-label,.gah-social-share-label,.badge.receipt,.badge.open,.badge.live){color:var(--desk-type)!important;background:var(--desk-card)!important}
+html[data-edition] body :is(.ledger-method-card,.ledger-entry,.ledger-entry-header,.method,.subscribe,.media-card,.reading-note,.ledger-entry-meta div){background:var(--desk-card);color:var(--desk-type)}
+html[data-edition] body :is(.ledger-dek,.method p,.subscribe p,main.identifier-dossier .lede,.ledger-method-card p,.ledger-entry :is(h3,span,dt,dd,p),.media-card p){color:var(--desk-type)!important}
+html[data-edition] body :is(.ledger-entry-link,.media-card a,.reading-note a,.identifier-citations a){color:var(--desk-mark)!important;background:var(--desk-card)}
+html[data-edition] body :is(.legal,.identifier-citations,#gah-timeline-directory) a,html[data-edition] body main li>a:only-child{display:inline-block;min-height:28px;max-width:100%;overflow-wrap:anywhere}
+html[data-edition] body footer .method :is(h2,.promises div){color:var(--desk-type)!important}
+html[data-edition] body main .button-row a.button.primary{color:#fff!important;background:#174739!important}
