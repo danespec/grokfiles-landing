@@ -1,0 +1,25 @@
+/* Reading desk. Keep the contrast pair together across legacy publication skins. */
+:root {
+  --desk-page:#111614; --desk-card:#19211e; --desk-type:#f3f1e9; --desk-note:#bdc8c0;
+  --desk-line:#46554d; --desk-mark:#efc36a; --desk-signal:#9dd6bf;
+  --desk-serif:Georgia,"Times New Roman",serif; --desk-ui:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-edition="paper"] {
+  --desk-page:#f7f5ef; --desk-card:#fffefa; --desk-type:#17241f; --desk-note:#495c53;
+  --desk-line:#a8b4ac; --desk-mark:#865000; --desk-signal:#165f4d;
+}
+html body :focus-visible{outline:3px solid #398bd9;outline-offset:4px;scroll-margin-top:100px}
+html body :is(button,a,input,select){touch-action:manipulation}
+html body :is(article,.entry-body,main p,main li){overflow-wrap:anywhere}
+html body main :is(h1,h2,h3){text-wrap:balance}
+html body main :is(input[type=search],select){font-size:16px}
+.edition-bar,.edition-box{font:16px/1.55 var(--desk-ui);color:var(--desk-type);background:var(--desk-page)}
+.edition-bar{display:flex;align-items:center;justify-content:center;gap:6px 20px;flex-wrap:wrap;padding:6px 4%;border-block:1px solid var(--desk-line)}
+.edition-bar :is(a,button),.edition-box :is(a,button){font:600 14px/1.35 var(--desk-ui);color:var(--desk-mark);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.edition-bar button,.edition-box button{border:1px solid var(--desk-line);background:var(--desk-card);border-radius:5px;cursor:pointer;padding:8px 14px}
+.edition-box{max-width:1120px;margin:24px auto;padding:clamp(16px,3vw,36px);border-block:1px solid var(--desk-line)}
+.edition-box h2{font:600 clamp(26px,3vw,38px)/1.13 var(--desk-serif);text-transform:none;letter-spacing:-.025em;color:inherit}
+.edition-box p{color:var(--desk-note);max-width:68ch}
+.edition-box [hidden],.edition-bar[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.edition-box *{transition:none!important;animation:none!important}}
+@media print{.edition-bar{display:none}}
