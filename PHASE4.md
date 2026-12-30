@@ -1,0 +1,24 @@
+# Phase 4 release ledger
+
+## 4A · Production inventory and design foundation
+
+Baseline main c5b74f5. Live reader c58360a. All 85 narratives (30 confirmed and 55 probable), 150 fragments, 4,083 references, 87 shared records, 181 links across 50 stories and 11 editorial graph edges are preservation checks. Do not equate the two graphs. The active Wiki returned 402 to the test client. Leave its paid retrieval policy unchanged.
+
+Run `node scripts/audit_public_routes.mjs` from a complete checkout. The pre-release local Worker pass used 170 unique sitemap URLs, all 69 dossier routes and additional reader surfaces. The combined 252 unique pages returned 200 with titles, canonicals, H1s, structured metadata and social images. One lacked an inbound link from the sample. This is a rendered route inventory, not an indexing or field-performance report. The lab mobile homepage returned Lighthouse 60 performance, 96 accessibility, 93 best practices and 92 SEO. LCP was 3.3s, CLS 0.001 and total blocking time 2,280ms.
+
+### Comparison at 390 and 1440 CSS pixels
+
+| Site | Observed first view | Design decision |
+|---|---|---|
+| Epstein-Data | Restricted-content notice precedes access | Preserve protections and explain what is accessible |
+| EpsteinWiki | Prominent search, navigation and metrics, 241 links in the desktop DOM | Use a shorter primary menu and separate inventory counts |
+| JDrive | Folder hierarchy and file cards, 23 desktop links | Provide a document shelf with identifiers and in-context comparison |
+| Epstein Exposed | Search and suggested paths before the results | Provide direct ID lookup and example research paths |
+| ProPublica | Editorial masthead and large image-led story | Give the lead story dedicated space beside the visual |
+| DocumentCloud | Cloudflare returned 403 | No functional comparison available |
+
+GAH had four search inputs and 223 links in the mobile DOM including hidden panels. Density alone does not establish usability. Competitor accounts, retention and indexing data were unavailable. The shared edition stylesheet supplies paper and dark palettes, typographic roles, touch controls and keyboard focus.
+
+### Rollback
+
+Before each release, record the active production deployment. Restore that deployment through Pages rollback if a gate fails. Restore the corresponding worker, publication bundle and assets as a unit. Verify the apex, canonical, search, Atlas JSON and graph, consent, Ask withdrawal and payment boundaries before resuming. Revert the matching Git changes by reviewed PR without discarding later research. Stop at the last known good stage if fresh material has superseded the rollback target.
