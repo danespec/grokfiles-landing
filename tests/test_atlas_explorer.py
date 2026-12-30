@@ -26,7 +26,7 @@ def exercise(browser, width):
     page.on('pageerror', lambda error: errors.append(str(error)))
     calls = []
     def serve(route):
-        path = route.request.url.removeprefix('https://grokarchivehub.com')
+        path = route.request.url.removeprefix('https://grokarchivehub.com').split('?')[0]
         if path == '/atlas/':
             route.fulfill(path=ROOT/'atlas/prepared-reader.html')
         elif path in ('/frontdoor/atlas-v386.js', '/frontdoor/atlas-v386.css'):
@@ -77,7 +77,7 @@ def exercise(browser, width):
     expect(network.locator('li')).to_have_count(2)
     network.locator('a[href="#story-24"]').click()
     expect(page.locator('#story-24')).to_have_attribute('open','')
-    page.locator('#story-24 .atlas-related button').press('Enter')
+    page.locator('#story-24').get_by_text('Trace EFTA00039416',exact=True).press('Enter')
     expect(search).to_be_focused()
     search.fill('no-such-query-xyz')
     expect(network.locator('li')).to_have_count(0)
@@ -99,6 +99,24 @@ def exercise(browser, width):
     page.locator('#atlas-reset').click()
     expect(shared.locator('.atlas-record')).to_have_count(87)
     assert not errors, errors
+    fold = shared.get_by_role('button', name='Collapse EFTA00080250')
+    fold.click()
+    expect(shared.locator('li:visible')).to_have_count(177)
+    page.get_by_text('Zoom in',exact=True).click()
+    page.get_by_text('Pan right',exact=True).click()
+    assert shared.evaluate('e=>e.scrollLeft>0')
+    page.get_by_text('Share view',exact=True).click()
+    assert 'fold=EFTA00080250' in page.url
+    page.reload()
+    expect(shared.locator('li:visible')).to_have_count(177)
+    page.get_by_text('Reset zoom').click()
+    view.select_option('time')
+    year.select_option('2019')
+    page.locator('#atlas-until').select_option('2020')
+    page.locator('#atlas-compare').select_option('4')
+    expect(page.locator('.atlas-notes')).to_contain_text('Shared citation EFTA00039416')
+    page.get_by_text('10 Mar 2020 · Discovery letter',exact=False).click()
+    expect(shared.locator('li')).to_have_count(2)
     page.close()
 
 

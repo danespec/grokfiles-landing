@@ -63,6 +63,143 @@
     const last = Math.max(...rows.map(r=>r.end));
     for (let y=first; y<=last; y++) year.add(new Option(String(y),String(y)));
     const chronological = [...rows].sort((a,b)=>a.sort.localeCompare(b.sort));
+    const controls = node('div',null,'atlas-controls atlas-range');
+    const until = node('select');
+    until.id='atlas-until';
+    until.add(new Option('Single year',''));
+    for (let y=first; y<=last; y++) until.add(new Option(String(y),String(y)));
+    const compare = node('select');
+    compare.id='atlas-compare';
+    compare.add(new Option('All tracks',''));
+    for (const row of rows) compare.add(new Option(row.id+' · '+row.title,row.id));
+    function field(title,control) {
+      const label=node('label',title);
+      label.append(control);
+      return label;
+    }
+    controls.append(field('Through year',until),field('Compare with story',compare));
+    const toolsBar=node('div',null,'atlas-toolbar');
+    const notes=node('div',null,'atlas-notes');
+    const status=node('span');
+    status.setAttribute('role','status');
+    const share=link('Share view','#');
+    const scale=node('span');
+    guide.before(controls,toolsBar);
+    guide.after(notes);
+    const collapsed=new Set();
+    let zoom=1;
+    const canvas=()=>view.value==='time'?index:view.value==='shared'?shared:network;
+    const range=()=>[Number(year.value)||first,Number(until.value||year.value)||last].sort((a,b)=>a-b);
+    const action=(label,fn)=>{
+      const button=node('button',label);
+      button.onclick=fn;
+      return button;
+    };
+    function rescale(next) {
+      zoom=Math.min(3,Math.max(1,next));
+      for (const area of [index,shared,network]) {
+        area.classList.toggle('atlas-window',area===canvas() && view.value!=='index');
+        area.dataset.zoom=area===canvas() && view.value!=='index'?zoom:'1';
+      }
+      scale.textContent=zoom+'×';
+    }
+    toolsBar.append(action('Zoom out',()=>rescale(zoom-1)),scale,action('Zoom in',()=>rescale(zoom+1)),
+      action('Pan left',()=>canvas().scrollBy(-220,0)),action('Pan right',()=>canvas().scrollBy(220,0)),
+      action('Reset zoom',()=>{rescale(1);canvas().scrollLeft=0;}),share,status);
+    function locationForView() {
+      const params=new URLSearchParams({view:view.value,tier:tier.value,from:year.value,to:until.value,story:compare.value,zoom});
+      const id=search.value.trim().toUpperCase().replace(/^EFTA[- ]/,'EFTA');
+      if (records.has(id)||graph?.document_nodes.some(d=>d.id===id)) params.set('doc',id);
+      if (collapsed.size) params.set('fold',[...collapsed].join(','));
+      return '#atlas?'+params;
+    }
+    share.onclick=async event=>{
+      event.preventDefault();
+      const url=new URL(locationForView(),location.href);
+      history.replaceState(null,'',url);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        status.textContent='Link copied. Free text stays private.';
+      } catch { status.textContent='Copy the address bar link. Free text stays private.'; }
+    };
+    function restore() {
+      if (!location.hash.startsWith('#atlas?')) return false;
+      const params=new URLSearchParams(location.hash.slice(7));
+      for (const [key,control] of Object.entries({view,tier,from:year,to:until,story:compare})) {
+        const value=params.get(key);
+        if ([...control.options].some(o=>o.value===value)) control.value=value;
+      }
+      const doc=params.get('doc');
+      search.value=/^EFTA\d{8}$/.test(doc)?doc:'';
+      collapsed.clear();
+      for (const id of (params.get('fold')||'').split(',').slice(0,100)) {
+        if (/^EFTA\d{8}$/.test(id)) collapsed.add(id);
+      }
+      rescale(Number(params.get('zoom'))||1);
+      update();
+      tools.scrollIntoView({block:'start'});
+      return true;
+    }
+    function connect(group,origin,branches,id) {
+      const toggle=action('',()=>{
+        if (collapsed.has(id)) collapsed.delete(id); else collapsed.add(id);
+        sync();
+      });
+      function sync() {
+        branches.hidden=collapsed.has(id);
+        toggle.textContent=branches.hidden?'Expand':'Collapse';
+        toggle.setAttribute('aria-label',toggle.textContent+' '+id);
+        toggle.setAttribute('aria-expanded',String(!branches.hidden));
+        share.href=locationForView();
+      }
+      sync();
+      if (records.has(id)) {
+        group.classList.add('atlas-common');
+        origin.append(node('small','Shared · '+records.get(id).length+' stories'));
+      }
+      origin.append(toggle);
+      group.append(origin,branches);
+    }
+    function related(row,anchor) {
+      const sharedIds=row.ids.filter(id=>anchor.ids.includes(id));
+      const [lo,hi]=range();
+      const overlap=Math.max(lo,row.start,anchor.start)<=Math.min(hi,row.end,anchor.end);
+      return {sharedIds,overlap};
+    }
+    function discover() {
+      const anchor=stories.get(compare.value);
+      notes.replaceChildren();
+      if (!anchor) return;
+      const matches=rows.filter(row=>row!==anchor&&!row.item.hidden);
+      const summary=node('details');
+      summary.open=true;
+      summary.append(node('summary','Story '+anchor.id+' · '+matches.length+' related tracks'));
+      for (const row of matches) {
+        const {sharedIds,overlap}=related(row,anchor);
+        const line=node('p');
+        line.append(link(row.id+' · '+row.title+' · '+row.item.dataset.tier,'#story-'+row.id.toLowerCase()));
+        for (const id of sharedIds) line.append(action('Shared citation '+id,()=>traceShared(id)));
+        if (overlap) line.append(node('small','Year overlap only · unreviewed as a connection'));
+        summary.append(line);
+      }
+      notes.append(summary);
+    }
+    function traceShared(id) {
+      search.value=id;
+      tier.value='all';
+      view.value='shared';
+      compare.value=until.value=year.value='';
+      collapsed.delete(id);
+      update();
+      search.focus();
+    }
+    function tracks() {
+      const [lo,hi]=range();
+      for (const row of rows) {
+        const svg=row.item.querySelector('.atlas-span svg');
+        svg.setAttribute('viewBox',(lo-first)+' 0 '+(hi-lo+1)+' 1');
+      }
+    }
     let dated = false;
     function drawDates() {
       for (const row of rows) {
@@ -78,6 +215,17 @@
         svg.append(bar);
         label.append(svg);
         row.item.querySelector('a').append(label);
+        const events=node('div',null,'atlas-events');
+        if (row.id==='4') {
+          events.append(link('11 Aug 2019 · Conflicting accounts of cell assignment · Story 4','#story-4'),
+            node('small','Open question · Had the officers been briefed? See the published discussion of the email and call notes.'));
+        }
+        if (row.id==='24' && row.ids.includes('EFTA00039416')) {
+          events.append(action('10 Mar 2020 · Discovery letter · EFTA00039416',()=>traceShared('EFTA00039416')),
+            link('Supporting record and limits on video interpretation','/investigations/ch0080-video-file-windows'));
+        }
+        for (const id of row.ids) events.append(action(id,()=>traceShared(id)));
+        if (events.childElementCount) row.item.append(events);
       }
       dated = true;
     }
@@ -123,7 +271,7 @@
       const button = node('button','Trace '+id);
       button.onclick = () => {
         tier.value='all';
-        year.value='';
+        year.value=until.value=compare.value='';
         search.value=id;
         view.value='graph';
         update();
@@ -143,13 +291,7 @@
         const card = node('div', null, 'atlas-cluster');
         const origin = node('div', null, 'atlas-record');
         const trace = node('button','Trace '+id);
-        trace.onclick = () => {
-          search.value=id;
-          tier.value='all';
-          year.value='';
-          update();
-          search.focus();
-        };
+        trace.onclick = () => traceShared(id);
         origin.append(trace, node('small',visible.length+' of '+all.length+' stories shown'));
         if (archive.has(id)) origin.append(node('small','DS9 archive copy · ID verified. No direct DOJ byte comparison.'));
         const branches = node('ul');
@@ -158,7 +300,7 @@
           li.append(link(row.id+' · '+row.title+' ('+row.item.dataset.tier+')','#story-'+row.id.toLowerCase()));
           branches.append(li);
         }
-        card.append(origin,branches);
+        connect(card,origin,branches,id);
         groups.push(card);
       }
       shared.replaceChildren(node('p',groups.length+' of '+records.size+' shared records'),...groups);
@@ -184,7 +326,7 @@
           branch.append(link(id+' · '+title+' ('+item.dataset.tier+')','#story-'+id.toLowerCase()));
           branches.append(branch);
         }
-        group.append(origin,branches);
+        connect(group,origin,branches,doc.id);
         groups.push(group);
       }
       network.replaceChildren(node('p', count ? count+' matching citations across '+groups.length+' records' :
@@ -194,6 +336,12 @@
       const time = view.value==='time';
       const connections = view.value==='graph';
       if (time && !dated) drawDates();
+      if (time) tracks();
+      rescale(zoom);
+      toolsBar.hidden=view.value==='index';
+      status.textContent='';
+      share.href=locationForView();
+      discover();
       if (index.classList.contains('atlas-time')!==time) {
         index.classList.toggle('atlas-time',time);
         index.append(...(time?chronological:rows).map(r=>r.item));
@@ -208,9 +356,11 @@
         connections ? 'Partial review · Lines show citations only. A shared record implies no wrongdoing. Trace a document to clear other filters and find all its stories.' : intro;
       if (connections) drawGraph();
     };
-    for (const control of [year,view]) control.addEventListener('change',update);
+    for (const control of [year,until,view,compare]) control.addEventListener('change',update);
     byId('reset').onclick = () => {
-      search.value=year.value='';
+      search.value=year.value=until.value=compare.value='';
+      collapsed.clear();
+      rescale(1);
       tier.value='all';
       update();
       search.focus();
@@ -219,20 +369,32 @@
     document.addEventListener('toggle', event => {
       if (event.target.open && event.target.classList.contains('story-entry') && !graph) loadGraph();
     }, true);
+    for (const row of rows) {
+      if (!row.ids.length) continue;
+      const nav=node('div','Shared records ','atlas-related');
+      for (const id of row.ids) nav.append(action(id,()=>traceShared(id)));
+      document.getElementById('story-'+row.id.toLowerCase()).querySelector('.entry-body').append(nav);
+    }
     tools.hidden=false;
-    return {refresh, matches(item) {
+    return {refresh, restore, matches(item) {
       const row = byItem.get(item);
       if (view.value==='shared') {
         const exact = /^EFTA[- ]*(\d{8})$/i.exec(search.value.trim());
         if (!row.ids.length || (exact && !row.ids.includes('EFTA'+exact[1]))) return false;
       }
-      return !year.value || (row.start<=+year.value && row.end>=+year.value);
+      const [lo,hi]=range();
+      if (row.start>hi || row.end<lo) return false;
+      const anchor=stories.get(compare.value);
+      if (!anchor || row===anchor) return true;
+      const relation=related(row,anchor);
+      return relation.overlap || relation.sharedIds.length>0;
     }};
   }
   const tools = document.getElementById('atlas-tools');
   if (tools && list.length) explorer = initExplorer(tools);
   update();
   const openTarget = () => {
+    if (explorer?.restore()) return;
     if (location.hash==='#shared-records' && document.getElementById('shared-records')) {
       document.getElementById('atlas-view').value='shared';
       update();
