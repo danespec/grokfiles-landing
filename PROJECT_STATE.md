@@ -38,3 +38,9 @@ Before release run the identifier gate and `python tests/test_atlas_explorer.py`
 Phase 2 shipped in PRs 396 and 397. Both live viewport checks passed. The follow-up adds two Story 4 records already in the Atlas, DOJ OIG Report 23-085 and the late-July observation records. The revised graph has 7 reviewed stories, 11 citations and 9 document nodes. The 85-story publication and its 4,083 references are unchanged.
 
 Screening all 85 stories found seven with eligible identifiers in the public dossier registry. Expansion requires reviewing additional dossiers and their editorial destinations first. Exclude privacy-minimized records. A shared document establishes citation overlap only.
+
+## Shared records · 2026-12-30
+
+The Atlas Shared records view links 64 document IDs to 48 stories through 134 existing citations. Open /atlas/#shared-records to browse. Two records also appear in the reviewed graph. The 62 additions match first-page identifiers on local PDFs and appear in both published story text and anchor lists. This verifies citation overlap only. It does not verify every claim within a document.
+
+The renderer checks content/atlas-shared-records.json against the current public edition, privacy exclusions and exact membership. Revalidate this list on edition changes. The separate graph API still requires reviewed dossiers and editorial destinations.

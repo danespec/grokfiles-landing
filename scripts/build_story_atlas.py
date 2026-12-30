@@ -47,11 +47,24 @@ for category in ['Confirmed chain','Probable']:
         assert title==story['title'],(sid,title,story['title'])
         blocks.append((sid,title,body.strip(),story))
 assert len(blocks)==85
+# Only existing public citations with a checked source ID may be cross-linked.
+shared=json.loads((root/'content/atlas-shared-records.json').read_text())
+blocked=set(data['privacy_minimized_document_ids'])
+assert shared['edition']==version
+shared_ids={}
+for record,approved in shared['records'].items():
+    assert re.fullmatch(r'EFTA\d{8}',record) and record not in blocked
+    members={sid for sid,_,body,story in blocks if
+             any(record in re.findall(r'\bEFTA\d{8}\b',a) for a in story['anchors']) and
+             record in body and record in story['entry_markdown']}
+    assert members==set(approved) and len(members)==len(approved)>=2,record
+    for sid in members:shared_ids.setdefault(sid,[]).append(record)
 cards=[];entries=[]
 for sid,title,body,story in blocks:
     tier=story['tier'];anchor='story-'+sid.lower()
     span=esc(story['span'],quote=True)
-    cards.append(f'<li data-tier="{tier}" data-search="{esc((sid+" "+title+" "+body).lower(),quote=True)}" data-span="{span}"><a href="#{anchor}"><span class="story-number">{esc(sid)}</span><span>{esc(title)}</span><span class="tier {tier}">{tier.title()}</span></a></li>')
+    shared_attr=' '.join(shared_ids.get(sid,[]))
+    cards.append(f'<li data-tier="{tier}" data-search="{esc((sid+" "+title+" "+body).lower(),quote=True)}" data-span="{span}" data-shared="{shared_attr}"><a href="#{anchor}"><span class="story-number">{esc(sid)}</span><span>{esc(title)}</span><span class="tier {tier}">{tier.title()}</span></a></li>')
     content=render(body)
     # Link exact Bates IDs to the existing archive reader; never fabricate DOJ set URLs.
     dossiers={e['id'] for e in json.loads((root/'content/identifier-dossiers.json').read_text())['entries']}
@@ -70,11 +83,11 @@ body=f'''<a class="skip" href="#main">Skip to content</a>
 <aside class="reading-note"><strong>A survey, not a census.</strong> These are mapped stories from surveyed material, not the total number of stories in the files. A confirmed chain confirms only the claim described in that entry. Association does not establish wrongdoing; allegations remain allegations; a proposed meeting does not establish attendance. <a href="#coverage">See exactly what was examined.</a></aside>
 <nav class="jump-links" aria-label="Atlas sections"><a href="#story-index">Story index</a><a href="#confirmed">Confirmed</a><a href="#probable">Probable</a><a href="#fragments">Fragments</a><a href="#coverage">Coverage</a><a href="#open-flags">Open flags</a></nav>
 <section id="story-index"><p class="eyebrow">FIND A THREAD</p><h2>Story index</h2><p>Search titles, dates, people, places, or document IDs. Explore the timeline and reviewed citation graph with JavaScript enabled. Every entry below remains available without JavaScript.</p><div class="filters" id="atlas-filters" hidden><label>Search stories<input id="atlas-search" type="search" placeholder="Try Bannon, NPA, a date, or an EFTA ID"></label><label>Confidence tier<select id="atlas-tier"><option value="all">All 85 stories</option><option value="confirmed">Confirmed chains (30)</option><option value="probable">Probable chains (55)</option></select></label></div><div id="atlas-tools" hidden data-edition="{hashlib.sha256(data_path.read_bytes()).hexdigest()}">
-<div class="atlas-controls"><label>View<select id="atlas-view"><option value="index">Story index</option><option value="time">Timeline</option><option value="graph">Citation graph</option></select></label>
+<div class="atlas-controls"><label>View<select id="atlas-view"><option value="index">Story index</option><option value="time">Timeline</option><option value="graph">Citation graph</option><option value="shared">Shared records</option></select></label>
 <label>Year covered<select id="atlas-year"><option value="">All years</option></select></label>
 <button id="atlas-reset" type="button">Reset filters</button></div>
-<p id="atlas-guide">Choose a year to find stories spanning it. Use the citation graph to open records and related reporting.</p>
-</div><p id="atlas-results" role="status" aria-live="polite">85 stories</p><section id="atlas-network" aria-label="Reviewed citations" hidden></section><ol class="story-index">{''.join(cards)}</ol><p id="atlas-empty" hidden>No matching stories. Try another name, date, or ID.</p></section>
+<p id="atlas-guide">Choose a year to find stories spanning it. Choose Shared records to see where stories cite the same document, or Citation graph for reviewed links to reporting.</p>
+</div><p id="atlas-results" role="status" aria-live="polite">85 stories</p><div id="shared-records" hidden></div><section id="atlas-network" aria-label="Reviewed citations" hidden></section><ol class="story-index">{''.join(cards)}</ol><p id="atlas-empty" hidden>No matching stories. Try another name, date, or ID.</p></section>
 <section id="confirmed"><p class="eyebrow">CONNECTED RECORDS</p><h2>Confirmed chains <span class="count">30</span></h2><p>Read each entry’s endpoint, qualifications, and verification status. Open an entry to follow its cited records.</p>{''.join(e for e,b in zip(entries,blocks) if b[3]['tier']=='confirmed')}</section>
 <section id="probable"><h2>Probable chains <span class="count">55</span></h2>{''.join(e for e,b in zip(entries,blocks) if b[3]['tier']=='probable')}</section>
 <section id="fragments"><p class="eyebrow">TRAILS STILL TO CONNECT</p><h2>Fragments <span class="count">150</span></h2>{render(section('Fragments'))}</section>
