@@ -54,7 +54,11 @@ jobs:
       - name: Verify consolidation policy, canonical homes and receipt twins
         run: node tests/test_publication_policy_20261028.mjs
       - name: Verify merged Story Atlas v3.86
-        run: node tests/test_story_atlas_v386.mjs
+        run: |
+          node tests/test_story_atlas_v386.mjs
+          python3 tests/test_research_priority.py
+          node tests/test_evidence_v4.mjs
+          node tests/test_discovery_v4.mjs
 
       - name: Verify minimized Atlas agent catalog and secure discovery
         run: |

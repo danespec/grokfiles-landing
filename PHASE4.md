@@ -46,3 +46,9 @@ Before each release, record the active production deployment. Restore that deplo
 ## 4G · Ask GAH
 
 4F merged in #409 at 3d25d9d, deployment a83c8c56-84e4-4d3b-9f76-5cc2a623949e. Use it for Ask rollback. After edge propagation, mobile and desktop opened two source notes, narrowed to one comparison, restored the bookmark, reloaded the fragment, exported a JSON citation file and removed the bookmark. Ask uses the same approved text and claim-level publication citations, returning limitations on each result. Local tests cover missing attachments, conflicting amounts, timeline and version questions, ambiguous prompts and withdrawn records. Coverage is bounded to the seven comparisons and existing retrieval corpus.
+
+## 4H · Private prioritization
+
+4G merged in #410 at f75bff8, deployment fa4cca09-cf91-4bec-9445-712413dc0d6f. Early probes returned the older abstention. Fresh production questions about missing records and credit advice returned cited comparisons. An unspecified statement produced abstention. Repeat with a POST to /api/ai/query, same-site Origin, JSON question and intent archive.
+
+The read-only prioritizer scores public story cues and cross-citations. It emits story IDs, flags and weights only. Run python3 scripts/research_priority.py ROOT STATE outside web output against the approved Atlas and shared manifest. Optional occupied-stories.json excludes assigned story IDs. Optional previous-publication.json enables change detection against the previous public Atlas. A newly cited document is not necessarily newly released. Batch recovery flags are independent of approval. Check gah-coord before acting. Roll back by unloading the separate research-priority LaunchAgent. The admission scanner remains independent.
