@@ -3,8 +3,8 @@
 /* Shared reader controls and year-scale timeline. */
 .atlas-controls{display:grid;grid-template-columns:2fr 1fr auto;gap:18px;align-items:end}
 #story-index select,#story-index input{font:inherit;font-size:16px}
-.atlas-controls button,#atlas-network button,.atlas-related button{background:var(--panel);color:var(--gold);padding:10px 14px;min-height:48px;border:1px solid var(--gold);border-radius:5px;font:600 14px system-ui;cursor:pointer}
-.atlas-controls button:hover,#atlas-network button:hover,.atlas-related button:hover{background:var(--gold);color:var(--bg)}
+.atlas-controls button,#atlas-network button,#shared-records button,.atlas-related button{background:var(--panel);color:var(--gold);padding:10px 14px;min-height:48px;border:1px solid var(--gold);border-radius:5px;font:600 14px system-ui;cursor:pointer}
+.atlas-controls button:hover,#atlas-network button:hover,#shared-records button:hover,.atlas-related button:hover{background:var(--gold);color:var(--bg)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 #atlas-guide,#atlas-network>p{color:var(--muted);font-size:14px}
 .atlas-span{display:none}
@@ -45,3 +45,8 @@ code,.entry-body,.story-index a{overflow-wrap:anywhere}
 main li{overflow-wrap:anywhere}
 #atlas-network{padding-top:0}
 @media(max-width:680px){.atlas-cluster li:not(:only-child):before{width:16px}}
+
+#shared-records[hidden]{display:none}
+#shared-records small{display:block;color:var(--muted);padding-top:8px}
+#shared-records button{cursor:pointer;width:100%;overflow-wrap:anywhere}
+#shared-records .atlas-cluster li a{overflow-wrap:anywhere}

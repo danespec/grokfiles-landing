@@ -48,6 +48,15 @@
       const sort = span.match(/^\d{4}(?:-\d\d){0,2}/)?.[0] || String(start);
       return {item, id, title:title.textContent, span, start, end, sort};
     });
+    const shared = document.getElementById('shared-records');
+    const records = new Map();
+    for (const row of rows) {
+      row.ids = (row.item.dataset.shared || '').split(' ').filter(Boolean);
+      for (const id of row.ids) {
+        if (!records.has(id)) records.set(id, []);
+        records.get(id).push(row);
+      }
+    }
     const stories = new Map(rows.map(row => [row.id,row]));
     const byItem = new Map(rows.map(row => [row.item,row]));
     const first = Math.min(...rows.map(r=>r.start));
@@ -122,6 +131,36 @@
       };
       return button;
     }
+    function drawShared() {
+      const groups = [];
+      const exact = /^EFTA[- ]*(\d{8})$/i.exec(search.value.trim());
+      const sorted = [...records].sort(([a,x],[b,y])=>y.length-x.length || a.localeCompare(b));
+      for (const [id,all] of sorted) {
+        if (exact && id !== 'EFTA'+exact[1]) continue;
+        const visible = all.filter(row=>!row.item.hidden);
+        if (!visible.length) continue;
+        const card = node('div', null, 'atlas-cluster');
+        const origin = node('div', null, 'atlas-record');
+        const trace = node('button','Trace '+id);
+        trace.onclick = () => {
+          search.value=id;
+          tier.value='all';
+          year.value='';
+          update();
+          search.focus();
+        };
+        origin.append(trace, node('small',visible.length+' of '+all.length+' stories shown'));
+        const branches = node('ul');
+        for (const row of visible) {
+          const li = node('li');
+          li.append(link(row.id+' · '+row.title+' ('+row.item.dataset.tier+')','#story-'+row.id.toLowerCase()));
+          branches.append(li);
+        }
+        card.append(origin,branches);
+        groups.push(card);
+      }
+      shared.replaceChildren(node('p',groups.length+' of '+records.size+' shared records'),...groups);
+    }
     function drawGraph() {
       if (!graph) return loadGraph();
       const groups = [];
@@ -157,8 +196,13 @@
         index.classList.toggle('atlas-time',time);
         index.append(...(time?chronological:rows).map(r=>r.item));
       }
+      const overlap = view.value==='shared';
+      if (shared) {
+        shared.hidden=!overlap;
+        if (overlap) drawShared();
+      }
       network.hidden=!connections;
-      guide.textContent = time ? 'Story spans · '+first+'–'+last+'. Bars show years covered, including endpoints. Dates retain their published precision.' :
+      guide.textContent = overlap ? 'These stories cite the same document. A shared citation alone does not establish a relationship between people or confirm a claim. Select Trace to show all stories for one record.' : time ? 'Story spans · '+first+'–'+last+'. Bars show years covered, including endpoints. Dates retain their published precision.' :
         connections ? 'Partial review · Lines show citations only. A shared record implies no wrongdoing. Trace a document to clear other filters and find all its stories.' : intro;
       if (connections) drawGraph();
     };
@@ -176,6 +220,10 @@
     tools.hidden=false;
     return {refresh, matches(item) {
       const row = byItem.get(item);
+      if (view.value==='shared') {
+        const exact = /^EFTA[- ]*(\d{8})$/i.exec(search.value.trim());
+        if (!row.ids.length || (exact && !row.ids.includes('EFTA'+exact[1]))) return false;
+      }
       return !year.value || (row.start<=+year.value && row.end>=+year.value);
     }};
   }
@@ -183,6 +231,12 @@
   if (tools && list.length) explorer = initExplorer(tools);
   update();
   const openTarget = () => {
+    if (location.hash==='#shared-records' && document.getElementById('shared-records')) {
+      document.getElementById('atlas-view').value='shared';
+      update();
+      tools.scrollIntoView({block:'start'});
+      return;
+    }
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
     const target = document.getElementById(id);

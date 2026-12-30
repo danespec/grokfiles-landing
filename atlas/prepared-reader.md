@@ -36,11 +36,11 @@ FIND A THREAD
 Search titles, dates, people, places, or document IDs. Explore the timeline and reviewed citation graph with JavaScript enabled. Every entry below remains available without JavaScript.
 Search stories Confidence tier All 85 stories Confirmed chains (30) Probable chains (55)
 
-View Story index Timeline Citation graph
+View Story index Timeline Citation graph Shared records
 Year covered All years
 Reset filters
 
-Choose a year to find stories spanning it. Use the citation graph to open records and related reporting.
+Choose a year to find stories spanning it. Choose Shared records to see where stories cite the same document, or Citation graph for reviewed links to reporting.
 
 85 stories
 
