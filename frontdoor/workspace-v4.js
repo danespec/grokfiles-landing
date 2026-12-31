@@ -35,7 +35,7 @@
      const id=select.value;
      if(!ids.includes(id))return;
      const url='/archive/'+id;
-     const a=add(output,'a','Open '+id+' ↗',url);
+     const a=add(output,'a','Open '+id+' (new tab)',url);
      a.target='_blank';
      a.rel='noopener';
      const status=add(output,'p','Loading source note…');
