@@ -39,3 +39,10 @@ const fixture=await readFile(path.join(root,'frontdoor/responsive-check-063.html
 assert.match(fixture,/name="robots" content="noindex,nofollow"/);
 assert.match(fixture,/iframe title="Responsive site preview" src="about:blank"/);
 console.log('PASS shared stylesheet delivery and idempotent integration across homepage, trust page and investigation; ads remain disabled; maintenance fixture is noindex');
+
+// Only reader templates with a measured masthead shift should hold first paint.
+const {readerAssets}=await import('data:text/javascript;base64,'+Buffer.from(workerTestSource(source)+'\nexport {readerAssets};').toString('base64'));
+for(const [pathname,stable] of [['/archive/EFTA00013764',true],['/investigations/hold-the-letter',true],['/archive/',false],['/investigations/',false],['/about',false],['/',false]]){
+  const html=readerAssets(new Request('https://grokarchivehub.com'+pathname),{});
+  assert.equal(/<script defer src="\/frontdoor\/reading-v4\.js[^"]*" blocking="render" fetchpriority="high">/.test(html),stable,pathname);
+}
