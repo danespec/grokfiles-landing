@@ -7535,7 +7535,7 @@ function readerAssets(request,env) {
     }).map(d=>d.id);
     room='<link rel="stylesheet" href="/frontdoor/workspace-v4.css"><script defer src="/frontdoor/workspace-v4.js" data-sources="'+escapeHtml(JSON.stringify(sources))+'"></script>';
   }
-  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4j1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
+  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=45b"><script defer src="/frontdoor/reading-v4.js?v=45b"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
@@ -10920,7 +10920,7 @@ function bookOfBlackUnpublishedEntryResponse(id, request = null) {
   applyRoutePolicyHeaders(headers, `/book-of-black/entry/${id || ""}`);
   applyHtmlSecurityHeaders(headers, {}, request || "");
   headers.set("X-Robots-Tag", "noindex,follow");
-  const html = ensureV3DocumentShell(body);
+  const html = ensureV3DocumentShell(body.replace("</head>",(request?readerAssets(request,{}):"")+"</head>"));
   return new Response(html, { status: 404, headers });
 }
 
@@ -19042,6 +19042,7 @@ function archiveUnavailableResponse(request, archiveId) {
   <link rel="stylesheet" href="/frontdoor/site.css">
   <title>${escapeHtml(archiveId)} unavailable | Grok Archive Hub</title>
   <meta name="description" content="Unavailable archive-document state for ${escapeHtml(archiveId)}.">
+${readerAssets(request,{})}
 </head>
 <body>
   <main class="page-shell">
