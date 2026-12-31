@@ -1,5 +1,5 @@
 import {register,rotate,history,dashboard,notifyFirstPayment} from './bulk-account.mjs';
-import {discovery,spec} from './bulk-discovery.mjs';
+import {discovery,spec,buyerAccess} from './bulk-discovery.mjs';
 import {page as commercePage} from './bulk-page.mjs';
 // GAH prepaid retrieval: explicit buyer approval, separate sandbox and live ledgers.
 const ROOT='/api/bulk/v1';
@@ -116,6 +116,15 @@ export async function bulkCredits(request,env,admin,readPublic){
   if(path===ROOT+'/webhook'&&(cfg.live?liveLedger:active))return await paymentWebhook(request,cfg);
   if(!active)return reply({error:'bulk_service_disabled',live_charges:false},503);
   if(method==='GET'){
+   if(path===ROOT+'/compatibility'){
+    const paths=u.searchParams.getAll('path');
+    if(paths.length!==1||!paths[0]||paths[0].length>240)return reply({error:'one_path_required'},400);
+    const supported=crawlEligible(paths[0]);
+    return reply({supported_path:supported,availability_checked:false,credits_charged:0,
+     access:buyerAccess(u.origin),request:supported?{method:'POST',endpoint:u.origin+ROOT+'/crawl',
+      authorization:'Bearer <api_key>',body:{path:paths[0],accept_credits:1,request_id:crypto.randomUUID()},
+      retry:'Reuse the same request ID and path on network retries.'}:null});
+   }
    if(path===ROOT+'/discovery')return reply(discovery(u.origin));
    if(path===ROOT+'/openapi.json')return reply(spec(u.origin));
    if(path===ROOT+'/operator/metrics'){if(!admin(request,env))return reply({error:'operator_required'},401);if(cfg.live)await notifyFirstPayment(db,env).catch(()=>{});return reply(await dashboard(db));}
@@ -205,7 +214,7 @@ export async function bulkCredits(request,env,admin,readPublic){
    // Page zero is outside /retrieve's 1..10000 range. Keep only a receipt so withdrawals take effect on retries.
    const lookup=()=>first(db,'SELECT page,response_json,created_at FROM bulk_usage WHERE client_id=? AND request_id=?',client.id,id);
    const existing=await lookup();
-   if(!existing&&client.balance<1)return reply({error:'credits_required',catalog:ROOT+'/catalog'},402);
+   if(!existing&&client.balance<1)return reply({error:'credits_required',catalog:ROOT+'/catalog',access:buyerAccess(u.origin)},402);
    const url='https://grokarchivehub.com'+route;
    const response=await readPublic(new Request(url,{headers:{Accept:'text/html'},redirect:'manual'}));
    if(response.status!==200||!/^text\/html\b/i.test(response.headers.get('Content-Type')||'')||
@@ -229,7 +238,7 @@ export async function bulkCredits(request,env,admin,readPublic){
    if(!uuid.test(id||'')||!Number.isSafeInteger(page)||page<1||page>10000)return reply({error:'invalid_page_or_request_id'},400);
    let prior=await first(db,'SELECT page,response_json FROM bulk_usage WHERE client_id=? AND request_id=?',client.id,id);
    if(prior)return prior.page===page?reply(JSON.parse(prior.response_json)):reply({error:'request_id_conflict'},409);
-   if(client.balance<1)return reply({error:'credits_required',catalog:ROOT+'/catalog'},402);
+   if(client.balance<1)return reply({error:'credits_required',catalog:ROOT+'/catalog',access:buyerAccess(u.origin)},402);
    const data=await publicPage(page);if(!data)return reply({error:'page_not_found'},404);
    try{await run(db,'INSERT OR IGNORE INTO bulk_usage(client_id,request_id,page,units,response_json,created_at) VALUES(?,?,?,?,?,?)',client.id,id,page,data.units,JSON.stringify(data),now());}
    catch(e){if(String(e).includes('insufficient_credits'))return reply({error:'credits_required'},402);throw e;}
