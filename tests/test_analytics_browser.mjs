@@ -19,9 +19,10 @@ async function fixture(options={}) {
    return route.fulfill({contentType:name.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8',body:await readFile(new URL('frontdoor/'+name,root),'utf8')});
   }
   const boot={schema:'gah.consent.v2',googleTagEnabled:options.enabled!==false,ga4MeasurementId:'G-XHE84C8D1V',unifiedConsent:true,advancedAnalytics:!!options.advanced,googleCmpAnalyticsEnabled:!!options.cmpPresent};
-  return route.fulfill({contentType:'text/html; charset=utf-8',body:`<!doctype html><html><head><title>Public evidence fixture</title><script>window.GAH_CONSENT_BOOT=${JSON.stringify(boot)};window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});${options.gatewayInjected?"window.google_tags_first_party=['G-XHE84C8D1V','G-OTHER'];gtag('js',new Date());gtag('set','developer_id.dY2E1Nz',true);":''}</script><link rel="stylesheet" href="/frontdoor/consent.css"><script src="/frontdoor/analytics.js"></script><script defer src="/frontdoor/consent.js"></script></head><body><h1>Public evidence fixture</h1><a href="https://www.justice.gov/source.pdf">Original PDF</a><a href="https://wiki.grokarchivehub.com/receipts/EFTA00035613">Receipt</a></body></html>`});
+  return route.fulfill({contentType:'text/html; charset=utf-8',body:`<!doctype html><html><head><title>Public evidence fixture</title><script>window.GAH_CONSENT_BOOT=${JSON.stringify(boot)};window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});${options.gatewayInjected?"window.google_tags_first_party=['G-XHE84C8D1V','G-OTHER'];gtag('js',new Date());gtag('set','developer_id.dY2E1Nz',true);":''}</script><link rel="stylesheet" href="/frontdoor/consent.css"><script defer src="/frontdoor/analytics.js"></script><script defer src="/frontdoor/consent.js"></script></head><body><h1>Public evidence fixture</h1><a href="https://www.justice.gov/source.pdf">Original PDF</a><a href="https://wiki.grokarchivehub.com/receipts/EFTA00035613">Receipt</a></body></html>`});
  });
  const page=await context.newPage();
+ if(options.holdIdle) await page.addInitScript(()=>{window.requestIdleCallback=cb=>{window.flushTag=cb;};});
  const start=options.url||'https://grokarchivehub.com/archive/EFTA00035613?token=SECRET&email=person%40example.com&utm_source=facebook';
  if(options.cmpPresent) {
   await context.addCookies([{name:'gah_consent_shared_v1',value:encodeURIComponent(JSON.stringify({version:1,choice:'accept',consent:{analytics_storage:'granted'},updated_at:new Date().toISOString()})),domain:'.grokarchivehub.com',path:'/',secure:true,sameSite:'Lax'}]);
@@ -140,6 +141,20 @@ try {
  f=await fixture();await f.page.evaluate(()=>{googlefc.ConsentModePurposeStatusEnum={CONSENT_MODE_PURPOSE_STATUS_GRANTED:1,CONSENT_MODE_PURPOSE_STATUS_DENIED:2};googlefc.getGoogleConsentModeValues=()=>({analyticsStoragePurposeConsentStatus:0});googlefc.callbackQueue[0].CONSENT_MODE_DATA_READY();});check('unknown CMP signal never grants consent',()=>assert.equal(f.tags(),0));
  await f.page.evaluate(()=>{googlefc.getGoogleConsentModeValues=()=>({analyticsStoragePurposeConsentStatus:1});googlefc.callbackQueue[0].CONSENT_MODE_DATA_READY();});await f.page.waitForFunction(()=>document.documentElement.dataset.gahAnalytics==='pageview-queued');check('explicit Google CMP grant releases one view',()=>{});assert.equal((await f.events('page_view')).length,1);
  await f.context.close();
+
+ for (const action of ['reject','navigate','grant']) {
+  f=await fixture({advanced:true,holdIdle:true,url:'https://grokarchivehub.com/'});
+  assert.equal(f.tags(),0);
+  await f.page.evaluate(action=>{
+   if(action==='navigate') history.pushState({},'','/account');
+   else document.querySelector('[data-gah-consent-action="'+(action==='grant'?'accept':'reject')+'"]').click();
+   window.flushTag();
+  },action);
+  if(action==='grant') await f.page.waitForFunction(()=>window.__tag_fixture_loaded);
+  else assert.equal(await f.page.locator('[data-gah-google-tag]').count(),0);
+  check('prechoice race '+action,()=>assert.equal(f.tags(),action==='grant'?1:0));
+  await f.context.close();
+ }
 
  f=await fixture({advanced:true,url:'https://grokarchivehub.com/archive/EFTA00013764'});await f.page.waitForFunction(()=>document.documentElement.dataset.gahAnalytics==='cookieless-pageview-queued');
  const cfg=(await f.commands()).filter(a=>a[0]==='set'&&a[1]?.send_page_view)[0][1];

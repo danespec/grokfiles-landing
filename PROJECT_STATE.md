@@ -65,3 +65,15 @@ The apex uses reading-v4.js and reading-v4.css for the shared masthead, reader t
 Reproduce the offline inventory from a full checkout with `node scripts/audit_public_routes.mjs > /tmp/gah-public.json`, then `node scripts/audit_visual_routes.mjs /tmp/gah-public.json > /tmp/gah-reader.json`. The initial census covers 560 candidate paths, including 500 rendered main pages in 53 top-level route groups, 44 preserved source snapshots, two redirects, two local 404 responses and 12 upstream dependencies. All 69 document dossiers and 121 index ranges included reader assets. Run `python3 tests/test_efta_directory.py` to check the 12,100 public record links. The index test does not assert a visual change to the separate wiki. PDF controls were checked with the tracked template because automated requests receive 402.
 
 Restore the complete 3070476 Pages deployment 6a06bb05-aa0d-492c-896a-5679ed241140 for rollback if it still represents the last good publication. Preserve any subsequent research corrections.
+
+## Job 3 performance handoff · 2026-12-31
+
+Baseline on a1d9c862, Lighthouse 12.8.2 mobile defaults, fresh Chromium profile per run. Three rounds in the order below. Medians are lab results.
+
+| Public path | Performance | LCP ms | TBT ms | CLS |
+| --- | ---: | ---: | ---: | ---: |
+| / | 87 | 3117 | 268 | 0 |
+| /archive/EFTA00013764 | 93 | 1744 | 289 | 0 |
+| /investigations/hold-the-letter | 98 | 1867 | 91 | 0 |
+
+The four WebP derivatives are content-addressed. Keep preload and picture candidates identical, update the exact immutable paths in _headers on re-encode, and retain the JPEG fallback. Run tests/test_home_064.mjs to check hashes. Only the optional prechoice tag waits for load and idle with a 1.2 s upper bound on scheduling. Very short visits can end before that ping. Explicit grants bypass the wait. Run tests/test_analytics_browser.mjs to check grant, reject and navigation races. Keep the publisher CMP pause, direct measurement and existing CSP. Baseline console errors concern injected Zaraz and /zrth/ scripts. Roll back the complete Pages release to d8c8504e-4343-4a78-8d4e-ba973101071d if still the immediate predecessor.

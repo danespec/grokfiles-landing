@@ -160,9 +160,6 @@
     wrap.appendChild(actions);
     document.body.appendChild(wrap);
     removeDuplicateUi();
-    window.requestAnimationFrame(updateConsentReserve);
-    window.setTimeout(updateConsentReserve, 50);
-    window.setTimeout(updateConsentReserve, 250);
     observeConsentBanner(wrap);
   }
 
@@ -181,6 +178,7 @@
   function setConsentReserve(px) {
     var root = document.documentElement;
     var value = Math.max(0, Math.ceil(Number(px) || 0));
+    if (root.style.getPropertyValue("--gah-consent-reserve") === value + "px") return;
     if (value > 0) {
       root.style.setProperty("--gah-consent-reserve", value + "px");
       root.setAttribute("data-gah-consent-banner", "1");
@@ -203,16 +201,30 @@
     setConsentReserve(height > 0 ? height : 0);
   }
 
+  // Measure the border box after layout. Older browsers share one read per frame.
+  var reserveFrame = 0;
+  function scheduleReserve() {
+    if (reserveFrame) return;
+    reserveFrame = window.requestAnimationFrame(function () {
+      reserveFrame = 0;
+      updateConsentReserve();
+    });
+  }
+
   function observeConsentBanner(banner) {
-    if (typeof ResizeObserver !== "function") return;
+    if (typeof ResizeObserver !== "function") return scheduleReserve();
     if (!observeConsentBanner.ro) {
-      observeConsentBanner.ro = new ResizeObserver(function () {
-        updateConsentReserve();
+      observeConsentBanner.ro = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.target.isConnected) return;
+          var box = entry.borderBoxSize && entry.borderBoxSize[0];
+          if (box) setConsentReserve(box.blockSize);
+          else scheduleReserve();
+        });
       });
     }
-    if (banner) {
-      try { observeConsentBanner.ro.observe(banner); } catch (_) {}
-    }
+    try { observeConsentBanner.ro.observe(banner, {box:"border-box"}); }
+    catch (_) { scheduleReserve(); }
   }
 
   function closeConsentUi() {
@@ -372,10 +384,9 @@
   if (!readStoredConsent()) showBanner();
   showReopenControl();
   installCtaTracking();
-  window.addEventListener("resize", updateConsentReserve);
-  window.addEventListener("orientationchange", updateConsentReserve);
-  window.addEventListener("load", updateConsentReserve);
-  window.requestAnimationFrame(updateConsentReserve);
+  window.addEventListener("resize", scheduleReserve);
+  window.addEventListener("orientationchange", scheduleReserve);
+  window.addEventListener("load", scheduleReserve, {once:true});
   if (document.body) document.body.setAttribute("data-gah-consent-ready", "1");
   else document.addEventListener("DOMContentLoaded", function () {
     document.body.setAttribute("data-gah-consent-ready", "1");
