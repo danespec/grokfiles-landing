@@ -83,3 +83,5 @@ Follow-up to #416 (Pages 3344b1ae-f0b4-4080-a22a-c68e19b930d5). Three live mobil
 ## 2026-12-31 · Prepaid crawler onboarding
 
 GET /api/bulk/v1/compatibility?path=/ returns an unauthenticated, zero-debit path format check and a POST /crawl request template. It never fetches the resource or promises availability. The purchase screen offers a one-credit, confirm-before-use HTML client. A funded bearer key is required, and network retries retain the request ID. A normal GET never becomes a paid request. Wiki discovery remains separate. No Cloudflare Pay Per Crawl, third-party participation or automatic payment is asserted. No schema changes. Roll back by redeploying the preceding matching Pages build.
+
+Production browser verification revealed that bundling injected a Worker-only function naming helper into serialized checkout scripts. Keep both checkout and dashboard scripts as literal browser source. Run tests/test_bulk_live.mjs and exercise the served free path check before marking a release complete.

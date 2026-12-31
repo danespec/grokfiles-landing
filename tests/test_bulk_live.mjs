@@ -154,3 +154,20 @@ assert.equal((await call('/operator/metrics',{key:'test-operator'}))[1].periods[
  assert.equal(balance(),1);
  console.log('Paid page gate, isolated ledger, replay and anonymous homepage passed');
 }
+
+// Run the browser bootstrap without any Worker globals or bundler helpers.
+{
+ const {runInNewContext}=await import('node:vm');
+ const {page}=await import('../workers/lib/bulk-page.mjs');
+ for(const kind of ['purchase','dashboard']){
+  const text=await page('https://grokarchivehub.com',kind).text();
+  const script=text.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/)[1];
+  const load={};let click;
+  assert.doesNotMatch(script,/__name\(/);
+  runInNewContext(script,{BroadcastChannel:class {},document:{
+   getElementById:()=>load,addEventListener:(name,cb)=>{if(name==='click')click=cb;}
+  }},{timeout:1000});
+  assert.equal(typeof (kind==='purchase'?click:load.onclick),'function');
+ }
+ console.log('Isolated purchase and dashboard browser bootstrap passed');
+}
