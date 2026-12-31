@@ -23,6 +23,7 @@ jobs:
         run: |
           node tests/test_bulk_credits.mjs
           node tests/test_bulk_live.mjs
+          node tests/test_search_access_job1.mjs
       - name: Verify consent-gated GA4 loader and wiki parity
         run: python3 tests/test_analytics_deployment_parity.py
       - name: Verify internal links and promoted slug targets
