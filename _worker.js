@@ -6594,10 +6594,6 @@ async function handlePublicSearch(request, env) {
     });
   }
 
-  const sourceReview016=queryClassification.kind==='efta'?await liveReviewedLocator016(queryClassification.canonical,env):null;
-  const baseExactKey016=exactCacheKey(payload,queryClassification,exactCacheVersion);
-  const exactKey=baseExactKey016&&sourceReview016?baseExactKey016+':review:'+sourceReview016.source_sha256:baseExactKey016;
-  const cachedExact=readExactCache(env,exactKey);if(cachedExact)return cachedExact;
   const normalizedQueryForFetch = query.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   // SEC-REMEDIATION (ren/security-remediation): clamp the client-supplied
   // page size before proxying. The upstream engine must never receive an
@@ -6615,6 +6611,18 @@ async function handlePublicSearch(request, env) {
     body: JSON.stringify(upstreamPayload)
   });
   const upstream = await proxyProofLayer(upstreamRequest, env);
+  // Access decisions belong to the proof layer. Never enrich a denial with
+  // dossier metadata, cached hits, visual joins or a second alias lookup.
+  if ([401,402,403,429].includes(upstream.status)) {
+    const code=upstream.status;
+    const root="https://grokarchivehub.com/api/bulk/v1/";
+    const error={401:"authentication_required",402:"prepaid_access_required",403:"automated_access_restricted",429:"rate_limited"}[code];
+    const body=code===402?{ok:false,error,checkout:root+"purchase",catalog:root+"catalog",discovery:root+"discovery",
+      terms:"Human reading is free. Prepaid credits cover eligible public pages and metadata only."}:{ok:false,error};
+    const headers=new Headers({"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"});
+    for(const name of ["Retry-After","WWW-Authenticate"])if(upstream.headers.has(name))headers.set(name,upstream.headers.get(name));
+    return new Response(JSON.stringify(body),{status:code,headers});
+  }
   const headers = new Headers(upstream.headers);
   headers.delete("Content-Length");
   headers.delete("Content-Encoding");
@@ -6640,6 +6648,17 @@ async function handlePublicSearch(request, env) {
       status: 502,
       headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
     });
+  }
+
+  // Reuse only enrichment of identical, currently allowed, sanitized input.
+  const baseExactKey016=upstream.status===200&&data?.ok===true&&!data.degraded
+    ? exactCacheKey(payload,queryClassification,exactCacheVersion):null;
+  let exactKey=null;
+  const sourceReview016=queryClassification.kind==='efta'?await liveReviewedLocator016(queryClassification.canonical,env):null;
+  if(baseExactKey016){
+    exactKey=baseExactKey016+':'+await sha256Hex(JSON.stringify([query,sourceReview016?.source_sha256,data]));
+    const cached=readExactCache(env,exactKey);
+    if(cached)return cached;
   }
 
   // Canonical form from the identifier module: "efta-123", "EFTA 123"
