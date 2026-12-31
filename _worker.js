@@ -6618,7 +6618,7 @@ async function handlePublicSearch(request, env) {
     const root="https://grokarchivehub.com/api/bulk/v1/";
     const error={401:"authentication_required",402:"prepaid_access_required",403:"automated_access_restricted",429:"rate_limited"}[code];
     const body=code===402?{ok:false,error,checkout:root+"purchase",catalog:root+"catalog",discovery:root+"discovery",
-      terms:"Human reading is free. Prepaid credits cover eligible public pages and metadata only."}:{ok:false,error};
+      access:bulkDiscovery("https://grokarchivehub.com").access,search_included:false,terms:"Public reading is free. Prepaid access covers eligible pages and metadata exports only. It does not unlock search."}:{ok:false,error};
     const headers=new Headers({"Content-Type":"application/json; charset=utf-8","Cache-Control":"private, no-store"});
     for(const name of ["Retry-After","WWW-Authenticate"])if(upstream.headers.has(name))headers.set(name,upstream.headers.get(name));
     return new Response(JSON.stringify(body),{status:code,headers});
@@ -19642,7 +19642,7 @@ export default {
         !/^\/(?:robots\.txt$|sitemap[^/]*\.xml$|\.well-known\/(?:gah-bulk-commerce\.json|security\.txt|web-bot-auth)$|api\/bulk\/v1\/|contact$)/.test(target.pathname)) {
       const root = "https://grokarchivehub.com/api/bulk/v1/";
       const eligible = crawlEligible(target.pathname);
-      const info = {error:eligible?"prepaid_access_required":"automated_access_restricted",checkout:root+"purchase",discovery:root+"discovery",crawl:root+"crawl",usd_per_eligible_page:"0.001",terms:"Buyer-approved prepaid access for selected public HTML pages only. No training rights."};
+      const info = {...(eligible?{access:bulkDiscovery("https://grokarchivehub.com").access}:{}),error:eligible?"prepaid_access_required":"automated_access_restricted",checkout:root+"purchase",discovery:root+"discovery",crawl:root+"crawl",usd_per_eligible_page:"0.001",terms:"Buyer-approved prepaid access for selected public HTML pages only. No training rights."};
       return new Response(request.method==="HEAD"?null:JSON.stringify(info),{status:eligible?402:403,headers:{
         "Content-Type":"application/json", "Cache-Control":"private, no-store", "Vary":"User-Agent",
         "Link":'<'+root+'purchase>; rel="payment", <'+root+'openapi.json>; rel="service-desc"'

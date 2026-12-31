@@ -107,7 +107,22 @@ assert.equal((await call('/operator/metrics',{key:'test-operator'}))[1].periods[
 {
  const isolated=database(true), config={...env,GAH_BULK_LIVE_DB:isolated.db};
  const [,buyer]=await call('/operator/client',{method:'POST',key:'test-operator',config});
- const input={path:'/',accept_credits:1,request_id:crypto.randomUUID()};
+ const check=path=>call('/compatibility?path='+encodeURIComponent(path),{config});
+ const [status,quote]=await check('/');
+ assert.equal(status,200);
+ assert.equal(quote.access.automatic_payment,false);
+ assert.equal(quote.access.minimum_usd,'1.00');
+ assert.equal(quote.credits_charged,0);
+ assert.equal(quote.availability_checked,false);
+ assert.equal(quote.request.endpoint,root+'/crawl');
+ assert.equal((await call('/compatibility?path=/&path=/',{config}))[0],400);
+ for(const path of ['/members','//example.org','/news/../private','/search','/file.pdf','/api/bulk/v1/crawl']){
+  const [,q]=await check(path);
+  assert.equal(q.supported_path,false);
+  assert.equal(q.request,null);
+ }
+ assert.equal(isolated.sql.prepare('SELECT count(*) AS n FROM bulk_usage').get().n,0);
+ const input=quote.request.body;
  const post=(data,headers={})=>new Request(root+'/crawl',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+buyer.api_key,...headers},body:JSON.stringify(data)});
  const read=async r=>{
   assert.equal(r.headers.has('Authorization'),false);
