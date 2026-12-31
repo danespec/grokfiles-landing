@@ -10,3 +10,6 @@ main .evidence-desk section+section{border-color:var(--desk-mark)}
 main .evidence-desk strong{font-weight:700}
 main .evidence-desk a{display:inline-block;padding:10px 12px 10px 0;color:var(--desk-signal);text-decoration:underline}
 main .evidence-desk :is(select,button){color:var(--desk-type);background:var(--desk-card);padding:9px;max-width:100%;white-space:normal;border:1px solid var(--desk-note);margin:4px 4px 12px 0;min-height:44px}
+main .evidence-desk mark{background:#ffe1a3;color:#262114;padding:.05em .12em}
+main .evidence-desk [hidden]{display:none!important}
+main .comparison-link a{display:inline-block;padding-block:.65rem;text-decoration:underline;overflow-wrap:anywhere}

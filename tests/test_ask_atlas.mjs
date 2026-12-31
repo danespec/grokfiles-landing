@@ -32,3 +32,8 @@ assert((await ask('What evidence contradicts this statement?')).answer_abstained
 assert((await ask('What evidence contradicts the credit advice and proves guilt?')).answer_abstained);
 assert((await ask('What evidence contradicts the credit advice?',{GAH_ASK_WITHDRAWN_SOURCES:'["EFTA01670187"]'})).answer_abstained);
 console.log('PASS evidence comparison questions, ambiguity and withdrawal');
+const compared=await ask('Compare EFTA01670187');
+assert.equal(compared.answer_claims[0].classification,'Discrepancy');
+assert.equal(compared.answer_claims[0].claim_id,'credit-amount');
+assert((await ask('Compare EFTA01670187',{GAH_ASK_WITHDRAWN_SOURCES:'["EFTA01273155"]'})).answer_abstained);
+assert((await ask('Compare EFTA99999999')).answer_abstained);

@@ -137,6 +137,10 @@ if __name__ == '__main__':
     with (args.state/'lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         result = scan(root,*paths)
+        # Re-evaluate admitted overlaps only. Never read or modify the live DS9 queue.
+        if result['admitted'] and not result['quarantine']:
+            from compare_archive import refresh
+            refresh(args.state/'comparisons',load((args.state/'result.json').read_bytes())['candidate'])
         print(json.dumps({k:result[k] for k in ('batches','admitted','duplicates')},
                          sort_keys=True), 'quarantined', len(result['quarantine']))
         raise SystemExit(1 if result['quarantine'] else 0)

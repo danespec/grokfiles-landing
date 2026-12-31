@@ -7525,8 +7525,8 @@ function readerAssets(request,env) {
     /^\/(?:api|account|login|admin|cdn-cgi|checkout|payment|auth)(?:\/|$)/.test(url.pathname)) return "";
   const foundation=url.pathname==="/"?"":'<link rel="stylesheet" href="/frontdoor/edition-v4.css?v=4a2">';
   const search=["/","/search","/search/"].includes(url.pathname)?'<link rel="stylesheet" href="/frontdoor/discovery-v4.css"><script defer src="/frontdoor/discovery-v4.js"></script>':'';
-  const cards=['/contradiction-ledger','/open-questions','/reading-room'].includes(url.pathname.replace(/\/$/,'')) ?
-    '<link rel="stylesheet" href="/frontdoor/evidence-v4.css"><script defer src="/frontdoor/evidence-v4.js" data-claims="'+escapeHtml(JSON.stringify(availableEvidence(env)))+'"></script>' : '';
+  const cards=['/atlas','/contradiction-ledger','/open-questions','/reading-room'].includes(url.pathname.replace(/\/$/,'')) ?
+    '<link rel="stylesheet" href="/frontdoor/evidence-v4.css?v=job4"><script defer src="/frontdoor/evidence-v4.js?v=job4" data-claims="'+escapeHtml(JSON.stringify(availableEvidence(env)))+'"></script>' : '';
   let room='';
   if(cards && /^\/reading-room\/?$/.test(url.pathname)){
     const sources=[...GAH_IDENTIFIER_DOSSIERS.values()].filter(d=>{
