@@ -1407,6 +1407,10 @@ export const READER_EDITORIAL_METADATA = {
     "title": "Phang Appeals Consolidated: FBI Notes Stay",
     "description": "The December 1 D.C. Circuit order consolidates three Phang appeals and refers the FBI notes stay motion to the merits panel. No merits ruling."
   },
+  "https://grokarchivehub.com/news/new-mexico-truth-commission-final-report-december-30-2026": {
+    "title": "New Mexico: Final Zorro Ranch Report",
+    "description": "The December 30 final report identifies institutional failures and sets out 18 recommendations; it does not decide criminal or civil liability."
+  },
   "https://grokarchivehub.com/news/epstein-files-transparency-act-ii-house-passage-december-1-2026": {
     "title": "Epstein Files Transparency Act II Becomes Law",
     "description": "DOJ offered Rep. Garcia reading-room access in a December 24 letter and disputed delivery of unredacted copies to committee staff. No new release verified."
