@@ -58,6 +58,7 @@ jobs:
         run: |
           node tests/test_story_atlas_v386.mjs
           python3 tests/test_research_priority.py
+          python3 tests/test_compare_archive.py
           node tests/test_evidence_v4.mjs
           node tests/test_discovery_v4.mjs
 

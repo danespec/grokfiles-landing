@@ -18,3 +18,7 @@ for(const c of cards) {
 }
 assert.deepEqual(evidence({...atlas,catalog:{}},()=>false),[]);
 console.log('PASS seven publication-bound comparisons, protection and withdrawal checks');
+for(const c of cards){
+  assert(['Discrepancy','Missing evidence','Unresolved'].includes(c.classification));
+  assert(c.highlights.length===2&&c.highlights.every((h,i)=>h&&[c.support,c.comparison][i][1].includes(h)));
+}

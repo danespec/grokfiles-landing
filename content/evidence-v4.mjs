@@ -30,6 +30,16 @@ const sources=[
   [null,'File windows do not independently establish what is visible in the footage.'],
   'Consult the camera-file analysis before making a visual claim.','Open question']
 ];
+// Hand-edited spans within published summaries. No candidate feed enters this module.
+const annotations={
+ 'plea-date':['Discrepancy','June 30','June 20 preamble and June 30 cover'],
+ 'notification-draft':['Unresolved','earlier draft','filed declaration'],
+ 'missing-letter':['Missing evidence','lists a response','not supplied by that cover email'],
+ 'cell-assignment':['Discrepancy','discretionary','specific expectation'],
+ 'charging-steps':['Unresolved','obtaining the indictment on November 14','filing stamp is November 19'],
+ 'credit-amount':['Discrepancy','$150,000','$300,000'],
+ 'video-limits':['Unresolved','production of video material','what is visible']
+};
 export function evidence(atlas,withdrawn) {
  const base='https://grokarchivehub.com/atlas/';
  if (atlas.catalog.published_data_sha256!==edition || withdrawn(base,[])) return [];
@@ -37,7 +47,9 @@ export function evidence(atlas,withdrawn) {
    const track=atlas.tracks.find(t=>t.url.endsWith('#story-'+story.toLowerCase()));
    const ids=[a[0],b[0]].filter(Boolean);
    if(!track || withdrawn(track.url,ids) || ids.some(doc=>withdrawn('https://grokarchivehub.com/archive/'+doc,[doc])))return [];
-   return [{id,story,kind,date,question,support:a,comparison:b,limit,review,confidence:track.tier,
+   const [classification,...highlights]=annotations[id]||[];
+   if(!classification||!['Discrepancy','Missing evidence','Unresolved'].includes(classification))return [];
+   return [{id,story,kind,date,question,support:a,comparison:b,limit,review,classification,highlights,confidence:track.tier,
      url:track.url,provenance:'Published Atlas '+atlas.catalog.atlas_version,withdrawn:false}];
  });
 }
@@ -64,15 +76,20 @@ export function askComparison(question,cards) {
    ['video discovery','video-limits'],['discovery letter','video-limits']
  ]);
  const exact=cards.find(c=>c.question.toLowerCase().replace(/\?$/,'')===q);
+ const record=/^(?:compare|show comparisons for|what discrepancies involve) (efta\d{8})$/.exec(q)?.[1]?.toUpperCase();
  const id=exact?.id||terms.get(subject);
+ if(record&&!cards.some(c=>[c.support[0],c.comparison[0]].includes(record))){
+   return {answer_abstained:true,answer_reason:'insufficient_comparison_evidence',answer:'No eligible comparison is available.',answer_claims:[],citations:[],hits:[],generated_claims:0};
+ }
  const ambiguous=/^(?:what evidence contradicts|how has this account|which (?:records|documents) (?:connect|support this)|what remains unverified|which records are missing)/.test(q);
- if(!id&&!intent&&!ambiguous)return null;
- const selected=cards.filter(c=>intent?intent.includes(c.review)&&(q!=='which records are missing'||c.kind==='Missing attachment'):id===c.id);
+ if(!id&&!record&&!intent&&!ambiguous)return null;
+ const selected=cards.filter(c=>record?[c.support[0],c.comparison[0]].includes(record):intent?intent.includes(c.review)&&(q!=='which records are missing'||c.kind==='Missing attachment'):id===c.id);
  if(!selected.length)return {answer_abstained:true,answer_reason:'insufficient_comparison_evidence',
    answer:'Specify a published subject such as the plea hearing or credit advice, or give two Atlas story numbers. The comparisons cannot establish personal involvement.',
    answer_claims:[],citations:[],hits:[],generated_claims:0};
  const claims=selected.map(c=>({
-   text:c.review+' · '+c.question+' '+[c.support,c.comparison].map(([doc,line])=>(doc?doc+' — ':'')+line).join(' '),
+   classification:c.classification,review:c.review,comparison_url:'https://grokarchivehub.com/contradiction-ledger#claim-'+c.id,
+   text:c.classification+' · '+c.review+' · '+c.date+' · '+c.question+' '+[c.support,c.comparison].map(([doc,line])=>(doc?doc+' — ':'')+line).join(' '),
    publication_url:c.url,publication_sha256:edition,claim_id:c.id,
    citations:[c.support,c.comparison].filter(([doc])=>doc).map(([id])=>({id,url:c.url,story:c.story,tier:c.confidence})),
    limitation:c.limit+' Story classification is '+c.confidence+'. This comparison does not establish a contradiction.'
