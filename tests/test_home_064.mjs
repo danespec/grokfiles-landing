@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { workerTestSource } from './worker-test-source.mjs';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
@@ -41,3 +42,15 @@ assert.doesNotMatch(rendered.replace(publisherTag,''),/pagead\/js\/adsbygoogle\.
 assert.match(rendered,/href="\/assets\/home-064.css"/);
 assert.match(response.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);
 console.log('PASS featured lead, retained article/source links, six compact cards, native search, responsive image markup and payload limits, metadata and disabled ad loader');
+
+// The preload must select the same bytes as the picture, including on high-DPI screens.
+const [,sources,sizes]=home.match(/imagesrcset="([^"]+)" imagesizes="([^"]+)"/);
+assert(home.includes('<source type="image/webp" srcset="'+sources+'" sizes="'+sizes+'">'));
+const headers=await read('_headers');
+for(const item of sources.split(', ')){
+  const [url,width]=item.split(' ');
+  const bytes=await readFile(new URL('..'+url,import.meta.url));
+  const hash=createHash('sha256').update(bytes).digest('hex').slice(0,12);
+  assert.equal(url,'/frontdoor/letter-'+parseInt(width)+'.'+hash+'.webp');
+  assert(headers.includes(url+'\n  Cache-Control: public, max-age=31536000, immutable'));
+}

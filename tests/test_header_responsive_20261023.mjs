@@ -13,7 +13,14 @@ for(const file of ['index.html','about.html','investigations/hold-the-letter.htm
   assert.equal((enhanceHtmlText(rendered,url,{},{}).match(/href="\/assets\/header-responsive-063\.css"/g)||[]).length,1,file+' idempotence');
   assert.match(rendered,/data-menu\b/);
   assert.match(rendered,/aria-controls="gah-v3-mobile-nav"/);
-  assert.doesNotMatch(rendered,/pagead\/js\/adsbygoogle\.js/);
+  const publisherTag=/<script data-gah-cmp-publisher-tag async crossorigin="anonymous" src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-2417980244192018"><\/script>/g;
+  assert.equal((rendered.match(publisherTag)||[]).length,1,'Exactly one established CMP publisher tag');
+  assert(rendered.includes('<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1;</script><script data-gah-cmp-publisher-tag'),'Pause precedes publisher verification');
+  assert.doesNotMatch(rendered,/<ins\b[^>]*class="adsbygoogle"/);
+  assert.doesNotMatch(rendered.replace(publisherTag,''),/pagead\/js\/adsbygoogle\.js/);
+  const twice=enhanceHtmlText(rendered,url,{},{});
+  assert.equal(twice.split('<style data-gah-consent-ui-style>').length,2);
+  assert(!twice.includes('href="/assets/consent-ui-054.css"'));
 }
 const css=await readFile(path.join(root,'assets/header-responsive-063.css'),'utf8');
 const env={ASSETS:{fetch:async request=>{

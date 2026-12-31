@@ -92,6 +92,27 @@
       });
     });
   }
+  // Only the optional coarse ping yields to rendering. Grants load immediately.
+  // Recheck the live decision and route before queueing any tag configuration.
+  var pendingStart;
+  function schedulePrechoice() {
+    if (pendingStart) return;
+    function start() {
+      if (pendingStart !== start) return;
+      pendingStart = null;
+      clearTimeout(deadline);
+      window.removeEventListener('load', idle);
+      if (pendingMeasurement && !granted && !loading && !configured && safePrechoiceRoute()) loadTag();
+    }
+    function idle() {
+      if (window.requestIdleCallback) window.requestIdleCallback(start, {timeout: 400});
+      else setTimeout(start, 0);
+    }
+    pendingStart = start;
+    var deadline = setTimeout(start, 1200);
+    if (document.readyState === 'complete') idle();
+    else window.addEventListener('load', idle, {once:true});
+  }
   function applyConsent(consent, options) {
     granted = !!consent && consent.analytics_storage === 'granted';
     pendingMeasurement = !granted && !!options && options.prechoice === true && safePrechoiceRoute();
@@ -106,9 +127,14 @@
       pageview(); return;
     }
     if (loading) return;
+    if (pendingMeasurement) return schedulePrechoice();
+    loadTag();
+  }
+  function loadTag() {
     loading = true;
     var script = document.createElement('script');
     script.async = true;
+    if (!granted) script.fetchPriority = 'low';
     script.setAttribute('data-cfasync', 'false');
     script.setAttribute('data-gah-google-tag', 'true');
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);

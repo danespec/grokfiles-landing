@@ -7539,7 +7539,7 @@ function readerAssets(request,env) {
 }
 
 function consentScriptTag(env = {}, request = null) {
-  return `${consentBootTag(env, request)}\n  <link rel="stylesheet" href="/frontdoor/consent.css?v=GAH-ANALYTICS-GLOBAL-001">\n  <script data-cfasync="false" src="/frontdoor/analytics.js?v=GAH-ANALYTICS-UNIFIED-006"></script>\n  <script data-cfasync="false" defer src="/frontdoor/consent.js?v=GAH-ANALYTICS-GLOBAL-001"></script>`;
+  return `${consentBootTag(env, request)}\n  <link rel="stylesheet" href="/frontdoor/consent.css?v=GAH-ANALYTICS-GLOBAL-001">\n  <script data-cfasync="false" defer src="/frontdoor/analytics.js?v=GAH-ANALYTICS-UNIFIED-007"></script>\n  <script data-cfasync="false" defer src="/frontdoor/consent.js?v=GAH-ANALYTICS-GLOBAL-002"></script>`;
 }
 
 function ensureConsentScript(body, env = {}, policyPath = "") {
@@ -8136,8 +8136,8 @@ function ensureV3DocumentShell(body) {
   if (/<\/head>/i.test(html)) {
     html = html.replace(/<\/head>/i, `  <link rel="stylesheet" href="/assets/v3-ui-054.css">\n</head>`);
   }
-  if (/<\/head>/i.test(html)) {
-    html = html.replace(/<\/head>/i, `  <link rel="stylesheet" href="/assets/consent-ui-054.css">\n</head>`);
+  if (!html.includes("<style data-gah-consent-ui-style>") && /<\/head>/i.test(html)) {
+    html = html.replace(/<\/head>/i, `  <style data-gah-consent-ui-style>html[data-gah-consent-banner="1"] .gah-consent-reopen,html[data-gah-consent-banner="1"] .consent-reopen{display:none!important}</style>\n</head>`);
   }
   if ((isBarakRuntime || isBarakApplication) && !/\/assets\/barak-ui-031\.css/i.test(html) && /<\/head>/i.test(html)) {
     html = html.replace(/<\/head>/i, `  <link rel="stylesheet" href="/assets/barak-ui-031.css">\n</head>`);
