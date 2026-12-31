@@ -7535,7 +7535,12 @@ function readerAssets(request,env) {
     }).map(d=>d.id);
     room='<link rel="stylesheet" href="/frontdoor/workspace-v4.css"><script defer src="/frontdoor/workspace-v4.js" data-sources="'+escapeHtml(JSON.stringify(sources))+'"></script>';
   }
-  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=45b"><script defer src="/frontdoor/reading-v4.js?v=45b"></script>';
+  // The reader replaces the legacy masthead. On these articles a late swap
+  // moves the entire main column. Let parsing continue but commit the header
+  // before paint in supporting browsers, without a CSS or JS visibility gate.
+  const readerPriority=/^\/(?:archive\/EFTA\d{8}\/?$|investigations\/[^/]+\/?$)/i.test(url.pathname)
+    ? ' blocking="render" fetchpriority="high"' : '';
+  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=45b"><script defer src="/frontdoor/reading-v4.js?v=45b"'+readerPriority+'></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
