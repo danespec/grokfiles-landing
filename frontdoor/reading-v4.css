@@ -79,3 +79,12 @@ html[data-edition] body :is(.ledger-entry-link,.media-card a,.reading-note a,.id
 html[data-edition] body :is(.legal,.identifier-citations,#gah-timeline-directory) a,html[data-edition] body main li>a:only-child{display:inline-block;min-height:28px;max-width:100%;overflow-wrap:anywhere}
 html[data-edition] body footer .method :is(h2,.promises div){color:var(--desk-type)!important}
 html[data-edition] body main .button-row a.button.primary{color:#fff!important;background:#174739!important}
+/* Open dialogs inherit several different legacy themes. Pair field and text colors. */
+html[data-edition] body :is(.drawer,.palette,#ask-gah-panel){color:var(--desk-type);background:var(--desk-card)}
+html[data-edition] body :is(.drawer,.palette,#ask-gah-panel) :is(textarea,input[type=search],input[type=text],select){
+ background:var(--desk-page)!important;color:var(--desk-type)!important;caret-color:var(--desk-type);
+ border:1px solid var(--desk-note);font:16px/1.5 var(--desk-ui);max-width:100%;box-sizing:border-box;padding:10px}
+html[data-edition] body :is(.drawer,.palette,#ask-gah-panel) :is(textarea,input)::placeholder{color:var(--desk-note);opacity:1}
+html[data-edition] body #ask-gah-panel :is(p,summary,label,h2,[role=status]){color:var(--desk-type)}
+html[data-edition] body #ask-gah-panel :is(a,summary){display:inline-block;min-height:32px;color:var(--desk-mark);padding:4px 8px 4px 0;overflow-wrap:anywhere}
+html[data-edition] body #ask-gah-panel summary{display:list-item;cursor:pointer}

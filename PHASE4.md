@@ -58,3 +58,19 @@ The read-only prioritizer scores public story cues and cross-citations. It emits
 4H merged in #411 at 286a4dd. The separate hourly research-priority agent exited successfully and reported 24 unreviewed leads on the matching public Atlas. No web deployment for 4H. Roll back 4I web assets to 4G. The prior hourly admission job remains separate.
 
 Added homepage inbound navigation, eager loading of the high-priority lead, live publication counts, updated sitemap date and contrast and tap-target corrections. Removed the expired seasonal script from the apex. The dated visibility test now checks the actual title, dossier heading and current sitemap dates. The home test enforces eager loading for the featured image and lazy loading for the secondary group. Both pass. Local axe-core checks for WCAG A and AA rules at 390 and 1440 reported zero violations on the eight rendered templates in the default theme. This is not a manual conformance audit. The existing consent-aware measurement suppresses automated clients and requires trusted clicks. No live billing, ledger mutation or entitlement changes. Search Console final page data from 2026-11-30 through 2026-12-27 shows 32 homepage impressions and zero clicks, average position 2.9. No post-release indexing conclusion or Bing result.
+
+## 4J · Public acceptance and dialog correction
+
+4I merged in #412 at 17bf3f2, deployment c21a40e5-591a-41f2-a911-1b09dc5f08d6. Restore this deployment for a 4J rollback. Reproduce with Python 3 from the repository root and a fresh directory outside the checkout for screenshots.
+
+```sh
+python3 scripts/verify_phase4_public.py
+python3 scripts/verify_phase4_browser.py /tmp/gah-acceptance
+node scripts/audit_public_routes.mjs > /tmp/gah-routes.json
+```
+
+The live 4I tests passed on desktop and mobile for the homepage, ledger, paired dossiers, export and bookmark restoration, Ask citations and Atlas graph and timelines. The browser suite needs Playwright and Chromium. It checks page width at 320, 360, 390, 430, 768 and 1440 pixels. Visual inspection revealed a low-contrast Ask field while open. The 4J correction passed local axe checks in both themes.
+
+The Atlas JSON matched the repository byte for byte. All nine counts from 4A were unchanged. All 252 primary offline routes returned 200 and had incoming links. A further 261 of 274 linked paths returned 200 offline. Eleven depended on upstream services and two returned 404. Live HEAD checks returned 200 for the gallery and 402 for the parameterized PDF reader. The member route redirected and automated wiki and archive search requests remained gated. Successful full-search rendering was exercised with fixtures. No live paid transaction was attempted.
+
+Mobile homepage Lighthouse lab results after 4I were 73 performance, 100 accessibility, 93 best practices and 92 SEO. LCP 3.5s, CLS 0 and blocking time 660ms. The consent banner was the LCP element and Google Tag Manager accounted for about 497ms of blocking. Preserve consent and crawler directives. No field INP, indexing lift or universal WCAG claim. Shared reader improvements do not constitute a bespoke redesign of every generated document, external viewer or authenticated interface.

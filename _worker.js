@@ -7516,7 +7516,7 @@ function readerAssets(request,env) {
     }).map(d=>d.id);
     room='<link rel="stylesheet" href="/frontdoor/workspace-v4.css"><script defer src="/frontdoor/workspace-v4.js" data-sources="'+escapeHtml(JSON.stringify(sources))+'"></script>';
   }
-  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4i1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
+  return cards+room+search+foundation+'<link rel="stylesheet" href="/frontdoor/reading-v4.css?v=4j1"><script defer src="/frontdoor/reading-v4.js?v=4c1"></script>';
 }
 
 function consentScriptTag(env = {}, request = null) {
